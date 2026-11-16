@@ -1,0 +1,374 @@
+@import "tailwindcss"; 
+ 
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1440px;
+  --breakpoint-3xl: 1601px;
+}
+
+/* A font by Jos Buivenga (exljbris) -> www.exljbris.com */
+/* Thin Font */
+@font-face {
+  font-family: "Museo Sans 100";
+  src: url("/assets/fonts/museosans_100.woff2") format("woff2");
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Light Font */
+@font-face {
+  font-family: "Museo Sans 300";
+  src: url("/assets/fonts/museosans_300.woff2") format("woff2");
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Medium Font */
+@font-face {
+  font-family: "Museo Sans 500";
+  src: url("/assets/fonts/museosans_500.woff2") format("woff2");
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Bold Font */
+@font-face {
+  font-family: "Museo Sans 700";
+  src: url("/assets/fonts/museosans_700.woff2") format("woff2");
+  font-style: normal;
+  font-display: swap;
+}
+
+/* scrollbar hide */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Override: show scrollbar only inside elements with this class */
+.show-scrollbar::-webkit-scrollbar {
+  display: block;
+  width: 6px;
+}
+.show-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+  margin-right: 4px;
+}
+
+.show-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #F3F3F3;
+  border-radius: 0 5px 5px 0;
+}
+
+/* Firefox uses a different property entirely, not ::-webkit-scrollbar */
+.show-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #F3F3F3 transparent;
+}
+
+html {
+  scrollbar-width: none;
+}
+html {
+  -ms-overflow-style: none;
+}
+
+/* stop any browser from faux-bolding the font style */
+body {
+  font-synthesis-weight: none;
+}
+
+/* input autofill bg-remove */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+  box-shadow: 0 0 0 1000px transparent inset !important;
+  -webkit-text-fill-color: var(--autofill-text-color, #7c7c7c) !important;
+  caret-color: var(--autofill-text-color, #7c7c7c);
+  transition: background-color 5000s ease-in-out 0s;
+}
+/* custom scrollbar hide */
+@utility scrollbar-hide {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------- Variables ---------- */
+/* NOTE: colour values carried over from Unity Excellence — replace with Gulf Cryo brand colours */
+:root {
+--background: #ffffff;
+--cream-background: #F3F3F3;
+--primary: #365888;
+--primary-light: #8BA6E8;
+--secondary: #679F16;
+--text-color: #1C1C1C;
+--border-color: #EEEEEE;
+
+/* 90px from 1900px up, ~67px at 1440px, ~59px at 1280px, bottoming out at 36px (steeper so mid screens stay smaller) */
+--text-90: clamp(36px, 90px - (1900px - 100vw) / 20, 90px);
+
+/* 60px from 1900px up, ~47px at 1440px, ~43px at 1280px, bottoming out at 30px (steeper for mid screens) */
+--text-60: clamp(30px, 60px - (1900px - 100vw) / 36, 60px);
+
+/* 50px from 1900px up, ~40px at 1440px, ~37px at 1280px, bottoming out at 28px (steeper for mid screens) */
+--text-50: clamp(28px, 50px - (1900px - 100vw) / 48, 50px);
+
+/* 30px → 22px at 420px, 30px from 1900px up */
+--text-30: clamp(22px, 22px + (100vw - 420px) * 8 / 1480, 30px);
+
+/* 24px from 1900px up, ~20px at 1440px, ~18.5px at 1280px, bottoming out at 16px (steeper for mid screens) */
+--text-24: clamp(16px, 24px - (1900px - 100vw) / 115, 24px);
+
+/* 22px → 18px at 420px, 22px from 1900px up */
+--text-22: clamp(18px, 18px + (100vw - 420px) * 4 / 1480, 22px);
+
+/* 19px → 16px at 420px, 19px from 1900px up */
+--text-19: clamp(16px, 16px + (100vw - 420px) * 3 / 1480, 19px);
+
+/* 18px → 16px at 420px, 18px from 1900px up */
+--text-18: clamp(16px, 16px + (100vw - 420px) * 2 / 1480, 18px);
+
+/* 16px → 14px at 420px, 16px from 1900px up */
+--text-16: clamp(14px, 14px + (100vw - 420px) * 2 / 1480, 16px);
+
+/* 15px → 13px at 420px, 15px from 1900px up */
+--text-15: clamp(13px, 13px + (100vw - 420px) * 2 / 1480, 15px);
+
+/* 14px → 12px at 420px, 14px from 1900px up */
+--text-14: clamp(12px, 12px + (100vw - 420px) * 2 / 1480, 14px);
+
+/* 200px from 1900px up, ~154px at 1440px, ~138px at 1280px, bottoming out at 100px (steeper so mid screens stay tighter) */
+--space-200: clamp(100px, 200px - (1900px - 100vw) / 10, 200px);
+
+/* 180px from 1900px up, ~138px at 1440px, ~124px at 1280px, bottoming out at 90px (steeper so mid screens stay tighter) */
+--space-180: clamp(90px, 180px - (1900px - 100vw) / 11, 180px);
+
+/* 140px from 1900px up, ~109px at 1440px, ~99px at 1280px, bottoming out at 75px (steeper so mid screens stay tighter) */
+--space-140: clamp(75px, 140px - (1900px - 100vw) / 15, 140px);
+
+/* 135px from 1900px up, ~104px at 1440px, ~94px at 1280px, bottoming out at 72px (steeper so mid screens stay tighter) */
+--space-135: clamp(72px, 135px - (1900px - 100vw) / 15, 135px);
+
+/* 130px from 1900px up, ~101px at 1440px, ~91px at 1280px, bottoming out at 70px (steeper so mid screens stay tighter) */
+--space-130: clamp(70px, 130px - (1900px - 100vw) / 16, 130px);
+
+/* 120px from 1900px up, ~93px at 1440px, ~84px at 1280px, bottoming out at 65px (steeper so mid screens stay tighter) */
+--space-120: clamp(65px, 120px - (1900px - 100vw) / 17, 120px);
+
+/* 100px from 1900px up, ~78px at 1440px, ~70px at 1280px, bottoming out at 60px (steeper so mid screens stay tighter) */
+--space-100: clamp(60px, 100px - (1900px - 100vw) / 21, 100px);
+
+/* 90px from 1900px up, ~70px at 1440px, ~63px at 1280px, bottoming out at 50px (steeper so mid screens stay tighter) */
+--space-90: clamp(50px, 90px - (1900px - 100vw) / 23, 90px);
+
+/* 80px from 1900px up, ~62px at 1440px, ~56px at 1280px, bottoming out at 40px (steeper so mid screens stay tighter) */
+--space-80: clamp(40px, 80px - (1900px - 100vw) / 26, 80px);
+
+/* 70px from 1900px up, ~55px at 1440px, ~49px at 1280px, bottoming out at 40px (steeper so mid screens stay tighter) */
+--space-70: clamp(40px, 70px - (1900px - 100vw) / 30, 70px);
+
+/* 60px from 1900px up, ~47px at 1440px, ~42px at 1280px, bottoming out at 40px (steeper so mid screens stay tighter) */
+--space-60: clamp(40px, 60px - (1900px - 100vw) / 35, 60px);
+
+/* 50px from 1900px up, ~39px at 1440px, ~35px at 1280px, bottoming out at 30px (steeper so mid screens stay tighter) */
+--space-50: clamp(30px, 50px - (1900px - 100vw) / 42, 50px);
+
+/* 40px → 24px at 420px, 40px from 1900px up */
+--space-40: clamp(24px, 24px + (100vw - 420px) * 16 / 1480, 40px);
+
+/* 30px → 20px at 420px, 30px from 1900px up */
+--space-30: clamp(20px, 20px + (100vw - 420px) * 10 / 1480, 30px);
+
+/* 20px → 14px at 420px, 20px from 1900px up */
+--space-20: clamp(14px, 14px + (100vw - 420px) * 6 / 1480, 20px);
+}
+
+
+/* ---------- Marquee (home stats) ---------- */
+@theme {
+  --animate-marquee: marquee 70s linear infinite;
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-secondary: var(--secondary);
+  --color-text-color: var(--text-color);
+  --color-border-color: var(--border-color);
+  --color-background: var(--background);
+  --color-cream-background: var(--cream-background);
+
+  --font-museo-sans-100: "Museo Sans 100", sans-serif;
+  --font-museo-sans-300: "Museo Sans 300", sans-serif;
+  --font-museo-sans-500: "Museo Sans 500", sans-serif;
+  --font-museo-sans-700: "Museo Sans 700", sans-serif;
+
+  --text-90: var(--text-90);
+  --text-60: var(--text-60);
+  --text-50: var(--text-50);
+  --text-30: var(--text-30);
+  --text-24: var(--text-24);
+  --text-22: var(--text-22);
+  --text-19: var(--text-19);
+  --text-18: var(--text-18);
+  --text-16: var(--text-16);
+  --text-15: var(--text-15);
+  --text-14: var(--text-14);
+
+  --spacing-200: var(--space-200);
+  --spacing-180: var(--space-180);
+  --spacing-140: var(--space-140);
+  --spacing-135: var(--space-135);
+  --spacing-130: var(--space-130);
+  --spacing-120: var(--space-120);
+  --spacing-100: var(--space-100);
+  --spacing-90: var(--space-90);
+  --spacing-80: var(--space-80);
+  --spacing-70: var(--space-70);
+  --spacing-60: var(--space-60);
+  --spacing-50: var(--space-50);
+  --spacing-40: var(--space-40);
+  --spacing-30: var(--space-30);
+  --spacing-20: var(--space-20);
+}
+
+
+/* ---------- Base Styles ---------- */
+body {
+  background: var(--background);
+  color: var(--text-color);
+  font-family: var(--font-museo-sans-300);
+}
+
+.container {
+  @apply mx-auto w-full px-[16px] xl:px-[15px];
+}
+ 
+@media (min-width: 640px) {
+  .container { max-width: 600px; }
+}
+ 
+@media (min-width: 720px) {
+  .container { max-width: 680px; }
+}
+ 
+@media (min-width: 768px) {
+  .container { max-width: 740px; }
+}
+ 
+@media (min-width: 820px) {
+  .container { max-width: 800px; }
+}
+ 
+@media (min-width: 860px) {
+  .container { max-width: 840px; }
+}
+ 
+@media (min-width: 920px) {
+  .container { max-width: 890px; }
+}
+ 
+@media (min-width: 960px) {
+  .container { max-width: 900px; }
+}
+ 
+@media (min-width: 1024px) {
+  .container { max-width: 960px; }
+}
+ 
+@media (min-width: 1100px) {
+  .container { max-width: 1050px; }
+}
+ 
+@media (min-width: 1140px) {
+  .container { max-width: 1100px; }
+}
+ 
+@media (min-width: 1280px) {
+  .container { max-width: 1210px; }
+}
+ 
+@media (min-width: 1340px) {
+  .container { max-width: 1280px; }
+}
+ 
+@media (min-width: 1440px) {
+  .container { max-width: 1390px; }
+}
+ 
+@media (min-width: 1500px) {
+  .container { max-width: 1440px; }
+}
+ 
+@media (min-width: 1600px) {
+  .container { max-width: 1490px; }
+}
+ 
+@media (min-width: 1700px) {
+  .container { max-width: 1540px; }
+}
+
+@media screen and (min-width: 1800px) {
+  .container { max-width: 1590px; }
+}
+
+@media screen and (min-width: 1850px) {
+  .container { max-width: 1610px; }
+}
+ 
+@media (min-width: 1900px) {
+  .container { max-width: 1630px; }
+}
+
+@utility hero-title {
+  @apply font-museo-sans-300 text-90 leading-[1.2] tracking-[0.004em];
+}
+
+@utility section-title {
+  @apply font-museo-sans-700 text-60 leading-[1.2] tracking-[0.006em];
+}
+
+@utility section-title-2 {
+  @apply font-museo-sans-100 text-60 leading-[1.2] tracking-[0.006em];
+}
+
+@utility text-subtitle {
+  @apply font-museo-sans-300 text-30 leading-[130%] tracking-[0.012em];
+}
+
+@utility text-subtitle-2 {
+  @apply font-museo-sans-500 text-50 leading-[0.8] tracking-[-1%];
+}
+
+@utility text-description {
+  @apply font-museo-sans-300 text-19 leading-[1.52631579] tracking-[0.01895em];
+}
+
+@utility text-description-2 {
+  @apply font-museo-sans-500 text-18 leading-[110.00000000000001%];
+}
+
+@utility text-description-3 {
+  @apply font-museo-sans-300 text-24 leading-[130%] tracking-[0.015em];
+}
+
+@utility text-description-4 {
+  @apply font-museo-sans-300 text-15 leading-[1.66666667] tracking-[-1%];
+}
+
+/* for enabling vertical trim */
+.text-trim {
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
