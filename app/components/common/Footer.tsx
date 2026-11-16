@@ -10,7 +10,7 @@ type Props = {
 const Footer = ({ data }: Props) => {
   return (
     <footer className="relative isolate overflow-hidden bg-primary text-white">
-      {/* decorative shape pinned to the left edge, as tall as the footer */}
+      {/* decorative left shape */}
       <Image
         src={data.shape}
         alt=""

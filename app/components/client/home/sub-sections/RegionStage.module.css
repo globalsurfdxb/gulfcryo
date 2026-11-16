@@ -1,27 +1,15 @@
-/* ==================================================================
-   REGIONAL SCALE: THE PINNED MAP STAGE
-   Layout, type, colours and states are Tailwind classes in RegionStage.tsx
-   and RegionMap.tsx. Only what Tailwind cannot express cleanly lives here:
-   the pinning maths (read back by the script) and the looping animations.
-   Scoped to this section (CSS Module), so nothing here touches globals.css.
-   ================================================================== */
+/* Regional stage: pinning maths and loops Tailwind can't express */
 
-/* ---------------- pinning ----------------
-   Wide and tall enough: the stage sticks while the page scrolls through one
-   step (60svh) per chapter, then lets go. The script reads `position: sticky`
-   from here, so this query decides when the stage pins. Keep it in step with
-   the `xl:[@media(min-height:640px)]:` classes in RegionStage.tsx. */
+/* pinning: keep query in sync with RegionStage.tsx */
 @media (min-width: 1280px) and (min-height: 640px) {
   .track {
-    /* the stage's own height (measured, --rs-pin-h) plus the scroll steps (--rs-steps, set inline) */
+    /* measured height + scroll steps */
     height: calc(var(--rs-pin-h, 100svh) + var(--rs-steps) * 60svh);
   }
 
   .pin {
     position: sticky;
-    /* centred in the screen, below the header while it is showing (--header-offset is set by
-       the Header: its height when visible, 0px once it has slid away). On short screens the
-       padding (py-70) may slide off-screen, the content may not. */
+    /* centred below the header */
     top: calc(
       var(--header-offset, 0px) +
         max(
@@ -33,7 +21,7 @@
   }
 }
 
-/* ---------------- supply moving along the connections ---------------- */
+/* supply flow */
 .flow {
   fill: none;
   stroke: var(--primary);
@@ -65,7 +53,7 @@
   }
 }
 
-/* ---------------- shared expertise across the network (people chapter) ---------------- */
+/* shared expertise */
 .chord {
   fill: none;
   stroke: rgb(54 88 136 / 0.6);
@@ -91,7 +79,7 @@
   }
 }
 
-/* ---------------- a ring pulsing out of each market ---------------- */
+/* market pulse rings */
 .pulse {
   fill: none;
   stroke: rgb(54 88 136 / 0.6);
@@ -117,9 +105,7 @@
   }
 }
 
-/* ---------------- the ring behind the lifted market ----------------
-   It scales in (on the wrapper), then breathes: a slow, slight swell (on the image),
-   so the two never fight over the same property. */
+/* lifted ring: scale in, then breathe */
 .ringIn {
   animation: rs-ring-in 560ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
@@ -131,8 +117,7 @@
   }
 }
 
-/* two loops on separate properties, so they run together: a slow turn (rotate) and a long,
-   shallow breath (scale + opacity) on a sine-like curve, so it never seems to stop and start */
+/* separate properties so both loops run */
 .breathe {
   animation:
     rs-spin 24s linear infinite,
@@ -156,7 +141,7 @@
   }
 }
 
-/* a small map: thicker lines so they still read (the map is the @container) */
+/* small map: thicker lines */
 @container (max-width: 560px) {
   .flow {
     stroke-width: 10;
@@ -170,13 +155,13 @@
   }
 }
 
-/* ---------------- entrance: pills and dots arrive as the map first comes into view ---------------- */
+/* entrance */
 [data-revealed="false"] .arrive {
   opacity: 0;
 }
 
 [data-revealed="true"] .arrive {
-  /* only a "from" frame, so each one settles into whatever state it is in */
+  /* "from" frame only */
   animation: rs-arrive 520ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   animation-delay: calc(var(--d) * 1ms);
 }

@@ -18,7 +18,7 @@ const Hero = ({ data }: Props) => {
         sizes="100vw"
         className="object-cover"
       />
-      {/* Figma fill order (top → bottom): blue gradient, 50% black, image — first CSS background paints on top */}
+      {/* first background paints on top */}
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(54,89,137,0)_0%,rgba(19,41,66,0.9)_100%),linear-gradient(0deg,rgba(0,0,0,0.5),rgba(0,0,0,0.5))]" />
 
       <div className="container relative flex h-full flex-col justify-end pb-140">

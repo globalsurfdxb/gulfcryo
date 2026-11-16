@@ -28,7 +28,7 @@ const Stats = ({ data }: Props) => {
             ))}
           </div>
 
-          {/* white fades over both ends (Figma: 400×219 at 1920) */}
+          {/* edge fades */}
           <span
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 left-0 w-[clamp(60px,21.05vw,400px)] bg-[linear-gradient(270deg,rgba(255,255,255,0)_0%,#FFFFFF_100%)]"

@@ -6,14 +6,11 @@ type Props = {
   steps: string[];
   current: number;
   onChange: (index: number) => void;
-  // seconds each step takes to fill before moving on
+  // seconds per step
   duration?: number;
 };
 
-// the bar fills under the current step, then moves to the next and loops; clicking a step jumps to it.
-// The parent owns `current`, so it can change other things (e.g. the image) with the step.
-// equal shares of the width; from 3xl, fixed 125px tabs with 28px between them.
-// The steps and the fill share it, so the fill always sits exactly under its step.
+// steps and fill share widths so they align
 const columns = "grid grid-cols-[repeat(var(--steps),minmax(0,1fr))] 3xl:grid-cols-[repeat(var(--steps),125px)] 3xl:gap-x-[28px]";
 
 const StepProgress = ({ steps, current, onChange, duration = 4 }: Props) => {
@@ -34,7 +31,7 @@ const StepProgress = ({ steps, current, onChange, duration = 4 }: Props) => {
         ))}
       </ol>
 
-      {/* track across all steps; the fill sits under the current step and grows left → right */}
+      {/* track */}
       <div className={`mt-[15px] h-[5px] rounded-[5px] bg-white/10 ${columns}`}>
         <motion.span
           key={current}

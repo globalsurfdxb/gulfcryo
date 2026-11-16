@@ -10,21 +10,20 @@ type Props = {
   data: typeof headerData;
 };
 
-// both rows share these 3 columns, so the top links line up with the main nav
-// first column: 295px from 1900px up, shrinking faster below so mid screens keep the nav closer to the logo
+// shared 3-column grid for both rows
+// fluid first column
 const columns = "grid grid-cols-[clamp(140px,295px_-_(1900px_-_100vw)_/_4.27,295px)_minmax(0,1fr)_auto] items-center";
 
-// fixed at the top; slides away while scrolling down and comes back as soon as you scroll up
+// fixed; hides on scroll down
 const Header = ({ data }: Props) => {
-  // hidden by scrolling down (shown again on scrolling up)
   const [scrolledAway, setScrolledAway] = useState(false);
-  // a pinned section (the regional map stage) wants the whole screen, whichever way the page scrolls
+  // hidden while a section is pinned
   const [yielding, setYielding] = useState(false);
   const hidden = scrolledAway || yielding;
   const lastY = useRef(0);
   const headerRef = useRef<HTMLElement>(null);
 
-  // tells pinned content (e.g. the regional map) how much of the top the header covers right now
+  // header height when visible
   useLayoutEffect(() => {
     const header = headerRef.current;
     if (!header) return;
@@ -39,7 +38,7 @@ const Header = ({ data }: Props) => {
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      // a few px of tolerance so tiny wobbles don't toggle it; always shown near the top
+      // small tolerance; always shown near top
       if (y < 100) setScrolledAway(false);
       else if (y > lastY.current + 4) setScrolledAway(true);
       else if (y < lastY.current - 4) setScrolledAway(false);
@@ -50,7 +49,7 @@ const Header = ({ data }: Props) => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // the regional map stage says when it is stuck to the screen (see RegionStage)
+  // pinned state from RegionStage
   useEffect(() => {
     const onPinned = (event: Event) => setYielding((event as CustomEvent<boolean>).detail);
     window.addEventListener(STAGE_PINNED_EVENT, onPinned);
@@ -97,7 +96,6 @@ const Header = ({ data }: Props) => {
       <div className="bg-cream-background">
         <div className={`container h-[clamp(70px,4.526vw,86px)] ${columns}`}>
           <Link href="/" aria-label="Gulf Cryo home" className="w-fit">
-            {/* Figma: 126×62 from 1900px up, scaling down below */}
             <Image src={data.logo} alt="Gulf Cryo" width={126} height={62} priority className="h-[clamp(46px,3.263vw,62px)] w-auto" />
           </Link>
 
