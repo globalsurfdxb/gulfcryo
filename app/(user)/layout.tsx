@@ -8,6 +8,8 @@ import { headerData, footerData } from "@/app/components/common/data";
 export const metadata: Metadata = {
   title: "Gulf Cryo",
   description: "Gulf Cryo",
+  // staging: keep every page out of search results (remove at launch, with the header in next.config.ts)
+  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
 };
 
 export const viewport: Viewport = {
