@@ -149,7 +149,7 @@ const RegionStage = ({ data }: Props) => {
   return (
     <div ref={trackRef} className={styles.track} style={{ "--rs-steps": total } as CSSProperties}>
       <div ref={pinRef} className={`${styles.pin} py-70`}>
-        <div className="container grid gap-y-50 lg:grid-cols-[minmax(0,637fr)_minmax(0,921fr)] lg:items-center lg:gap-x-[2.6%] xl:[@media(min-height:640px)_and_(max-height:779px)]:grid-cols-2">
+        <div className="container grid gap-y-50 lg:grid-cols-[minmax(0,680fr)_minmax(0,878fr)] 3xl:[@media(min-height:780px)]:grid-cols-[minmax(0,637fr)_minmax(0,921fr)] lg:items-center 3xl:gap-x-[2.6%] xl:[@media(min-height:640px)_and_(max-height:779px)]:grid-cols-2">
           <div className="flex min-w-0 flex-col gap-[clamp(24px,5.26vw,100px)] xl:[@media(min-height:640px)]:gap-[clamp(24px,min(5.26vw,(100svh-620px)*0.5),100px)]">
             <div>
               {/* stepper (unpinned only) */}

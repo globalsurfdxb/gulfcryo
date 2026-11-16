@@ -178,7 +178,7 @@ const RegionMap = ({ data, layer, inView }: Props) => {
     <div
       ref={mapRef}
       // cqw sizes; dot rounded to whole px
-      className="@container relative [--rs-mk-gap:clamp(1px,0.217cqw,2px)] [--rs-mk-row:clamp(5px,0.87cqw,8px)] [--rs-mk-step:clamp(5px,0.87cqw,8px)] [--rs-mk:clamp(4px,0.68cqw,6.5px)] [--rs-pill:clamp(10px,1.629cqw,15px)]"
+      className="@container relative [--rs-mk-gap:clamp(1.5px,0.38cqw,3.5px)] [--rs-mk-row:clamp(5px,0.87cqw,8px)] [--rs-mk-step:clamp(5px,0.87cqw,8px)] [--rs-mk:clamp(4px,0.68cqw,6.5px)] [--rs-pill:clamp(10px,1.629cqw,15px)]"
       data-revealed={revealed}
       data-inview={inView}
       style={{ aspectRatio: `${W} / ${H}` }}
@@ -346,7 +346,7 @@ const RegionMap = ({ data, layer, inView }: Props) => {
                 className={`${styles.arrive} absolute top-[calc(var(--y)*1%)] inline-flex min-h-[2em] cursor-pointer gap-[0.2667em] rounded-[1em] px-[0.5333em] text-left font-museo-sans-300 text-(length:--rs-pill) tracking-[0.024em] whitespace-nowrap backdrop-blur-[8.67px] transition-colors duration-280 ease-[cubic-bezier(0.4,0,0.2,1)] before:absolute before:-inset-1.5 before:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary ${PILL_SIDE[side]} ${
                   isLifted
                     ? // capped to the room on its side
-                      "z-5 max-w-[max(13em,calc(var(--room)*1cqw-1.5cqw))] -translate-y-[1.175em] items-start bg-primary py-[0.5em] leading-[1.35] text-white"
+                      `${styles.pop} ${side === "left" ? "origin-right" : "origin-left"} z-5 max-w-[max(13em,calc(var(--room)*1cqw-1.5cqw))] -translate-y-[1.175em] items-start bg-primary py-[0.5em] leading-[1.35] text-white`
                     : `z-3 -translate-y-1/2 items-center bg-primary/16 leading-none text-text-color/70 ${PILL_COMPACT[side]}`
                 }`}
                 aria-pressed={isLifted}
