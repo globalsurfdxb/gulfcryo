@@ -1,0 +1,219 @@
+/* ==================================================================
+   REGIONAL SCALE: THE PINNED MAP STAGE
+   Layout, type, colours and states are Tailwind classes in RegionStage.tsx
+   and RegionMap.tsx. Only what Tailwind cannot express cleanly lives here:
+   the pinning maths (read back by the script) and the looping animations.
+   Scoped to this section (CSS Module), so nothing here touches globals.css.
+   ================================================================== */
+
+/* ---------------- pinning ----------------
+   Wide and tall enough: the stage sticks while the page scrolls through one
+   step (60svh) per chapter, then lets go. The script reads `position: sticky`
+   from here, so this query decides when the stage pins. Keep it in step with
+   the `xl:[@media(min-height:640px)]:` classes in RegionStage.tsx. */
+@media (min-width: 1280px) and (min-height: 640px) {
+  .track {
+    /* the stage's own height (measured, --rs-pin-h) plus the scroll steps (--rs-steps, set inline) */
+    height: calc(var(--rs-pin-h, 100svh) + var(--rs-steps) * 60svh);
+  }
+
+  .pin {
+    position: sticky;
+    /* centred in the screen, below the header while it is showing (--header-offset is set by
+       the Header: its height when visible, 0px once it has slid away). On short screens the
+       padding (py-70) may slide off-screen, the content may not. */
+    top: calc(
+      var(--header-offset, 0px) +
+        max(
+          calc(var(--space-70) * -1),
+          calc((100svh - var(--header-offset, 0px) - var(--rs-pin-h, 100svh)) / 2)
+        )
+    );
+    transition: top 500ms ease-out;
+  }
+}
+
+/* ---------------- supply moving along the connections ---------------- */
+.flow {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 6.4;
+  stroke-linecap: round;
+  stroke-dasharray: 30 158;
+  opacity: 0;
+  transition: opacity 280ms cubic-bezier(0.4, 0, 0.2, 1);
+  animation: rs-flow 5200ms linear infinite paused;
+  animation-delay: calc(var(--i) * -440ms);
+}
+
+.flowHalo {
+  stroke: rgb(54 88 136 / 0.2);
+  stroke-width: 16;
+}
+
+.flow[data-state="on"] {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+@keyframes rs-flow {
+  from {
+    stroke-dashoffset: 188;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------------- shared expertise across the network (people chapter) ---------------- */
+.chord {
+  fill: none;
+  stroke: rgb(54 88 136 / 0.6);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 8 14;
+  opacity: 0;
+  transition: opacity 380ms cubic-bezier(0.4, 0, 0.2, 1);
+  animation: rs-march 3200ms linear infinite paused;
+}
+
+.chord[data-state="on"] {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+@keyframes rs-march {
+  from {
+    stroke-dashoffset: 44;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------------- a ring pulsing out of each market ---------------- */
+.pulse {
+  fill: none;
+  stroke: rgb(54 88 136 / 0.6);
+  stroke-width: 2.4;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pulse[data-state="on"] {
+  animation: rs-ping 2600ms cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: calc(var(--i) * 360ms);
+}
+
+@keyframes rs-ping {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.62);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+/* ---------------- the ring behind the lifted market ----------------
+   It scales in (on the wrapper), then breathes: a slow, slight swell (on the image),
+   so the two never fight over the same property. */
+.ringIn {
+  animation: rs-ring-in 560ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+@keyframes rs-ring-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+/* two loops on separate properties, so they run together: a slow turn (rotate) and a long,
+   shallow breath (scale + opacity) on a sine-like curve, so it never seems to stop and start */
+.breathe {
+  animation:
+    rs-spin 24s linear infinite,
+    rs-breathe 5200ms cubic-bezier(0.37, 0, 0.63, 1) 560ms infinite alternate;
+}
+
+@keyframes rs-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes rs-breathe {
+  from {
+    scale: 1;
+    opacity: 1;
+  }
+  to {
+    scale: 1.08;
+    opacity: 0.72;
+  }
+}
+
+/* a small map: thicker lines so they still read (the map is the @container) */
+@container (max-width: 560px) {
+  .flow {
+    stroke-width: 10;
+  }
+  .flowHalo {
+    stroke-width: 24;
+  }
+  .chord,
+  .pulse {
+    stroke-width: 4.5;
+  }
+}
+
+/* ---------------- entrance: pills and dots arrive as the map first comes into view ---------------- */
+[data-revealed="false"] .arrive {
+  opacity: 0;
+}
+
+[data-revealed="true"] .arrive {
+  /* only a "from" frame, so each one settles into whatever state it is in */
+  animation: rs-arrive 520ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--d) * 1ms);
+}
+
+@keyframes rs-arrive {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+/* nothing animates while the map is off-screen */
+[data-inview="false"] .flow,
+[data-inview="false"] .chord,
+[data-inview="false"] .pulse,
+[data-inview="false"] .breathe {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin {
+    transition: none;
+  }
+
+  .flow {
+    display: none;
+  }
+
+  .chord,
+  .pulse,
+  .ringIn,
+  .breathe,
+  [data-revealed="true"] .arrive {
+    animation: none;
+  }
+
+  .pulse[data-state="on"] {
+    opacity: 0.6;
+  }
+}
