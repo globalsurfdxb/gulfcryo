@@ -12,10 +12,14 @@ type Props = {
 
 // the bar fills under the current step, then moves to the next and loops; clicking a step jumps to it.
 // The parent owns `current`, so it can change other things (e.g. the image) with the step.
+// equal shares of the width; from 3xl, fixed 125px tabs with 28px between them.
+// The steps and the fill share it, so the fill always sits exactly under its step.
+const columns = "grid grid-cols-[repeat(var(--steps),minmax(0,1fr))] 3xl:grid-cols-[repeat(var(--steps),125px)] 3xl:gap-x-[28px]";
+
 const StepProgress = ({ steps, current, onChange, duration = 4 }: Props) => {
   return (
-    <div>
-      <ol className="grid" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
+    <div style={{ "--steps": steps.length } as React.CSSProperties}>
+      <ol className={columns}>
         {steps.map((step, i) => (
           <li key={step}>
             <button
@@ -31,12 +35,12 @@ const StepProgress = ({ steps, current, onChange, duration = 4 }: Props) => {
       </ol>
 
       {/* track across all steps; the fill sits under the current step and grows left → right */}
-      <div className="relative mt-[15px] h-[5px] rounded-[5px] bg-white/10">
+      <div className={`mt-[15px] h-[5px] rounded-[5px] bg-white/10 ${columns}`}>
         <motion.span
           key={current}
           aria-hidden="true"
-          className="absolute inset-y-0 origin-left rounded-[5px] bg-linear-to-r from-white to-white/0"
-          style={{ left: `${(current / steps.length) * 100}%`, width: `${100 / steps.length}%` }}
+          className="origin-left rounded-[5px] bg-linear-to-r from-white to-white/0"
+          style={{ gridColumnStart: current + 1 }}
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
           transition={{ duration, ease: "linear" }}
