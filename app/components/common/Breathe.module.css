@@ -1,0 +1,17 @@
+/* slow breathing for decorative shapes; set transform-origin where used */
+.breathe {
+  animation: breathe 5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+}
+
+@keyframes breathe {
+  to {
+    scale: 1.08;
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breathe {
+    animation: none;
+  }
+}
