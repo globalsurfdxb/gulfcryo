@@ -1,3 +1,6 @@
+"use client";
+
+import { useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import ArrowIcon from "@/app/components/common/ArrowIcon";
@@ -6,6 +9,33 @@ import { deliveryData } from "../data";
 type Props = (typeof deliveryData.partners)[number] & {
   active: boolean;
   onActivate: () => void;
+};
+
+type Stat = Props["stats"][number];
+
+// baseline-aligned on one line, centred when the label wraps to two
+const StatRow = ({ stat, first }: { stat: Stat; first: boolean }) => {
+  const labelRef = useRef<HTMLElement>(null);
+  const [wraps, setWraps] = useState(false);
+
+  useLayoutEffect(() => {
+    const label = labelRef.current;
+    if (!label) return;
+    const check = () => setWraps(label.offsetHeight > parseFloat(getComputedStyle(label).fontSize) * 1.8);
+    check();
+    const observer = new ResizeObserver(check);
+    observer.observe(label);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className={`flex gap-2.5 ${wraps ? "items-center" : "items-baseline"} ${first ? "" : "mt-5 3xl:mt-6 border-t border-white/20 pt-5 3xl:pt-6"}`}>
+      <dt className="shrink-0 font-museo-sans-300 text-50 leading-[0.8]">{stat.value}</dt>
+      <dd ref={labelRef} className="min-w-0 text-description leading-[-1%] line-clamp-2" title={stat.label}>
+        {stat.label}
+      </dd>
+    </div>
+  );
 };
 
 
@@ -67,12 +97,7 @@ const PartnerCard = ({ name, description, image, imageAlt, href, stats, footer, 
 
           <dl className="mt-50 flex flex-col">
             {stats.map((stat, i) => (
-              <div key={stat.label} className={`flex items-baseline gap-2.5 ${i > 0 ? "mt-6 border-t border-white/20 pt-6" : ""}`}>
-                <dt className="shrink-0 font-museo-sans-300 text-50 leading-[0.8]">{stat.value}</dt>
-                <dd className="min-w-0 text-description leading-[-1%] line-clamp-1" title={stat.label}>
-                  {stat.label}
-                </dd>
-              </div>
+              <StatRow key={stat.label} stat={stat} first={i === 0} />
             ))}
           </dl>
 
