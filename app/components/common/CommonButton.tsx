@@ -22,7 +22,7 @@ const CommonButton = ({ label, href, variant = "secondary", className = "", icon
   return (
     <Link
       href={href}
-      className={`inline-flex w-fit max-h-15 items-center gap-5 rounded-full border px-50 py-5 uppercase ${styles.button} ${className}`}
+      className={`inline-flex h-[clamp(42px,60px-(1601px-100vw)*0.03,60px)] w-fit items-center gap-5 rounded-full border px-50 uppercase ${styles.button} ${className}`}
     >
       <span className="text-description-2 text-trim text-nowrap">{label}</span>
       <Image

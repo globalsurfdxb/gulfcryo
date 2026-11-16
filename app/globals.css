@@ -127,7 +127,7 @@ input:-webkit-autofill:active {
 --text-24: clamp(16px, 24px - (1900px - 100vw) / 115, 24px);
 
 /* fluid: 22px → 18px */
---text-22: clamp(18px, 18px + (100vw - 420px) * 4 / 1480, 22px);
+--text-22: clamp(16px, 22px - (1900px - 100vw) * 0.006, 22px);
 
 /* fluid: 19px → 16px */
 --text-19: clamp(16px, 16px + (100vw - 420px) * 3 / 1480, 19px);
