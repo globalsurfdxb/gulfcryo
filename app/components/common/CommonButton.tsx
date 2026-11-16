@@ -6,11 +6,11 @@ type Props = {
   href: string;
   variant?: "secondary" | "outline" | "outline-dark";
   className?: string;
-  // extra classes for the arrow, e.g. "rotate-90" to point it down
+  // extra arrow classes, e.g. rotate-90
   iconClassName?: string;
 };
 
-// the icon ships in primary blue; brightness-0 + invert turns it white
+// brightness-0 invert turns the icon white
 const variants = {
   secondary: { button: "bg-secondary border-secondary text-white", icon: "brightness-0 invert" },
   outline: { button: "bg-transparent border-white/10 text-white", icon: "brightness-0 invert" },

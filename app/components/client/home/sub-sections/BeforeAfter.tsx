@@ -6,15 +6,13 @@ import Image from "next/image";
 type Props = {
   before: { image: string; alt: string };
   after: { image: string; alt: string };
-  // where the divider starts, in % from the left
+  // initial divider position (%)
   initial?: number;
   className?: string;
 };
 
 const clamp = (value: number) => Math.min(100, Math.max(0, value));
 
-// "after" fills the frame; "before" sits on top, clipped to the left of the divider.
-// Drag the divider (or focus it and use the arrow keys) to reveal more of either image.
 const BeforeAfter = ({ before, after, initial = 37.8, className = "" }: Props) => {
   const frameRef = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState(initial);
@@ -53,12 +51,12 @@ const BeforeAfter = ({ before, after, initial = 37.8, className = "" }: Props) =
     >
       <Image src={after.image} alt={after.alt} fill sizes="100vw" className="object-cover" draggable={false} />
 
-      {/* before: same size as the frame, clipped at the divider so the two images line up */}
+      {/* before, clipped at divider */}
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
         <Image src={before.image} alt={before.alt} fill sizes="100vw" className="object-cover" draggable={false} />
       </div>
 
-      {/* divider: a wide invisible hit area around the 3px line, so it is easy to grab */}
+      {/* divider with wide hit area */}
       <div
         role="slider"
         tabIndex={0}
@@ -75,7 +73,7 @@ const BeforeAfter = ({ before, after, initial = 37.8, className = "" }: Props) =
         className={`group absolute inset-y-0 z-10 flex w-10 -translate-x-1/2 touch-none justify-center outline-none ${dragging ? "cursor-grabbing" : "cursor-grab"}`}
       >
         <span aria-hidden="true" className="h-full w-[3px] bg-white" />
-        {/* pill handle: 23×63, radius 61 */}
+        {/* handle */}
         <span
           aria-hidden="true"
           className="absolute top-1/2 left-1/2 flex h-[63px] w-[23px] -translate-1/2 items-center justify-center rounded-[61px] bg-white text-text-color shadow-sm group-focus-visible:ring-2 group-focus-visible:ring-secondary"

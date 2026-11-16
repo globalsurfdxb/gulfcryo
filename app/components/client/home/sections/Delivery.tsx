@@ -16,7 +16,7 @@ type Props = {
 const Delivery = ({ data }: Props) => {
   const [swiper, setSwiper] = useState<SwiperType | null>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
-  // the centre card of the first three starts active; hovering a card makes it the active one
+  // centre card active by default
   const [activeIndex, setActiveIndex] = useState(1);
 
   const updateEdges = (s: SwiperType) => setEdges({ start: s.isBeginning, end: s.isEnd });

@@ -48,7 +48,7 @@
   display: none;
 }
 
-/* Override: show scrollbar only inside elements with this class */
+/* show scrollbar inside this class */
 .show-scrollbar::-webkit-scrollbar {
   display: block;
   width: 6px;
@@ -63,7 +63,7 @@
   border-radius: 0 5px 5px 0;
 }
 
-/* Firefox uses a different property entirely, not ::-webkit-scrollbar */
+/* Firefox */
 .show-scrollbar {
   scrollbar-width: thin;
   scrollbar-color: #F3F3F3 transparent;
@@ -76,7 +76,7 @@ html {
   -ms-overflow-style: none;
 }
 
-/* stop any browser from faux-bolding the font style */
+/* no faux bold */
 body {
   font-synthesis-weight: none;
 }
@@ -101,7 +101,7 @@ input:-webkit-autofill:active {
 }
 
 /* ---------- Variables ---------- */
-/* NOTE: colour values carried over from Unity Excellence — replace with Gulf Cryo brand colours */
+/* TODO: replace with Gulf Cryo brand colours */
 :root {
 --background: #ffffff;
 --cream-background: #F3F3F3;
@@ -111,82 +111,82 @@ input:-webkit-autofill:active {
 --text-color: #1C1C1C;
 --border-color: #EEEEEE;
 
-/* 90px from 1900px up, ~67px at 1440px, ~59px at 1280px, bottoming out at 36px (steeper so mid screens stay smaller) */
+/* fluid: 90px → 36px */
 --text-90: clamp(36px, 90px - (1900px - 100vw) / 20, 90px);
 
-/* 60px from 1900px up, ~47px at 1440px, ~43px at 1280px, bottoming out at 30px (steeper for mid screens) */
+/* fluid: 60px → 30px */
 --text-60: clamp(30px, 60px - (1900px - 100vw) / 36, 60px);
 
-/* 50px from 1900px up, ~40px at 1440px, ~37px at 1280px, bottoming out at 28px (steeper for mid screens) */
+/* fluid: 50px → 28px */
 --text-50: clamp(28px, 50px - (1900px - 100vw) / 48, 50px);
 
-/* 30px → 22px at 420px, 30px from 1900px up */
+/* fluid: 30px → 22px */
 --text-30: clamp(22px, 22px + (100vw - 420px) * 8 / 1480, 30px);
 
-/* 24px from 1900px up, ~20px at 1440px, ~18.5px at 1280px, bottoming out at 16px (steeper for mid screens) */
+/* fluid: 24px → 16px */
 --text-24: clamp(16px, 24px - (1900px - 100vw) / 115, 24px);
 
-/* 22px → 18px at 420px, 22px from 1900px up */
+/* fluid: 22px → 18px */
 --text-22: clamp(18px, 18px + (100vw - 420px) * 4 / 1480, 22px);
 
-/* 19px → 16px at 420px, 19px from 1900px up */
+/* fluid: 19px → 16px */
 --text-19: clamp(16px, 16px + (100vw - 420px) * 3 / 1480, 19px);
 
-/* 18px → 16px at 420px, 18px from 1900px up */
+/* fluid: 18px → 16px */
 --text-18: clamp(16px, 16px + (100vw - 420px) * 2 / 1480, 18px);
 
-/* 16px → 14px at 420px, 16px from 1900px up */
+/* fluid: 16px → 14px */
 --text-16: clamp(14px, 14px + (100vw - 420px) * 2 / 1480, 16px);
 
-/* 15px → 13px at 420px, 15px from 1900px up */
+/* fluid: 15px → 13px */
 --text-15: clamp(13px, 13px + (100vw - 420px) * 2 / 1480, 15px);
 
-/* 14px → 12px at 420px, 14px from 1900px up */
+/* fluid: 14px → 12px */
 --text-14: clamp(12px, 12px + (100vw - 420px) * 2 / 1480, 14px);
 
-/* 200px from 1900px up, ~154px at 1440px, ~138px at 1280px, bottoming out at 100px (steeper so mid screens stay tighter) */
+/* fluid: 200px → 100px */
 --space-200: clamp(100px, 200px - (1900px - 100vw) / 10, 200px);
 
-/* 180px from 1900px up, ~138px at 1440px, ~124px at 1280px, bottoming out at 90px (steeper so mid screens stay tighter) */
+/* fluid: 180px → 90px */
 --space-180: clamp(90px, 180px - (1900px - 100vw) / 11, 180px);
 
-/* 140px from 1900px up, ~109px at 1440px, ~99px at 1280px, bottoming out at 75px (steeper so mid screens stay tighter) */
+/* fluid: 140px → 75px */
 --space-140: clamp(75px, 140px - (1900px - 100vw) / 15, 140px);
 
-/* 135px from 1900px up, ~104px at 1440px, ~94px at 1280px, bottoming out at 72px (steeper so mid screens stay tighter) */
+/* fluid: 135px → 72px */
 --space-135: clamp(72px, 135px - (1900px - 100vw) / 15, 135px);
 
-/* 130px from 1900px up, ~101px at 1440px, ~91px at 1280px, bottoming out at 70px (steeper so mid screens stay tighter) */
+/* fluid: 130px → 70px */
 --space-130: clamp(70px, 130px - (1900px - 100vw) / 16, 130px);
 
-/* 120px from 1900px up, ~93px at 1440px, ~84px at 1280px, bottoming out at 65px (steeper so mid screens stay tighter) */
+/* fluid: 120px → 65px */
 --space-120: clamp(65px, 120px - (1900px - 100vw) / 17, 120px);
 
-/* 100px from 1900px up, ~78px at 1440px, ~70px at 1280px, bottoming out at 60px (steeper so mid screens stay tighter) */
+/* fluid: 100px → 60px */
 --space-100: clamp(60px, 100px - (1900px - 100vw) / 21, 100px);
 
-/* 90px from 1900px up, ~70px at 1440px, ~63px at 1280px, bottoming out at 50px (steeper so mid screens stay tighter) */
+/* fluid: 90px → 50px */
 --space-90: clamp(50px, 90px - (1900px - 100vw) / 23, 90px);
 
-/* 80px from 1900px up, ~62px at 1440px, ~56px at 1280px, bottoming out at 40px (steeper so mid screens stay tighter) */
+/* fluid: 80px → 40px */
 --space-80: clamp(40px, 80px - (1900px - 100vw) / 26, 80px);
 
-/* 70px from 1900px up, ~55px at 1440px, ~49px at 1280px, bottoming out at 40px (steeper so mid screens stay tighter) */
+/* fluid: 70px → 40px */
 --space-70: clamp(40px, 70px - (1900px - 100vw) / 30, 70px);
 
-/* 60px from 1900px up, ~47px at 1440px, ~42px at 1280px, bottoming out at 40px (steeper so mid screens stay tighter) */
+/* fluid: 60px → 40px */
 --space-60: clamp(40px, 60px - (1900px - 100vw) / 35, 60px);
 
-/* 50px from 1900px up, ~39px at 1440px, ~35px at 1280px, bottoming out at 30px (steeper so mid screens stay tighter) */
+/* fluid: 50px → 30px */
 --space-50: clamp(30px, 50px - (1900px - 100vw) / 42, 50px);
 
-/* 40px → 24px at 420px, 40px from 1900px up */
+/* fluid: 40px → 24px */
 --space-40: clamp(24px, 24px + (100vw - 420px) * 16 / 1480, 40px);
 
-/* 30px → 20px at 420px, 30px from 1900px up */
+/* fluid: 30px → 20px */
 --space-30: clamp(20px, 20px + (100vw - 420px) * 10 / 1480, 30px);
 
-/* 20px → 14px at 420px, 20px from 1900px up */
+/* fluid: 20px → 14px */
 --space-20: clamp(14px, 14px + (100vw - 420px) * 6 / 1480, 20px);
 }
 

@@ -36,7 +36,7 @@ const Sectors = ({ data }: Props) => {
       />
 
       <div className="container flex flex-col xl:min-h-[min(50.1vw,952px)] xl:flex-row">
-        {/* left: title + sector tabs */}
+        {/* left */}
         <div className="relative flex flex-col justify-between gap-200 py-130 3xl:w-[53.6%] max-3xl:pr-30">
           <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} light />
 
@@ -53,7 +53,6 @@ const Sectors = ({ data }: Props) => {
                     aria-pressed={isActive}
                     className={`flex cursor-pointer items-center gap-3.75 text-left text-22 uppercase leading-[1.272727272727] tracking-[0.01636em] text-white`}
                   >
-                    {/* inactive: icon 50% + text white/50, and the pair wrapped at 60% */}
                     <span className={`flex items-center gap-3.75 transition-opacity duration-400 ${isActive ? "opacity-100" : "opacity-60"}`}>
                       <Image
                         src={sector.icon}
@@ -62,7 +61,7 @@ const Sectors = ({ data }: Props) => {
                         height={24}
                         className={`size-6 shrink-0 transition-opacity duration-400 ${isActive ? "opacity-100" : "opacity-50"}`}
                       />
-                      {/* the invisible bold copy always reserves the bold width, so switching weight never resizes the columns */}
+                      {/* bold copy reserves width */}
                       <span className="mr-[5px] grid">
                         <span aria-hidden="true" className="invisible col-start-1 row-start-1 font-museo-sans-700">
                           {sector.name}
@@ -83,14 +82,14 @@ const Sectors = ({ data }: Props) => {
             })}
           </ul>
 
-          {/* separator: full section height, fading out at the top and bottom */}
+          {/* separator */}
           <span
             aria-hidden="true"
             className="absolute inset-y-0 right-0 hidden w-px bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.7)_50%,rgba(255,255,255,0)_100%)] xl:block"
           />
         </div>
 
-        {/* right: buttons + active sector details */}
+        {/* right */}
         <div className="flex flex-1 flex-col justify-between gap-60 pl-60 min-[1900px]:pl-[72px] py-135 text-white">
           <div className="flex flex-wrap gap-2.5">
             {data.buttons.map((button) => (
@@ -98,7 +97,7 @@ const Sectors = ({ data }: Props) => {
             ))}
           </div>
 
-          {/* key remounts the block so each sector's details fade in */}
+          {/* key remount replays fade */}
           <motion.div
             key={active.name}
             initial={{ opacity: 0, y: 10 }}

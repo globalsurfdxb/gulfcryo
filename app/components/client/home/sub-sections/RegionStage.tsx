@@ -18,15 +18,12 @@ type FigureProps = {
   value: string;
   // true while the figure's chapter is the one on screen
   play: boolean;
-  // shown as written instead of counting up (years, and values like "H₂ + CCU")
+  // shown as written, no count-up
   still?: boolean;
   className?: string;
 };
 
-// A figure that counts up each time its chapter comes on: only its last 100 (500,000 runs from
-// 499,900), on a long, soft ease-out. Text without digits ("XX") and still values stay as written.
-// The final value is laid out underneath (invisible) to hold the figure's width, so neither it nor
-// anything beside it shifts while the digits change; the server renders the final value.
+// counts up the last 100; hidden final value holds the width
 const COUNT_SPAN = 100;
 
 const Figure = ({ value, play, still = false, className = "" }: FigureProps) => {
@@ -68,12 +65,9 @@ const Figure = ({ value, play, still = false, className = "" }: FigureProps) => 
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
-// Where the stage pins: `xl:[@media(min-height:640px)]:` in the classes below, and the same
-// query in RegionStage.module.css (which holds the sticky maths the script reads back).
-// Anywhere else (`max-xl:` or `[@media(max-height:639.98px)]:`) the stepper changes chapters.
+// pin query must match RegionStage.module.css
 
-// Every chapter sits in the same grid cell. Pinned, the block is as tall as the tallest one and
-// the chapters cross-fade; not pinned, only the chapter on show is laid out, fading in as it arrives.
+// chapters share one grid cell and cross-fade
 const layerClass = (on: boolean) =>
   `col-start-1 row-start-1 min-w-0 transition-[opacity,translate] duration-[280ms,520ms] ease-[cubic-bezier(0.4,0,0.2,1),cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none ${
     on
@@ -81,18 +75,15 @@ const layerClass = (on: boolean) =>
       : "pointer-events-none translate-y-3.5 opacity-0 max-xl:hidden [@media(max-height:639.98px)]:hidden"
   }`;
 
-// The stage: text and figures on the left, the map on the right.
-// Where it is wide and tall enough (see the pinning query in the CSS) it sticks to the screen while
-// the page scrolls through one step per chapter; the chapter on show follows the scroll position.
-// Anywhere else it sits in the normal flow and the stepper changes the chapter.
+// pins and scroll-steps chapters when roomy; stepper otherwise
 const RegionStage = ({ data }: Props) => {
   const total = data.layers.length;
   const trackRef = useRef<HTMLDivElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  // how full the progress rail is, 0 to 1 (a motion value, so scrolling does not re-render)
+  // rail fill 0-1 (motion value, no re-render)
   const fill = useMotionValue(1 / total);
-  // the rail's fill grows in height rather than scale, so its rounded ends keep their shape
+  // height, not scale, keeps rounded ends
   const fillHeight = useTransform(fill, (value) => `${value * 100}%`);
   const inView = useInView(pinRef, { amount: 0.3 });
 
@@ -104,7 +95,7 @@ const RegionStage = ({ data }: Props) => {
     let frame = 0;
     let pinned = false;
     let pad = 0;
-    // whether the stage is stuck to the screen right now; the Header listens and stays out of the way
+    // pinned state, read by the Header
     let engaged = false;
     const setEngaged = (value: boolean) => {
       if (value === engaged) return;
@@ -112,7 +103,7 @@ const RegionStage = ({ data }: Props) => {
       window.dispatchEvent(new CustomEvent(STAGE_PINNED_EVENT, { detail: value }));
     };
 
-    // where the page is within the pinned stretch decides the chapter
+    // scroll position picks the chapter
     const update = () => {
       frame = 0;
       if (!pinned) return setEngaged(false);
@@ -120,9 +111,7 @@ const RegionStage = ({ data }: Props) => {
       const pinHeight = pin.offsetHeight;
       const distance = rect.height - pinHeight;
       if (distance <= 0) return setEngaged(false);
-      // where the stage rests while pinned (centred; mirrors `top` in the CSS, header aside).
-      // Leaving the header out keeps this steady while the header slides, so hiding it cannot
-      // in turn un-pin the stage and bring it back
+      // rest position ignores the header, so hiding it can't un-pin
       const rest = Math.max(-pad, (window.innerHeight - pinHeight) / 2);
       setEngaged(rect.top < rest - 2 && rect.bottom > rest + pinHeight + 2);
       const progress = clamp01((rest - rect.top) / distance);
@@ -133,7 +122,7 @@ const RegionStage = ({ data }: Props) => {
       if (!frame) frame = requestAnimationFrame(update);
     };
 
-    // the CSS decides whether the stage pins; the track needs the stage's height to size itself
+    // track needs the stage height
     const measure = () => {
       const style = getComputedStyle(pin);
       pinned = style.position === "sticky";
@@ -160,12 +149,10 @@ const RegionStage = ({ data }: Props) => {
   return (
     <div ref={trackRef} className={styles.track} style={{ "--rs-steps": total } as CSSProperties}>
       <div ref={pinRef} className={`${styles.pin} py-70`}>
-        {/* Figma (1900): 637px of text, 921px of map; short pinned screens split it evenly */}
         <div className="container grid gap-y-50 lg:grid-cols-[minmax(0,637fr)_minmax(0,921fr)] lg:items-center lg:gap-x-[2.6%] xl:[@media(min-height:640px)_and_(max-height:779px)]:grid-cols-2">
-          {/* text to figures: 100px at most (Figma, 1900); short pinned screens give this gap up first */}
           <div className="flex min-w-0 flex-col gap-[clamp(24px,5.26vw,100px)] xl:[@media(min-height:640px)]:gap-[clamp(24px,min(5.26vw,(100svh-620px)*0.5),100px)]">
             <div>
-              {/* changes the chapter where the stage is not pinned (hidden while it is) */}
+              {/* stepper (unpinned only) */}
               <ol className="mb-30 flex gap-2 xl:[@media(min-height:640px)]:hidden" aria-label="Regional capabilities">
                 {data.layers.map((layer, i) => (
                   <li key={layer.id} className="contents">
@@ -182,8 +169,7 @@ const RegionStage = ({ data }: Props) => {
                 ))}
               </ol>
 
-              {/* the progress rail beside the heading (pinned only). Figma (1900): 5px wide, 119px tall,
-                  fully rounded; the track is text-color/10, the fill primary */}
+              {/* progress rail (pinned only) */}
               <div className="relative xl:[@media(min-height:640px)]:pl-[clamp(24px,2.37vw,45px)]">
                 <span
                   className="absolute top-2 left-0 hidden h-[clamp(84px,6.26vw,119px)] w-1.25 overflow-hidden rounded-[50px] bg-text-color/10 xl:[@media(min-height:640px)]:block"
@@ -224,12 +210,8 @@ const RegionStage = ({ data }: Props) => {
                         </span>
                       </p>
 
-                      {/* Figma: a 1px rule with a linear gradient, #1C1C1C from 0% at the top to its full stop at the bottom */}
                       <span className="self-stretch bg-linear-to-b from-text-color/0 to-text-color/15" aria-hidden="true" />
 
-                      {/* four rows sit closer, so the longest chapter is not much taller than the rest */}
-                      {/* Figma: the columns sit on a shared bottom line, 30px either side of the rule, and the rule
-                          reaches 26px above the list (the list's top padding, which the rule stretches over) */}
                       <ul className={`flex flex-col pt-[clamp(18px,1.37vw,26px)] ${layer.facts.length >= 4 ? "gap-1.5" : "gap-20"}`}>
                         {layer.facts.map((fact) => (
                           <li key={fact.label} className="flex flex-wrap items-baseline gap-x-1">
@@ -259,7 +241,6 @@ const RegionStage = ({ data }: Props) => {
                 {data.legend.map((item) => (
                   <li
                     key={item.kind}
-                    // Figma: 10×10 key, 8px to the text; 15px Museo Sans 300, leading 1, tracking 0.024em, text-color/70
                     className="flex items-center gap-2 font-museo-sans-300 text-15 leading-none tracking-[0.024em] text-text-color/70"
                   >
                     <span
@@ -276,7 +257,7 @@ const RegionStage = ({ data }: Props) => {
                 ))}
               </ul>
 
-              {/* only the chapter on show can be reached; the others are inert */}
+              {/* inactive chapters are inert */}
               <div className="mt-40 grid">
                 {data.layers.map((layer, i) => (
                   <div
@@ -293,7 +274,7 @@ const RegionStage = ({ data }: Props) => {
             </div>
           </div>
 
-          {/* stacked, the map comes first */}
+          {/* map first when stacked */}
           <div className="-order-1 min-w-0 lg:order-0">
             <RegionMap data={data} layer={data.layers[active].id} inView={inView} />
           </div>

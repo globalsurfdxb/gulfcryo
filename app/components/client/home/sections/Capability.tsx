@@ -16,7 +16,7 @@ const Capability = ({ data }: Props) => {
         </div>
       </div>
 
-      {/* bottom part: the map stage, pinned while its four chapters scroll by */}
+      {/* pinned map stage */}
       <RegionStage data={data.network} />
     </section>
   );

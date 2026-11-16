@@ -10,24 +10,20 @@ export const heroData = {
 };
 
 // ---------- Regional scale: the map network ----------
-// Every x/y below is a pixel position on region.jpg (1843×1022). The overlay converts them to
-// percentages, so pills, dots and lines stay registered to the image at any size.
-// If the image is replaced, these coordinates must be re-fitted.
+// pixel coords on region.jpg (1843×1022); re-fit if image changes
 
 type RegionMarket = {
   id: string;
   name: string;
-  // centre of the facility's platform on the image
+  // platform centre
   site: [number, number];
-  // where the pill's dot sits (just above the facility); lines and rings connect here
+  // pill dot; lines and rings connect here
   pin: [number, number];
   // which side of the dot the label opens on
   side: "left" | "right";
-  // the capability dots run from the platform's front corner (its lowest point on the image)
-  // along one of its two front edges, towards that edge's far corner, so they follow the
-  // platform's slant. A far corner left of the front corner is the left edge.
+  // capability dots follow a front edge of the platform
   dots: { front: [number, number]; toward: [number, number] };
-  // what is on the ground in this market (country-level counts)
+  // country-level counts
   facilities: {
     asu: number;
     asuUpcoming: number;
@@ -40,13 +36,13 @@ type RegionMarket = {
 };
 
 type RegionLayer = {
-  // drives what the map highlights: production | distribution | people | innovation
+  // map highlight: production | distribution | people | innovation
   id: "production" | "distribution" | "people" | "innovation";
   title: string;
   heading: string;
   body: string;
   lead: { value: string; unit?: string; label?: string; labelBold: string };
-  // still: true shows the value as written instead of counting up (years, and values like "H₂ + CCU")
+  // still: show value as written, no count-up
   facts: { value?: string; label: string; still?: boolean }[];
   buttons: { label: string; href: string }[];
 };
@@ -212,12 +208,9 @@ export const capabilityData = {
     width: 1843,
     height: 1022,
     markets: regionMarkets,
-    // conceptual regional connections between markets, not pipelines or fixed routes.
-    // bend curves the line: 0 is straight, the sign picks the side it bows towards
+    // conceptual links, not pipelines
+    // bend: 0 straight, sign picks side
     links: [
-      // curves chosen so no two lines run close together (away from a market they share) and, where
-      // the route allows, none passes over another market's platform, pin or pill. KSA–Qatar and
-      // KSA–UAE cannot avoid the Gulf markets in their path, so they stay gentle.
       { from: "kw", to: "iq", bend: 0.42 },
       { from: "kw", to: "sa", bend: 0.42 },
       { from: "sa", to: "bh", bend: 0.12 },
@@ -231,10 +224,8 @@ export const capabilityData = {
       { from: "iq", to: "tr", bend: 0.42 },
       { from: "jo", to: "eg", bend: 0.42 },
     ],
-    // shared expertise across the network (drawn on the people chapter only), not physical links
+    // shared expertise (people chapter only)
     chords: [
-      // one link per market, paired and curved so no two lines come near each other and none
-      // passes over another market's platform, pin or pill
       { from: "tr", to: "ae", bend: -0.42 },
       { from: "iq", to: "qa", bend: -0.42 },
       { from: "jo", to: "kw", bend: 0.42 },
@@ -330,10 +321,10 @@ type Sector = {
   gases: string;
 };
 
-// dummy image until each sector's own image arrives — expected at /assets/images/home/sectors/<sector>.jpg
+// placeholder until sector images arrive
 const sectorImage = "/assets/images/home/sectors/healthcare.jpg";
 
-// order matters: the tabs fill column one top to bottom, then column two
+// order matters: tabs fill column one, then two
 const sectors: Sector[] = [
   {
     name: "Healthcare & Pharma",
@@ -505,7 +496,7 @@ export const atcData = {
   titleTwo: "Technology Center",
   description:
     "Located at SPARK, Saudi Arabia, and spanning 90,000 m², the ATC integrates applied research and real-world industrial development. The region's first applied gas technology commercialization hub.",
-  // each step shows its own image; research.jpg stands in until the rest arrive as atc/<step>.jpg
+  // placeholder until atc/<step>.jpg images arrive
   steps: [
     { label: "Research", image: "/assets/images/home/atc/research.jpg", alt: "Applications & Technology Center canopy at SPARK, Saudi Arabia" },
     { label: "Test", image: "/assets/images/home/atc/research.jpg", alt: "Testing at the Applications & Technology Center" },
