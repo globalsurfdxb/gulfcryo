@@ -1,0 +1,30 @@
+import { atcData } from "../data";
+import SectionTitle from "@/app/components/common/SectionTitle";
+import CommonButton from "@/app/components/common/CommonButton";
+import AtcMedia from "../sub-sections/AtcMedia";
+
+type Props = {
+  data: typeof atcData;
+};
+
+const Atc = ({ data }: Props) => {
+  return (
+    <section className="bg-cream-background py-130">
+      <div className="container grid items-center lg:grid-cols-[minmax(0,1fr)_51.06%] min-[1900px]:grid-cols-[minmax(0,1fr)_817px] gap-80">
+        <div>
+          <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
+          <p className="mt-50 max-w-[556px] text-description text-text-color/60">{data.description}</p>
+          <div className="mt-50 flex flex-wrap gap-2.5">
+            {data.buttons.map((button) => (
+              <CommonButton key={button.label} label={button.label} href={button.href} variant="outline-dark" />
+            ))}
+          </div>
+        </div>
+
+        <AtcMedia steps={data.steps} />
+      </div>
+    </section>
+  );
+};
+
+export default Atc;
