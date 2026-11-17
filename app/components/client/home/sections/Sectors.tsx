@@ -17,7 +17,7 @@ const Sectors = ({ data }: Props) => {
   const active = data.sectors[activeIndex];
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#132942] xl:h-full xl:min-h-[min(50.1vw,952px)]">
+    <section className="relative isolate overflow-hidden bg-[#132942] xl:min-h-svh">
       {data.sectors.map((sector, i) => (
         <Image
           key={sector.name}
@@ -35,7 +35,7 @@ const Sectors = ({ data }: Props) => {
         className="absolute inset-0 -z-10 bg-[linear-gradient(232.34deg,rgba(54,89,137,0)_36.28%,rgba(19,41,66,0.8)_86.99%),linear-gradient(0deg,rgba(0,0,0,0.3),rgba(0,0,0,0.3)),linear-gradient(252.69deg,rgba(0,0,0,0)_0%,#000000_100%)]"
       />
 
-      <div className="container flex flex-col xl:h-full xl:min-h-[min(50.1vw,952px)] xl:flex-row">
+      <div className="container flex flex-col xl:min-h-svh xl:flex-row">
         {/* left */}
         <div className="relative flex flex-col justify-between gap-200 py-130 3xl:w-[53.6%] max-3xl:pr-30">
           <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} light />

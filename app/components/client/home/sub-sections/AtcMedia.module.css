@@ -1,0 +1,19 @@
+/* the new step's image wipes in from left to right over the previous one */
+.wipe {
+  animation: atc-wipe 1s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@keyframes atc-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wipe {
+    animation: none;
+  }
+}
