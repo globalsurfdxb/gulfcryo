@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { ctaData } from "../data";
+import styles from "@/app/components/common/Breathe.module.css";
+import ParallaxImage from "@/app/components/common/ParallaxImage";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import CommonButton from "@/app/components/common/CommonButton";
 
@@ -10,7 +12,7 @@ type Props = {
 const Cta = ({ data }: Props) => {
   return (
     <section className="relative isolate overflow-hidden py-180">
-      <Image src={data.image} alt="" fill sizes="100vw" className="-z-20 object-cover" />
+      <ParallaxImage src={data.image} className="-z-20" />
 
       {/* overlay; Figma layer order reversed */}
       <div
@@ -25,7 +27,7 @@ const Cta = ({ data }: Props) => {
         aria-hidden="true"
         width={686}
         height={691}
-        className="pointer-events-none absolute top-0 right-0 -z-10 h-full w-auto max-w-none"
+        className={`${styles.breathe} pointer-events-none absolute top-0 right-0 -z-10 h-full w-auto max-w-none origin-right`}
       />
 
       <div className="container">

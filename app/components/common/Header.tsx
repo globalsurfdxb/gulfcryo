@@ -59,7 +59,7 @@ const Header = ({ data }: Props) => {
   return (
     <header
       ref={headerRef}
-      className={`fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-out ${hidden ? "-translate-y-full" : "translate-y-0"}`}
+      className={`fixed inset-x-0 top-0 z-50 shadow-[0_1px_6px_rgb(19_41_66/0.08)] transition-transform duration-500 ease-out ${hidden ? "-translate-y-full" : "translate-y-0"}`}
     >
       {/* row 1: — | quick links | socials */}
       <div className="hidden bg-primary text-white xl:block">

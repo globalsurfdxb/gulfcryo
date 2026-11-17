@@ -6,6 +6,7 @@ import Sectors from "./sections/Sectors";
 import Energy from "./sections/Energy";
 import Atc from "./sections/Atc";
 import Cta from "./sections/Cta";
+import SlideOver from "./sub-sections/SlideOver";
 import { heroData, capabilityData, deliveryData, statsData, sectorsData, energyData, atcData, ctaData } from "./data";
 
 const Index = () => {
@@ -13,9 +14,16 @@ const Index = () => {
     <>
       <Hero data={heroData} />
       <Capability data={capabilityData} />
-      <Delivery data={deliveryData} />
-      <Stats data={statsData} />
-      <Sectors data={sectorsData} />
+      <SlideOver
+        before={
+          <>
+            <Delivery data={deliveryData} />
+            <Stats data={statsData} />
+          </>
+        }
+      >
+        <Sectors data={sectorsData} />
+      </SlideOver>
       <Energy data={energyData} />
       <Atc data={atcData} />
       <Cta data={ctaData} />

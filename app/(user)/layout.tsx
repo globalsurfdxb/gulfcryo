@@ -3,6 +3,7 @@ import "@/app/globals.css";
 import LenisProvider from "@/app/components/providers/LenisProvider";
 import Header from "@/app/components/common/Header";
 import Footer from "@/app/components/common/Footer";
+import Intro from "@/app/components/common/Intro";
 import { headerData, footerData } from "@/app/components/common/data";
 
 export const metadata: Metadata = {
@@ -16,11 +17,15 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
+// INTRO=false in .env.local skips the intro while developing; production always plays it
+const showIntro = process.env.NODE_ENV !== "development" || process.env.INTRO !== "false";
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
         <LenisProvider>
+          {showIntro && <Intro />}
           <Header data={headerData} />
           {children}
           <Footer data={footerData} />

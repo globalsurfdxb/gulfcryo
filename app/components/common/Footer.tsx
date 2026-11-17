@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { footerData } from "./data";
 import CommonButton from "./CommonButton";
+import styles from "./Breathe.module.css";
 
 type Props = {
   data: typeof footerData;
@@ -17,7 +18,7 @@ const Footer = ({ data }: Props) => {
         aria-hidden="true"
         width={835}
         height={838}
-        className="pointer-events-none absolute top-0 left-0 -z-10 h-full w-auto max-w-none"
+        className={`${styles.breathe} pointer-events-none absolute top-0 left-0 origin-left -z-10 h-full w-auto max-w-none`}
       />
 
       <div className="container pt-120 min-[1900px]:pt-[123px]">

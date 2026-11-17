@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import Image from "next/image";
+import { animate, useInView, useReducedMotion, type AnimationPlaybackControls } from "motion/react";
 
 type Props = {
   before: { image: string; alt: string };
@@ -13,10 +14,28 @@ type Props = {
 
 const clamp = (value: number) => Math.min(100, Math.max(0, value));
 
+// intro: starts here, then springs onto `initial`
+const INTRO_FROM = 88;
+
 const BeforeAfter = ({ before, after, initial = 37.8, className = "" }: Props) => {
   const frameRef = useRef<HTMLDivElement>(null);
-  const [position, setPosition] = useState(initial);
+  const reduce = useReducedMotion();
+  const [position, setPosition] = useState(INTRO_FROM);
   const [dragging, setDragging] = useState(false);
+  const inView = useInView(frameRef, { once: true, amount: 0.5 });
+  const intro = useRef<AnimationPlaybackControls>(null);
+
+  useEffect(() => {
+    if (!inView) return;
+    // one overshoot, then settles exactly on `initial`, no further swings
+    intro.current = animate(INTRO_FROM, reduce ? [initial] : [INTRO_FROM, 24, initial], reduce
+      ? { duration: 0, onUpdate: setPosition }
+      : { duration: 1.4, times: [0, 0.55, 1], ease: [[0.6, 0, 0.35, 1], [0.25, 0.8, 0.3, 1]], onUpdate: setPosition });
+    return () => intro.current?.stop();
+  }, [inView, reduce, initial]);
+
+  // user takes over mid-intro
+  const stopIntro = () => intro.current?.stop();
 
   const moveTo = (clientX: number) => {
     const rect = frameRef.current?.getBoundingClientRect();
@@ -25,6 +44,7 @@ const BeforeAfter = ({ before, after, initial = 37.8, className = "" }: Props) =
   };
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    stopIntro();
     e.currentTarget.setPointerCapture(e.pointerId);
     setDragging(true);
     moveTo(e.clientX);
@@ -41,6 +61,7 @@ const BeforeAfter = ({ before, after, initial = 37.8, className = "" }: Props) =
     else if (e.key === "Home") setPosition(0);
     else if (e.key === "End") setPosition(100);
     else return;
+    stopIntro();
     e.preventDefault();
   };
 
