@@ -115,12 +115,17 @@ const Header = ({ data }: Props) => {
             <Link
               href={data.search.href}
               aria-label={data.search.label}
-              className="flex size-10 3xl:size-12.5 items-center justify-center rounded-full border border-secondary text-primary transition-colors duration-400 hover:bg-secondary hover:text-white"
+              className="group flex size-10 3xl:size-12.5 items-center justify-center rounded-full border border-secondary transition-colors duration-400 hover:bg-secondary"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.8" />
-                <path d="M20 20l-3.5-3.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-              </svg>
+              {/* primary icon; brightness-0 + invert turns it white on hover */}
+              <Image
+                src="/assets/icons/search.svg"
+                alt=""
+                width={20}
+                height={20}
+                aria-hidden="true"
+                className="size-4 3xl:size-5 transition-[filter] duration-400 group-hover:brightness-0 group-hover:invert"
+              />
             </Link>
             <Link
               href={data.buttons.quote.href}
