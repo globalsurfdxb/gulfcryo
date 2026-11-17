@@ -27,7 +27,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <LenisProvider>
           {showIntro && <Intro />}
           <Header data={headerData} />
-          {children}
+          {/* page content slides up off the footer, which waits underneath (footer reveal) */}
+          <main className="relative z-10 bg-background shadow-[0_24px_48px_rgb(0_0_0/0.18)]">{children}</main>
           <Footer data={footerData} />
         </LenisProvider>
       </body>

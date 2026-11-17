@@ -10,7 +10,8 @@ type Props = {
 
 const Footer = ({ data }: Props) => {
   return (
-    <footer className="relative isolate overflow-hidden bg-primary text-white">
+    // on large, tall-enough screens it sticks to the bottom behind the page, so the page lifts off it
+    <footer className="relative isolate overflow-hidden bg-primary text-white lg:[@media(min-height:700px)]:sticky lg:[@media(min-height:700px)]:bottom-0">
       {/* decorative left shape */}
       <Image
         src={data.shape}

@@ -15,7 +15,7 @@ const subscribeWide = (onChange: () => void) => {
 type Props = {
   // content that freezes once its end reaches the bottom of the screen
   before: ReactNode;
-  // full-screen section that slides in over it from the right
+  // full-screen section that slides up over it from below
   children: ReactNode;
 };
 
@@ -38,10 +38,10 @@ const SlideOver = ({ before, children }: Props) => {
   }, [active]);
 
   const { scrollYProgress } = useScroll({ target: blockRef, offset: ["start start", "end end"] });
-  // tied straight to scroll (Lenis smooths it), so it is fully in before vertical scrolling resumes
-  // and fully out before it resumes upwards; the last 15% holds
-  const x = useTransform(scrollYProgress, [0, 0.85], ["100%", "0%"]);
-  const shade = useTransform(scrollYProgress, [0, 0.85], [0, 1]);
+  // tied straight to scroll (Lenis smooths it): a short pause on the frozen page first, then the
+  // rise; it lands exactly as the pin ends, so it carries straight on scrolling with no hold at the top
+  const y = useTransform(scrollYProgress, [0, 0.18, 1], ["100%", "100%", "0%"]);
+  const shade = useTransform(scrollYProgress, [0, 0.18, 1], [0, 0, 1]);
 
   // header steps aside while pinned
   const pinned = useRef(false);
@@ -72,9 +72,9 @@ const SlideOver = ({ before, children }: Props) => {
       <div ref={beforeRef} className="sticky top-[calc(100svh-var(--before-h,100svh))]">
         {before}
       </div>
-      {/* starts one screen early, so it pins exactly when `before` freezes; extra screen = slide distance.
+      {/* starts one screen early, so it pins exactly when `before` freezes; the extra 1.4 screens = pause + rise.
           Click-through, so the content underneath stays usable */}
-      <div ref={blockRef} className="pointer-events-none relative z-10 mt-[-100svh] h-[200svh]">
+      <div ref={blockRef} className="pointer-events-none relative z-10 mt-[-100svh] h-[240svh]">
         <div className="sticky top-0 h-svh overflow-hidden">
           {/* darkens what it covers, in the section's navy */}
           <motion.div
@@ -82,7 +82,7 @@ const SlideOver = ({ before, children }: Props) => {
             style={{ opacity: shade }}
             className="absolute inset-0 bg-[linear-gradient(252.69deg,rgba(19,41,66,0.55)_0%,rgba(19,41,66,0.85)_100%)]"
           />
-          <motion.div style={{ x }} className="pointer-events-auto relative h-full">
+          <motion.div style={{ y }} className="pointer-events-auto relative h-full">
             {children}
           </motion.div>
         </div>
