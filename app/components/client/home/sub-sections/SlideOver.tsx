@@ -22,6 +22,7 @@ type Props = {
 const SlideOver = ({ before, children }: Props) => {
   const beforeRef = useRef<HTMLDivElement>(null);
   const blockRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const wide = useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE).matches, () => true);
   const active = wide && !reduce;
@@ -37,7 +38,28 @@ const SlideOver = ({ before, children }: Props) => {
     return () => observer.disconnect();
   }, [active]);
 
-  const { scrollYProgress } = useScroll({ target: blockRef, offset: ["start start", "end end"] });
+  // the stage is at least a screen tall but grows with the section, so nothing is cut on short screens;
+  // the block is the stage plus 1.4 screens of scroll for the pause and the rise
+  useLayoutEffect(() => {
+    const stage = stageRef.current;
+    const block = blockRef.current;
+    if (!stage || !block || !active) return;
+    const set = () => block.style.setProperty("--stage-h", `${stage.offsetHeight}px`);
+    set();
+    const observer = new ResizeObserver(set);
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, [active]);
+
+  // 0 when the stage pins, 1 when it lets go (its height can exceed the screen, so measured, not "end end")
+  const { scrollY } = useScroll();
+  const scrollYProgress = useTransform(scrollY, () => {
+    const block = blockRef.current;
+    const stage = stageRef.current;
+    if (!block || !stage) return 0;
+    const span = block.offsetHeight - stage.offsetHeight;
+    return span > 0 ? Math.min(1, Math.max(0, -block.getBoundingClientRect().top / span)) : 0;
+  });
   // tied straight to scroll (Lenis smooths it): a short pause on the frozen page first, then the
   // rise; it lands exactly as the pin ends, so it carries straight on scrolling with no hold at the top
   const y = useTransform(scrollYProgress, [0, 0.18, 1], ["100%", "100%", "0%"]);
@@ -72,17 +94,17 @@ const SlideOver = ({ before, children }: Props) => {
       <div ref={beforeRef} className="sticky top-[calc(100svh-var(--before-h,100svh))]">
         {before}
       </div>
-      {/* starts one screen early, so it pins exactly when `before` freezes; the extra 1.4 screens = pause + rise.
+      {/* starts one screen early, so it pins exactly when `before` freezes; then 1.4 screens of pause + rise.
           Click-through, so the content underneath stays usable */}
-      <div ref={blockRef} className="pointer-events-none relative z-10 mt-[-100svh] h-[240svh]">
-        <div className="sticky top-0 h-svh overflow-hidden">
+      <div ref={blockRef} className="pointer-events-none relative z-10 mt-[-100svh] h-[calc(var(--stage-h,100svh)+140svh)]">
+        <div ref={stageRef} className="sticky top-0 min-h-svh overflow-hidden">
           {/* darkens what it covers, in the section's navy */}
           <motion.div
             aria-hidden="true"
             style={{ opacity: shade }}
             className="absolute inset-0 bg-[linear-gradient(252.69deg,rgba(19,41,66,0.55)_0%,rgba(19,41,66,0.85)_100%)]"
           />
-          <motion.div style={{ y }} className="pointer-events-auto relative h-full">
+          <motion.div style={{ y }} className="pointer-events-auto relative">
             {children}
           </motion.div>
         </div>
