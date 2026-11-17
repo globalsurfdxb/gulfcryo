@@ -321,8 +321,6 @@ type Sector = {
   gases: string;
 };
 
-// placeholder until sector images arrive
-const sectorImage = "/assets/images/home/sectors/healthcare.jpg";
 
 // order matters: tabs fill column one, then two
 const sectors: Sector[] = [
@@ -343,7 +341,7 @@ const sectors: Sector[] = [
   {
     name: "Energy",
     icon: "/assets/images/home/sectors/icons/energy.svg",
-    image: sectorImage,
+    image: "/assets/images/home/sectors/energy.jpg",
     tags: [
       "Inerting & blanketing",
       "EOR nitrogen injection",
@@ -357,7 +355,7 @@ const sectors: Sector[] = [
   {
     name: "Utilities",
     icon: "/assets/images/home/sectors/icons/utilities.svg",
-    image: sectorImage,
+    image: "/assets/images/home/sectors/utilities.jpg",
     tags: [
       "Oxygenation",
       "pH control",
@@ -371,7 +369,7 @@ const sectors: Sector[] = [
   {
     name: "Mobility",
     icon: "/assets/images/home/sectors/icons/mobility.svg",
-    image: sectorImage,
+    image: "/assets/images/home/sectors/mobility.jpg",
     tags: [
       "H₂ refueling stations",
       "700-bar dispensing",
@@ -384,7 +382,7 @@ const sectors: Sector[] = [
   {
     name: "Food & Beverage",
     icon: "/assets/images/home/sectors/icons/food_beverage.svg",
-    image: sectorImage,
+    image: "/assets/images/home/sectors/food-beverage.jpg",
     tags: [
       "Cryogenic freezing",
       "Carbonation",
@@ -398,7 +396,7 @@ const sectors: Sector[] = [
   {
     name: "Chemicals & Petrochemicals",
     icon: "/assets/images/home/sectors/icons/chemicals_petrochemicals.svg",
-    image: sectorImage,
+    image: "/assets/images/home/sectors/chemicals-petrochemicals.jpg",
     tags: [
       "Process gases",
       "Blanketing",
@@ -412,7 +410,7 @@ const sectors: Sector[] = [
   {
     name: "Metallurgy",
     icon: "/assets/images/home/sectors/icons/metallurgy.svg",
-    image: sectorImage,
+    image: "/assets/images/home/sectors/metallurgy.jpg",
     tags: [
       "Oxygen enrichment",
       "Heat treatment",
@@ -425,7 +423,7 @@ const sectors: Sector[] = [
   {
     name: "Metal Fabrication",
     icon: "/assets/images/home/sectors/icons/metal_fabrication.svg",
-    image: sectorImage,
+    image: "/assets/images/home/sectors/metal-fabrication.jpg",
     tags: [
       "Welding & cutting",
       "Shielding gases",
@@ -438,7 +436,7 @@ const sectors: Sector[] = [
   {
     name: "Building Materials",
     icon: "/assets/images/home/sectors/icons/building_materials.svg",
-    image: sectorImage,
+    image: "/assets/images/home/sectors/building-materials.jpg",
     tags: [
       "Concrete CO₂ curing",
       "Concrete cooling",
@@ -451,7 +449,7 @@ const sectors: Sector[] = [
   {
     name: "Hospitality & Entertainment",
     icon: "/assets/images/home/sectors/icons/hospitality_entertainment.svg",
-    image: sectorImage,
+    image: "/assets/images/home/sectors/hospitality-entertainment.jpg",
     tags: [
       "Draft & beverage systems",
       "Catering CO₂",

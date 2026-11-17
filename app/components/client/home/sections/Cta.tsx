@@ -32,7 +32,7 @@ const Cta = ({ data }: Props) => {
 
       <div className="container">
         <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} light />
-        <p className="mt-50 text-description text-white/80">{data.description}</p>
+        <p className="mt-40 text-description text-white/80">{data.description}</p>
         <div className="mt-50 flex flex-wrap gap-2.5">
           {data.buttons.map((button) => (
             <CommonButton key={button.label} label={button.label} href={button.href} variant="outline" />
