@@ -7,20 +7,19 @@ import { INTRO_MARK, INTRO_WORDMARK } from "./introLogo";
 import { HERO_READY_EVENT } from "./events";
 
 const OUT = [0.22, 1, 0.36, 1] as const;
-const APERTURE = [0.7, 0, 0.15, 1] as const;
 const SILK = [0.45, 0, 0.55, 1] as const;
 
-// the bar shrinks at SHRINK, the O opens at OPEN, the aperture splashes at REVEAL (s)
+// the bar shrinks at SHRINK, the O is drawn at OPEN, the white fades away at REVEAL (s)
 const SHRINK = 0.6;
 // the mark's square in the logo's viewBox
 const SQUARE = { x: 0, y: 6.33, w: 46.43, h: 46.75 };
 // draw starts as the spring settles
 const OPEN = SHRINK + 0.6;
-// splash once the O is drawn (0.7s)
+// fade once the O is drawn (0.7s)
 const REVEAL = OPEN + 0.85;
 
 // brand intro: a primary bar the width of the logo springs back into the mark's square as the
-// wordmark sharpens in beside it; the O opens in the square, then the white splashes open from it
+// wordmark sharpens in beside it; the O is drawn in the square, then the white fades away
 // and the hero comes into focus
 const Intro = () => {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -91,20 +90,10 @@ const Intro = () => {
       animate(pen, { strokeDashoffset: [1, 0] }, { duration: 0.7, ease: SILK }).then(() => crescent.removeAttribute("mask"));
     });
 
-    // 4. the white splashes open from the mark while the logo dissolves
-    const blockBox = block.getBoundingClientRect();
-    const cx = blockBox.left + blockBox.width / 2;
-    const cy = blockBox.top + blockBox.height / 2;
-    const feather = Math.max(window.innerWidth, window.innerHeight) * 0.12;
-    const reach = Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy)) + feather;
-    const setHole = (r: number) => {
-      const m = `radial-gradient(circle at ${cx}px ${cy}px, transparent ${r}px, #000 ${r + feather}px)`;
-      panel.style.maskImage = m;
-    };
+    // 4. the logo fades, then the white simply fades away onto the hero
     later(REVEAL, () => {
-      animate(-feather, reach, { duration: 1.25, ease: APERTURE, onUpdate: setHole });
-      animate(logo, { opacity: 0, scale: 1.04, filter: "blur(6px)" }, { duration: 0.6, ease: SILK });
-      animate(glow, { opacity: [0, 0.4, 0], scale: [0.6, 2.2] }, { duration: 1.2, ease: "easeOut" });
+      animate(logo, { opacity: 0 }, { duration: 0.2, ease: SILK });
+      animate(panel, { opacity: 0 }, { duration: 0.4, delay: 0.05, ease: SILK });
     });
 
     // hero comes into focus through it; only touched once React has hydrated it
@@ -114,29 +103,29 @@ const Intro = () => {
       // start states right away, still behind the panel
       animate(heroImage, { scale: 1.2, filter: "blur(4px)" }, { duration: 0 });
       animate([...heroLines, ...heroActions], { opacity: 0 }, { duration: 0 });
-      // zooms out as the splash opens and settles just after it
+      // zooms out as the white fades and settles just after it
       animate(heroImage, { scale: [1.2, 1], filter: ["blur(4px)", "blur(0px)"] }, { duration: 2.2, delay: at(REVEAL), ease: OUT });
       heroLines.forEach((el, i) =>
         animate(
           el,
           { opacity: [0, 1], y: ["60%", "0%"], clipPath: ["inset(0 0 100% 0)", "inset(0 0 0% 0)"] },
-          { duration: 0.9, delay: at(REVEAL + 0.5 + i * 0.12), ease: OUT },
+          { duration: 0.9, delay: at(REVEAL + 0.15 + i * 0.1), ease: OUT },
         ),
       );
-      animate(heroActions, { opacity: [0, 1], y: [24, 0] }, { duration: 0.8, delay: at(REVEAL + 0.8), ease: OUT });
+      animate(heroActions, { opacity: [0, 1], y: [24, 0] }, { duration: 0.8, delay: at(REVEAL + 0.35), ease: OUT });
     };
     const heroWaiting = !("heroReady" in document.documentElement.dataset);
     if (heroWaiting) window.addEventListener(HERO_READY_EVENT, runHero, { once: true });
     else runHero();
 
-    headerRows.forEach((el, i) => animate(el, { y: ["-100%", "0%"] }, { duration: 0.8, delay: REVEAL + 0.6 + i * 0.08, ease: OUT }));
+    headerRows.forEach((el, i) => animate(el, { y: ["-100%", "0%"] }, { duration: 0.7, delay: REVEAL + 0.2 + i * 0.06, ease: OUT }));
 
     const done = window.setTimeout(() => {
       playing.current = false;
       root.style.display = "none";
       document.documentElement.style.overflow = "";
       lenisRef.current?.start();
-    }, (REVEAL + 1.3) * 1000);
+    }, (REVEAL + 0.5) * 1000);
 
     return () => {
       timers.forEach(window.clearTimeout);
