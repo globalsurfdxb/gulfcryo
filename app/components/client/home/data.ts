@@ -52,7 +52,7 @@ const regionMarkets: RegionMarket[] = [
     id: "tr",
     name: "Turkey",
     site: [466, 193],
-    pin: [459, 96],
+    pin: [475, 56],
     side: "right",
     dots: { front: [451, 230], toward: [546, 190.5] },
     facilities: { asu: 0, asuUpcoming: 0, co2: 0, co2Upcoming: 0, atc: 0, plant: 0, sites: 4 },
