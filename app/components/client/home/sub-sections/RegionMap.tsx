@@ -24,11 +24,11 @@ type Props = {
 
 // colour per capability (dots + legend)
 export const KIND_COLOR: Record<Kind, string> = {
-  asu: "#4a6fc0", // air separation unit
+  asu: "#6181b4", // air separation unit
   co2: "#679f16", // CO2 recovery plant
-  atc: "#ef6a45", // Applications & Technology Center
-  plant: "#b3651e", // production plant
-  site: "#45484d", // filling & distribution site
+  atc: "#f96e46", // Applications & Technology Center
+  plant: "#bb7733", // production plant
+  site: "#5b5e61", // filling & distribution site
 };
 
 // the capabilities the innovation chapter is about
@@ -178,7 +178,7 @@ const RegionMap = ({ data, layer, inView }: Props) => {
     <div
       ref={mapRef}
       // cqw sizes; dot rounded to whole px
-      className="@container relative [--rs-mk-gap:clamp(1.5px,0.38cqw,3.5px)] [--rs-mk-row:clamp(5px,0.87cqw,8px)] [--rs-mk-step:clamp(5px,0.87cqw,8px)] [--rs-mk:clamp(4px,0.68cqw,6.5px)] [--rs-pill:clamp(10px,1.629cqw,15px)]"
+      className="@container relative [--rs-mk-gap:clamp(1.5px,0.38cqw,3.5px)] [--rs-mk-row:clamp(5px,0.87cqw,8px)] [--rs-mk-step:clamp(5px,0.87cqw,8px)] [--rs-mk:clamp(3.2px,0.565cqw,5.2px)] [--rs-pill:clamp(10px,1.629cqw,15px)]"
       data-revealed={revealed}
       data-inview={inView}
       style={{ aspectRatio: `${W} / ${H}` }}

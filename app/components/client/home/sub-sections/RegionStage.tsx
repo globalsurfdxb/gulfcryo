@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { capabilityData } from "../data";
@@ -243,15 +244,16 @@ const RegionStage = ({ data }: Props) => {
                     key={item.kind}
                     className="flex items-center gap-2 font-museo-sans-300 text-15 leading-none tracking-[0.024em] text-text-color/70"
                   >
-                    <span
-                      className={
-                        item.kind === "upcoming"
-                          ? "size-2.5 flex-none rounded-full border-[1.5px] border-dashed border-[#45484d]"
-                          : "size-2.5 flex-none rounded-full bg-(--mk)"
-                      }
-                      style={item.kind === "upcoming" ? undefined : ({ "--mk": KIND_COLOR[item.kind] } as CSSProperties)}
-                      aria-hidden="true"
-                    />
+                    {item.kind === "upcoming" ? (
+                      // dashed ring icon: 15px from 3xl, 12px below
+                      <Image src="/assets/icons/upcoming.svg" alt="" width={15} height={15} aria-hidden="true" className="size-3 flex-none 3xl:size-3.75" />
+                    ) : (
+                      <span
+                        className="size-2.5 flex-none rounded-full bg-(--mk)"
+                        style={{ "--mk": KIND_COLOR[item.kind] } as CSSProperties}
+                        aria-hidden="true"
+                      />
+                    )}
                     {item.label}
                   </li>
                 ))}

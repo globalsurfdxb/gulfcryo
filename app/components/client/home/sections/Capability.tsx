@@ -18,6 +18,11 @@ const Capability = ({ data }: Props) => {
 
       {/* pinned map stage */}
       <RegionStage data={data.network} />
+
+      {/* closing rule, container width */}
+      <div className="container">
+        <div className="border-t border-border-color" />
+      </div>
     </section>
   );
 };
