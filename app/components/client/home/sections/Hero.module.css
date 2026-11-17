@@ -1,0 +1,27 @@
+/* slow, endless drift on the hero image: a gentle zoom with a little x/y travel */
+.drift {
+  animation: hero-drift 20s ease-in-out infinite;
+}
+
+@keyframes hero-drift {
+  0%,
+  100% {
+    scale: 1;
+    translate: 0 0;
+  }
+  /* zoom always exceeds the travel, so the edges never show */
+  33% {
+    scale: 1.07;
+    translate: -1.7% -1.4%;
+  }
+  66% {
+    scale: 1.05;
+    translate: 1.7% 1%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift {
+    animation: none;
+  }
+}
