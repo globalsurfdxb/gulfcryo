@@ -1,28 +1,52 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { BUTTON_FX, pressHandlers } from "./buttonFx";
 
 type Props = {
   label: string;
   href: string;
   variant?: "secondary" | "outline" | "outline-dark";
+  // arrow direction; "down" for downloads
+  direction?: "right" | "down";
   className?: string;
-  // extra arrow classes, e.g. rotate-90
+  // extra arrow classes
   iconClassName?: string;
 };
 
+// rest + hover per variant; the hover fill colour is before:bg-*
 // brightness-0 invert turns the icon white
 const variants = {
-  secondary: { button: "bg-secondary border-secondary text-white", icon: "brightness-0 invert" },
-  outline: { button: "bg-transparent border-white/10 text-white", icon: "brightness-0 invert" },
-  "outline-dark": { button: "bg-transparent border-secondary text-text-color", icon: "" },
+  secondary: {
+    button: "bg-secondary border-secondary text-white before:bg-white hover:text-primary focus-visible:text-primary",
+    icon: "brightness-0 invert group-hover:filter-none group-focus-visible:filter-none",
+  },
+  outline: {
+    button: "bg-transparent border-white/10 text-white before:bg-white hover:border-white hover:text-primary focus-visible:border-white focus-visible:text-primary",
+    icon: "brightness-0 invert group-hover:filter-none group-focus-visible:filter-none",
+  },
+  "outline-dark": {
+    button: "bg-transparent border-secondary text-text-color before:bg-secondary hover:text-white focus-visible:text-white",
+    icon: "group-hover:brightness-0 group-hover:invert group-focus-visible:brightness-0 group-focus-visible:invert",
+  },
 };
 
-const CommonButton = ({ label, href, variant = "secondary", className = "", iconClassName = "" }: Props) => {
+// arrow nudges the way it points
+const directions = {
+  right: "group-hover:translate-x-1 group-focus-visible:translate-x-1",
+  down: "rotate-90 group-hover:translate-y-1 group-focus-visible:translate-y-1",
+};
+
+const EASE = "duration-400 ease-[cubic-bezier(0.4,0,0.2,1)]";
+
+const CommonButton = ({ label, href, variant = "secondary", direction = "right", className = "", iconClassName = "" }: Props) => {
   const styles = variants[variant];
   return (
     <Link
       href={href}
-      className={`inline-flex h-[clamp(42px,60px-(1601px-100vw)*0.03,60px)] w-fit items-center gap-5 rounded-full border px-50 uppercase ${styles.button} ${className}`}
+      {...pressHandlers}
+      className={`group relative inline-flex h-[clamp(42px,60px-(1601px-100vw)*0.03,60px)] w-fit items-center gap-5 rounded-full border px-50 uppercase ${BUTTON_FX} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary ${styles.button} ${className}`}
     >
       <span className="text-description-2 text-trim text-nowrap">{label}</span>
       <Image
@@ -31,7 +55,7 @@ const CommonButton = ({ label, href, variant = "secondary", className = "", icon
         aria-hidden="true"
         width={24}
         height={24}
-        className={`size-6 ${styles.icon} ${iconClassName}`}
+        className={`size-6 transition-[filter,translate] ${EASE} motion-reduce:transition-none ${styles.icon} ${directions[direction]} ${iconClassName}`}
       />
     </Link>
   );

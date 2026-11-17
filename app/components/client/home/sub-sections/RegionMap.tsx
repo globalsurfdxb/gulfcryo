@@ -109,6 +109,9 @@ const summarise = (f: Market["facilities"]) => {
   return parts.join(" · ");
 };
 
+// upcoming: the legend's dashed ring, tinted per capability
+const UPCOMING_MARKER = "mask-[url(/assets/icons/upcoming.svg)] mask-contain mask-center mask-no-repeat";
+
 // state classes
 const MARKER_STATE: Record<State, string> = {
   on: "scale-130 shadow-[0_0_0_max(2px,0.24cqw)_color-mix(in_srgb,var(--mk)_24%,transparent)]",
@@ -134,6 +137,9 @@ const RegionMap = ({ data, layer, inView }: Props) => {
   const reduce = useReducedMotion();
   // hovered/focused/tapped market overrides the chapter
   const [lifted, setLifted] = useState<string | null>(null);
+  // pills already lifted once; their entrance must not replay
+  const [settled, setSettled] = useState<ReadonlySet<string>>(() => new Set());
+  if (lifted && !settled.has(lifted)) setSettled(new Set(settled).add(lifted));
 
   // outside tap releases the lifted market
   useEffect(() => {
@@ -220,6 +226,12 @@ const RegionMap = ({ data, layer, inView }: Props) => {
         className="pointer-events-none select-none"
       />
 
+      {/* bottom fade into the page (design: 715 × 77 frame) */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[4.5%] bottom-0 left-[21%] z-1 h-[15%] bg-linear-to-t from-white to-white/0"
+      />
+
       {/* image pixel space; overflow visible for rings */}
       <svg
         className="pointer-events-none absolute inset-0 z-1 size-full overflow-visible"
@@ -296,7 +308,7 @@ const RegionMap = ({ data, layer, inView }: Props) => {
             key={`${market.id}-${i}`}
             aria-hidden="true"
             // off the edge, then along and out
-            className={`${styles.arrive} pointer-events-none absolute top-[calc(var(--y)*1%+(var(--rs-mk)/2+var(--rs-mk-gap))*var(--ny)+var(--c)*var(--rs-mk-step)*var(--ay)+var(--r)*var(--rs-mk-row)*var(--oy))] left-[calc(var(--x)*1%+(var(--rs-mk)/2+var(--rs-mk-gap))*var(--nx)+var(--c)*var(--rs-mk-step)*var(--ax)+var(--r)*var(--rs-mk-row)*var(--ox))] z-2 size-[round(var(--rs-mk),1px)] -translate-1/2 rounded-full transition-[opacity,scale,box-shadow] duration-280 ease-[cubic-bezier(0.4,0,0.2,1)] ${marker.upcoming ? "border-[max(1px,0.13cqw)] border-dashed border-(--mk)" : "bg-(--mk)"} ${MARKER_STATE[markerState(market.id, marker.kind)]}`}
+            className={`${styles.arrive} pointer-events-none absolute top-[calc(var(--y)*1%+(var(--rs-mk)/2+var(--rs-mk-gap))*var(--ny)+var(--c)*var(--rs-mk-step)*var(--ay)+var(--r)*var(--rs-mk-row)*var(--oy))] left-[calc(var(--x)*1%+(var(--rs-mk)/2+var(--rs-mk-gap))*var(--nx)+var(--c)*var(--rs-mk-step)*var(--ax)+var(--r)*var(--rs-mk-row)*var(--ox))] z-2 size-[round(var(--rs-mk),1px)] -translate-1/2 rounded-full transition-[opacity,scale,box-shadow] duration-280 ease-[cubic-bezier(0.4,0,0.2,1)] bg-(--mk) ${marker.upcoming ? UPCOMING_MARKER : ""} ${MARKER_STATE[markerState(market.id, marker.kind)]}`}
             style={vars({
               "--mk": KIND_COLOR[marker.kind],
               "--x": percent(start[0], W),
@@ -347,7 +359,7 @@ const RegionMap = ({ data, layer, inView }: Props) => {
                   isLifted
                     ? // capped to the room on its side
                       `${styles.pop} ${side === "left" ? "origin-right" : "origin-left"} z-5 max-w-[max(13em,calc(var(--room)*1cqw-1.5cqw))] -translate-y-[1.175em] items-start bg-primary py-[0.5em] leading-[1.35] text-white`
-                    : `z-3 -translate-y-1/2 items-center bg-primary/16 leading-none text-text-color/70 ${PILL_COMPACT[side]}`
+                    : `${settled.has(market.id) ? styles.settled : ""} z-3 -translate-y-1/2 items-center bg-primary/16 leading-none text-text-color/70 ${PILL_COMPACT[side]}`
                 }`}
                 aria-pressed={isLifted}
                 aria-label={`${market.name}: ${summary}`}
