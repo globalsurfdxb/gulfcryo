@@ -494,13 +494,13 @@ export const atcData = {
   titleTwo: "Technology Center",
   description:
     "Located at SPARK, Saudi Arabia, and spanning 90,000 m², the ATC integrates applied research and real-world industrial development. The region's first applied gas technology commercialization hub.",
-  // placeholder until atc/<step>.jpg images arrive
+  // Research is the real ATC canopy; the other steps use placeholder stock photos for now
   steps: [
     { label: "Research", image: "/assets/images/home/atc/research.jpg", alt: "Applications & Technology Center canopy at SPARK, Saudi Arabia" },
-    { label: "Test", image: "/assets/images/home/atc/research.jpg", alt: "Testing at the Applications & Technology Center" },
-    { label: "Validate", image: "/assets/images/home/atc/research.jpg", alt: "Validation at the Applications & Technology Center" },
-    { label: "Scale", image: "/assets/images/home/atc/research.jpg", alt: "Scaling up at the Applications & Technology Center" },
-    { label: "Deploy", image: "/assets/images/home/atc/research.jpg", alt: "Deployment from the Applications & Technology Center" },
+    { label: "Test", image: "/assets/images/home/atc/test.jpg", alt: "Testing at the Applications & Technology Center" },
+    { label: "Validate", image: "/assets/images/home/atc/validate.jpg", alt: "Validation at the Applications & Technology Center" },
+    { label: "Scale", image: "/assets/images/home/atc/scale.jpg", alt: "Scaling up at the Applications & Technology Center" },
+    { label: "Deploy", image: "/assets/images/home/atc/deploy.jpg", alt: "Deployment from the Applications & Technology Center" },
   ],
   buttons: [
     { label: "Explore the ATC", href: "#" },
