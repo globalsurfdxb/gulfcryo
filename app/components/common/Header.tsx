@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { BUTTON_FX, pressHandlers } from "./buttonFx";
 import { headerData } from "./data";
 import { STAGE_PINNED_EVENT } from "./events";
 
@@ -82,7 +83,8 @@ const Header = ({ data }: Props) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${social.label} (opens in a new tab)`}
-                  className="flex size-8 3xl:size-[34px] items-center justify-center rounded-full border border-white transition-colors duration-400 hover:border-secondary hover:bg-secondary"
+                  {...pressHandlers}
+                  className={`relative flex size-8 3xl:size-[34px] items-center justify-center rounded-full border border-white hover:border-secondary before:bg-secondary ${BUTTON_FX}`}
                 >
                   <Image src={social.icon} alt="" width={20} height={20} className="size-4 3xl:size-5" />
                 </a>
@@ -115,7 +117,8 @@ const Header = ({ data }: Props) => {
             <Link
               href={data.search.href}
               aria-label={data.search.label}
-              className="group flex size-10 3xl:size-12.5 items-center justify-center rounded-full border border-secondary transition-colors duration-400 hover:bg-secondary"
+              {...pressHandlers}
+              className={`group relative flex size-10 3xl:size-12.5 items-center justify-center rounded-full border border-secondary before:bg-secondary ${BUTTON_FX}`}
             >
               {/* primary icon; brightness-0 + invert turns it white on hover */}
               <Image
@@ -124,18 +127,20 @@ const Header = ({ data }: Props) => {
                 width={20}
                 height={20}
                 aria-hidden="true"
-                className="size-4 3xl:size-5 transition-[filter] duration-400 group-hover:brightness-0 group-hover:invert"
+                className="size-4 3xl:size-5 transition-[filter] duration-400 group-hover:brightness-0 group-hover:invert group-focus-visible:brightness-0 group-focus-visible:invert"
               />
             </Link>
             <Link
               href={data.buttons.quote.href}
-              className="hidden h-10 3xl:h-12.5 items-center rounded-full border border-primary bg-primary px-20 min-[1900px]:px-5.5 text-16 font-museo-sans-500 leading-[110.00000000000001%] uppercase text-white transition-colors duration-400 hover:bg-transparent hover:text-primary md:flex"
+              {...pressHandlers}
+              className={`relative hidden h-10 3xl:h-12.5 items-center rounded-full border border-primary bg-primary px-20 min-[1900px]:px-5.5 text-16 font-museo-sans-500 leading-[110.00000000000001%] uppercase text-white before:bg-cream-background hover:text-primary focus-visible:text-primary md:flex ${BUTTON_FX}`}
             >
               {data.buttons.quote.label}
             </Link>
             <Link
               href={data.buttons.profile.href}
-              className="hidden h-10 3xl:h-12.5 items-center rounded-full border border-secondary px-20 min-[1900px]:px-5.5 text-16 font-museo-sans-500 leading-[110.00000000000001%] uppercase text-[#5C5C5C] transition-colors duration-400 hover:bg-secondary hover:text-white md:flex"
+              {...pressHandlers}
+              className={`relative hidden h-10 3xl:h-12.5 items-center rounded-full border border-secondary px-20 min-[1900px]:px-5.5 text-16 font-museo-sans-500 leading-[110.00000000000001%] uppercase text-[#5C5C5C] before:bg-secondary hover:text-white focus-visible:text-white md:flex ${BUTTON_FX}`}
             >
               {data.buttons.profile.label}
             </Link>

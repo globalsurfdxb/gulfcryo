@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { BUTTON_FX, pressHandlers } from "./buttonFx";
 import { footerData } from "./data";
 import CommonButton from "./CommonButton";
 import styles from "./Breathe.module.css";
@@ -28,7 +31,7 @@ const Footer = ({ data }: Props) => {
           <Link href="/" aria-label="Gulf Cryo home" className="w-[clamp(160px,14vw,266px)]">
             <Image src={data.logo} alt="Gulf Cryo" width={266} height={131} className="h-auto w-full pointer-events-none" />
           </Link>
-          <CommonButton label={data.brochure.label} href={data.brochure.href} variant="secondary" iconClassName="rotate-90" />
+          <CommonButton label={data.brochure.label} href={data.brochure.href} variant="secondary" direction="down" />
         </div>
 
         {/* middle: about + socials, then the link columns */}
@@ -43,7 +46,8 @@ const Footer = ({ data }: Props) => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${social.label} (opens in a new tab)`}
-                    className="flex size-11.5 items-center justify-center rounded-full bg-white/10 transition-colors duration-400 hover:bg-secondary"
+                    {...pressHandlers}
+                    className={`relative flex size-11.5 items-center justify-center rounded-full bg-white/10 before:bg-secondary ${BUTTON_FX}`}
                   >
                     <Image src={social.icon} alt="" width={20} height={20} className="pointer-events-none size-4 3xl:size-5" />
                   </a>
