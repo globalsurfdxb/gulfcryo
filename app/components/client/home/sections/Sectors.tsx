@@ -3,6 +3,9 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import type { Swiper as SwiperType } from "swiper";
+import "swiper/css";
 import { sectorsData } from "../data";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import CommonButton from "@/app/components/common/CommonButton";
@@ -12,12 +15,128 @@ type Props = {
   data: typeof sectorsData;
 };
 
-const Sectors = ({ data }: Props) => {
+const SectorsMobile = ({ data }: Props) => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [swiper, setSwiper] = useState<SwiperType | null>(null);
+  const [progress, setProgress] = useState(0);
+  const active = data.sectors[activeIndex];
+
+  const pick = (index: number) => {
+    setActiveIndex(index);
+    swiper?.slideTo(1);
+  };
+
+  return (
+    <section className="xl:hidden container overflow-hidden">
+      <div className="border-y border-border-color py-130">
+        <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
+
+        <Swiper
+          onSwiper={setSwiper}
+          onProgress={(_, p) => setProgress(p)}
+          grabCursor
+          speed={700}
+          slidesPerView={1.0484}
+          spaceBetween={10}
+          breakpoints={{ 768: { slidesPerView: 1.3 }, 1024: { slidesPerView: 2 } }}
+          className="mt-[15px] sm:mt-40 max-xl:!overflow-visible"
+        >
+          {/* card 1: sector grid over a fixed background photo */}
+          <SwiperSlide className="h-auto!">
+            <div className="relative isolate h-full overflow-hidden rounded-[10px] py-[13px] px-[11px] sm:p-30">
+              <Image
+                src="/assets/images/home/sectors/mobile-bg.jpg"
+                alt=""
+                fill
+                className="-z-20 object-cover"
+              />
+              <span aria-hidden="true" className="absolute inset-0 -z-10 bg-black/70" />
+
+              <ul className="grid grid-cols-2 gap-[5px]">
+                {data.sectors.map((sector, i) => (
+                  <li key={sector.name}>
+                    <button
+                      type="button"
+                      onClick={() => pick(i)}
+                      aria-pressed={i === activeIndex}
+                      className={`flex h-full min-h-[67px] w-full cursor-pointer flex-col items-start gap-[6px] md:gap-2.5 rounded-[7px] border bg-[linear-gradient(180deg,rgba(28,28,28,0.15)_0%,rgba(145,145,145,0.15)_100%)] p-2 text-left text-white backdrop-blur-[30px] transition-colors duration-400 ${i === activeIndex ? "border-white/50" : "border-white/10"}`}
+                    >
+                      <span className="flex size-[30px] items-center justify-center rounded-[5px] border-[0.5px] border-white/10 bg-white/15">
+                        <Image src={sector.icon} alt="" width={20} height={20} className="size-5" />
+                      </span>
+                      <span className="text-[11px] sm:text-description leading-[1.2]">{sector.name}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </SwiperSlide>
+
+          {/* card 2: details of the picked sector */}
+          <SwiperSlide className="h-auto!">
+            <motion.div
+              key={active.name}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
+              aria-live="polite"
+              className="flex h-full flex-col rounded-[10px] bg-[#EEEEEE] p-3 sm:p-20 text-text-color"
+            >
+              <div className="relative aspect-317/150 overflow-hidden rounded-[7px]">
+                <Image src={active.image} alt="" fill  className="object-cover" />
+              </div>
+              <div className="flex flex-1 flex-col pt-30">
+                <h3 className="font-museo-sans-300 text-[20px] sm:text-subtitle leading-[1.2]">{active.name}</h3>
+                {active.tags.length > 0 && (
+                  <ul className="mt-2.5 md:mt-3 flex flex-wrap gap-[5px]">
+                    {active.tags.map((tag) => (
+                      <li key={tag} className="rounded-[7px] bg-text-color/10 px-2 py-1 text-[12px] leading-[1.3]">
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {active.gases && (
+                  <p className="mt-auto border-t border-black/10 pt-2.5 text-[15px] leading-[1.3] pb-[28px]">{active.gases}</p>
+                )}
+              </div>
+            </motion.div>
+          </SwiperSlide>
+        </Swiper>
+
+        {/* progress: thumb slides with the track */}
+        <div aria-hidden="true" className="mt-5 h-1 w-[90px] overflow-hidden rounded-full bg-black/10">
+          <span
+            className="block h-full w-1/2 rounded-full bg-primary"
+            style={{ transform: `translateX(${Math.min(Math.max(progress, 0), 1) * 100}%)` }}
+          />
+        </div>
+
+        {/* light background here, so the dark-text outline variant */}
+        <div className="mt-40 flex flex-wrap gap-2.5">
+          {data.buttons.map((button) => (
+            <CommonButton key={button.label} label={button.label} href={button.href} variant="outline-dark" />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const Sectors = ({ data }: Props) => (
+  <>
+    <SectorsDesktop data={data} />
+    <SectorsMobile data={data} />
+  </>
+);
+
+// xl+: hover list on the left, details on the right, over full-bleed sector photos
+const SectorsDesktop = ({ data }: Props) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const active = data.sectors[activeIndex];
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#132942] xl:min-h-svh">
+    <section className="relative isolate hidden overflow-hidden bg-[#132942] xl:block xl:min-h-svh">
       {data.sectors.map((sector, i) => (
         <Image
           key={sector.name}
