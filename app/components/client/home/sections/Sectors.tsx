@@ -39,7 +39,7 @@ const SectorsMobile = ({ data }: Props) => {
           slidesPerView={1.0484}
           spaceBetween={10}
           breakpoints={{ 768: { slidesPerView: 1.3 }, 1024: { slidesPerView: 2 } }}
-          className="mt-[15px] sm:mt-40 max-xl:!overflow-visible"
+          className="mt-40 max-xl:!overflow-visible"
         >
           {/* card 1: sector grid over a fixed background photo */}
           <SwiperSlide className="h-auto!">
@@ -83,7 +83,14 @@ const SectorsMobile = ({ data }: Props) => {
               className="flex h-full flex-col rounded-[10px] bg-[#EEEEEE] p-3 sm:p-20 text-text-color"
             >
               <div className="relative aspect-317/150 overflow-hidden rounded-[7px]">
-                <Image src={active.image} alt="" fill  className="object-cover" />
+                {/* card width per breakpoint: 1.05 / 1.3 / 2 slides per view */}
+                <Image
+                  src={active.image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 50vw, (min-width: 768px) 75vw, 95vw"
+                  className="object-cover"
+                />
               </div>
               <div className="flex flex-1 flex-col pt-30">
                 <h3 className="font-museo-sans-300 text-[20px] sm:text-subtitle leading-[1.2]">{active.name}</h3>
