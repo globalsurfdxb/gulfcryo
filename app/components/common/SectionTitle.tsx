@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, type CSSProperties } from "react";
+import { useLayoutEffect, useRef, useSyncExternalStore, type CSSProperties } from "react";
 import { useInView } from "motion/react";
 import styles from "./SectionTitle.module.css";
 
@@ -81,9 +81,20 @@ const BladeLine = ({ text, delay, className }: { text: string; delay: number; cl
   );
 };
 
+// phones: start the reveal as soon as the title's top edge enters at the bottom of the screen
+const NARROW = "(max-width: 767px)";
+const subscribeNarrow = (onChange: () => void) => {
+  const mq = window.matchMedia(NARROW);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+};
+const useNarrow = () =>
+  useSyncExternalStore(subscribeNarrow, () => window.matchMedia(NARROW).matches, () => false);
+
 const SectionTitle = ({ titleOne, titleTwo, light = false, className = "" }: Props) => {
   const ref = useRef<HTMLHeadingElement>(null);
-  const shown = useInView(ref, { once: true, margin: "0px 0px -12% 0px" });
+  const narrow = useNarrow();
+  const shown = useInView(ref, { once: true, margin: narrow ? "0px" : "0px 0px -12% 0px" });
 
   return (
     <h2

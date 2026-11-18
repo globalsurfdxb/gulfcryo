@@ -471,7 +471,7 @@ const Header = ({ data }: Props) => {
                               {section.text && (
                                 <p className="mt-2 font-museo-sans-300 text-14 leading-[1.4] text-[#5C5C5C]">{section.text}</p>
                               )}
-                              <ul className="mt-3.5 flex flex-col gap-3">
+                              <ul className="mt-3.5 flex flex-col gap-2.5">
                                 {section.links.map((link) => (
                                   <li key={link.label}>
                                     <Link href={link.href} onClick={() => setMobileOpen(false)} className={MOBILE_LINK}>
