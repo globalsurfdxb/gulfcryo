@@ -15,20 +15,25 @@ const Atc = ({ data }: Props) => {
         <div>
           <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
           <Reveal index={1}>
-            <p className="mt-5 md:mt-50 max-w-[556px] text-description text-text-color/60">{data.description}</p>
+            <p className="mt-5 md:mt-50 max-w-[556px] text-description text-text-color/60">
+              {data.description}
+            </p>
           </Reveal>
           <Reveal index={2}>
             <div className="mt-30 md:mt-50 flex flex-wrap gap-2.5">
               {data.buttons.map((button) => (
-                <CommonButton key={button.label} label={button.label} href={button.href} variant="outline-dark" />
+                <CommonButton
+                  key={button.label}
+                  label={button.label}
+                  href={button.href}
+                  variant="outline-dark"
+                />
               ))}
             </div>
           </Reveal>
         </div>
 
-        <Reveal index={3}>
-          <AtcMedia steps={data.steps} />
-        </Reveal>
+        <AtcMedia steps={data.steps} />
       </div>
     </section>
   );
