@@ -348,7 +348,7 @@ const Header = ({ data }: Props) => {
             )}
           </AnimatePresence>
 
-          <div className="col-start-3 flex items-center gap-2.5">
+          <div className="col-start-3 flex items-center gap-2 sm:gap-2.5">
             <Link
               href={data.search.href}
               aria-label={data.search.label}

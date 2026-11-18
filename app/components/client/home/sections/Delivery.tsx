@@ -26,7 +26,7 @@ const Delivery = ({ data }: Props) => {
       <div className="container overflow-hidden">
         <div className="flex flex-col max-md:gap-30 md:flex-row md:items-end justify-between gap-20">
           <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
-          <div className="flex shrink-0 gap-2.5">
+          <div className="flex shrink-0 gap-2 sm:gap-2.5">
             <NavButton direction="prev" onClick={() => swiper?.slidePrev()} disabled={edges.start} />
             <NavButton direction="next" onClick={() => swiper?.slideNext()} disabled={edges.end} />
           </div>

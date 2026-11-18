@@ -10,8 +10,24 @@
   }
 }
 
+/* footer + CTA shapes: on smaller screens the shape is small, so it breathes deeper and drifts */
+@media (max-width: 1023px) {
+  .breathe.more {
+    animation: breathe-more 4.5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+  }
+}
+
+@keyframes breathe-more {
+  to {
+    scale: 1.2;
+    translate: 0 -4%;
+    opacity: 0.45;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .breathe {
+  .breathe,
+  .breathe.more {
     animation: none;
   }
 }
