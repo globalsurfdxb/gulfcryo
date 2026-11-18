@@ -27,7 +27,7 @@ const Cta = ({ data }: Props) => {
         aria-hidden="true"
         width={686}
         height={691}
-        className={`${styles.breathe} pointer-events-none absolute top-0 right-0 -z-10 h-full w-auto max-w-none origin-right`}
+        className={`${styles.breathe} ${styles.more} pointer-events-none absolute top-0 right-0 -z-10 h-full w-auto max-w-none origin-right`}
       />
 
       <div className="container">
