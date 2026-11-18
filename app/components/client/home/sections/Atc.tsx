@@ -10,11 +10,11 @@ type Props = {
 const Atc = ({ data }: Props) => {
   return (
     <section className="bg-cream-background py-130">
-      <div className="container grid items-center lg:grid-cols-[minmax(0,1fr)_51.06%] min-[1900px]:grid-cols-[minmax(0,1fr)_817px] gap-80">
+      <div className="container grid items-center lg:grid-cols-[minmax(0,1fr)_51.06%] min-[1900px]:grid-cols-[minmax(0,1fr)_817px] gap-50 md:gap-80">
         <div>
           <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
-          <p className="mt-50 max-w-[556px] text-description text-text-color/60">{data.description}</p>
-          <div className="mt-50 flex flex-wrap gap-2.5">
+          <p className="mt-5 md:mt-50 max-w-[556px] text-description text-text-color/60">{data.description}</p>
+          <div className="mt-30 md:mt-50 flex flex-wrap gap-2.5">
             {data.buttons.map((button) => (
               <CommonButton key={button.label} label={button.label} href={button.href} variant="outline-dark" />
             ))}

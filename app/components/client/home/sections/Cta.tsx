@@ -11,7 +11,7 @@ type Props = {
 
 const Cta = ({ data }: Props) => {
   return (
-    <section className="relative isolate overflow-hidden py-180">
+    <section className="relative isolate overflow-hidden py-140 lg:py-180">
       <ParallaxImage src={data.image} className="-z-20" />
 
       {/* overlay; Figma layer order reversed */}

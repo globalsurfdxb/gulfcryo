@@ -68,7 +68,7 @@ const BeforeAfter = ({ before, after, initial = 37.8, className = "" }: Props) =
   return (
     <div
       ref={frameRef}
-      className={`relative aspect-1600/595 select-none overflow-hidden rounded-[10px] ${className}`}
+      className={`relative aspect-1600/595 w-full min-h-[220px] select-none overflow-hidden rounded-[10px] ${className}`}
     >
       <Image src={after.image} alt={after.alt} fill sizes="100vw" className="object-cover" draggable={false} />
 
@@ -97,9 +97,9 @@ const BeforeAfter = ({ before, after, initial = 37.8, className = "" }: Props) =
         {/* handle */}
         <span
           aria-hidden="true"
-          className="absolute top-1/2 left-1/2 flex h-[63px] w-[23px] -translate-1/2 items-center justify-center rounded-[61px] bg-white text-text-color shadow-sm group-focus-visible:ring-2 group-focus-visible:ring-secondary"
+          className="absolute top-1/2 left-1/2 flex h-[46px] w-[18px] md:h-[63px] md:w-[23px] -translate-1/2 items-center justify-center rounded-[61px] bg-white text-text-color shadow-sm group-focus-visible:ring-2 group-focus-visible:ring-secondary"
         >
-          <Image src="/assets/icons/left-arrow-tip.svg" alt="" width={8} height={13} draggable={false} className="shrink-0 pointer-events-none" />
+          <Image src="/assets/icons/left-arrow-tip.svg" alt="" width={8} height={13} draggable={false} className="h-[10px] w-auto shrink-0 pointer-events-none md:h-[13px]" />
         </span>
       </div>
     </div>

@@ -213,7 +213,7 @@ const RegionStage = ({ data }: Props) => {
 
                       <span className="self-stretch bg-linear-to-b from-text-color/0 to-text-color/15" aria-hidden="true" />
 
-                      <ul className={`flex flex-col pt-[clamp(18px,1.37vw,26px)] ${layer.facts.length >= 4 ? "gap-1.5" : "gap-20"}`}>
+                      <ul className={`flex flex-col md:pt-[clamp(18px,1.37vw,26px)] ${layer.facts.length >= 4 ? "gap-1.5" : "gap-20"}`}>
                         {layer.facts.map((fact) => (
                           <li key={fact.label} className="flex flex-wrap items-baseline gap-x-1">
                             {fact.value && (

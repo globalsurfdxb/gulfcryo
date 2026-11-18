@@ -23,8 +23,8 @@ const Delivery = ({ data }: Props) => {
 
   return (
     <section className="py-140">
-      <div className="container">
-        <div className="flex items-end justify-between gap-20">
+      <div className="container overflow-hidden">
+        <div className="flex flex-col max-md:gap-30 md:flex-row md:items-end justify-between gap-20">
           <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
           <div className="flex shrink-0 gap-2.5">
             <NavButton direction="prev" onClick={() => swiper?.slidePrev()} disabled={edges.start} />
@@ -47,7 +47,7 @@ const Delivery = ({ data }: Props) => {
             768: { slidesPerView: 2 },
             1280: { slidesPerView: 3 },
           }}
-          className="mt-50"
+          className="mt-50 max-md:!overflow-visible"
         >
           {data.partners.map((partner, i) => (
             <SwiperSlide key={`${partner.name}-${i}`} className="flex! h-auto! flex-col">
