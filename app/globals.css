@@ -110,11 +110,11 @@ input:-webkit-autofill:active {
 --text-color: #1C1C1C;
 --border-color: #EEEEEE;
 
-/* fluid: 90px → 36px */
---text-90: clamp(36px, 90px - (1900px - 100vw) / 20, 90px);
+/* fluid: 90px at 1900px → 32px at 410px (linear) */
+--text-90: clamp(32px, 32px + (100vw - 410px) * 58 / 1490, 90px);
 
-/* fluid: 60px → 30px */
---text-60: clamp(30px, 60px - (1900px - 100vw) / 36, 60px);
+/* fluid: 60px at 1900px → 24px at 410px (linear) */
+--text-60: clamp(24px, 24px + (100vw - 410px) * 36 / 1490, 60px);
 
 /* fluid: 50px → 28px */
 --text-50: clamp(28px, 50px - (1900px - 100vw) / 48, 50px);
@@ -128,17 +128,17 @@ input:-webkit-autofill:active {
 /* fluid: 22px → 18px */
 --text-22: clamp(16px, 22px - (1900px - 100vw) * 0.006, 22px);
 
-/* fluid: 19px → 16px */
---text-19: clamp(16px, 16px + (100vw - 420px) * 3 / 1480, 19px);
+/* fluid: 19px → 13px */
+--text-19: clamp(13px, 13px + (100vw - 420px) * 6 / 1480, 19px);
 
-/* fluid: 18px → 16px */
---text-18: clamp(16px, 16px + (100vw - 420px) * 2 / 1480, 18px);
+/* fluid: 18px → 12px */
+--text-18: clamp(12px, 12px + (100vw - 420px) * 6 / 1480, 18px);
 
 /* fluid: 16px → 14px */
 --text-16: clamp(14px, 14px + (100vw - 420px) * 2 / 1480, 16px);
 
-/* fluid: 15px → 13px */
---text-15: clamp(13px, 13px + (100vw - 420px) * 2 / 1480, 15px);
+/* fluid: 15px → 12px */
+--text-15: clamp(12px, 12px + (100vw - 420px) * 3 / 1480, 15px);
 
 /* fluid: 14px → 12px */
 --text-14: clamp(12px, 12px + (100vw - 420px) * 2 / 1480, 14px);
@@ -149,17 +149,17 @@ input:-webkit-autofill:active {
 /* fluid: 180px → 90px */
 --space-180: clamp(90px, 180px - (1900px - 100vw) / 11, 180px);
 
-/* fluid: 140px → 75px */
---space-140: clamp(75px, 140px - (1900px - 100vw) / 15, 140px);
+/* fluid: 140px at 1900px → 47px at 410px (linear) */
+--space-140: clamp(47px, 47px + (100vw - 410px) * 93 / 1490, 140px);
 
 /* fluid: 135px → 72px */
 --space-135: clamp(72px, 135px - (1900px - 100vw) / 15, 135px);
 
-/* fluid: 130px → 70px */
---space-130: clamp(70px, 130px - (1900px - 100vw) / 16, 130px);
+/* fluid: 130px at 1900px → 47px at 410px (linear) */
+--space-130: clamp(47px, 47px + (100vw - 410px) * 83 / 1490, 130px);
 
-/* fluid: 120px → 65px */
---space-120: clamp(65px, 120px - (1900px - 100vw) / 17, 120px);
+/* fluid: 120px at 1900px → 45px at 410px (linear) */
+--space-120: clamp(45px, 45px + (100vw - 410px) * 75 / 1490, 120px);
 
 /* fluid: 100px → 60px */
 --space-100: clamp(60px, 100px - (1900px - 100vw) / 21, 100px);
@@ -173,14 +173,14 @@ input:-webkit-autofill:active {
 /* fluid: 70px → 40px */
 --space-70: clamp(40px, 70px - (1900px - 100vw) / 30, 70px);
 
-/* fluid: 60px → 40px */
---space-60: clamp(40px, 60px - (1900px - 100vw) / 35, 60px);
+/* fluid: 60px at 1900px → 36px at 410px (linear) */
+--space-60: clamp(36px, 36px + (100vw - 410px) * 24 / 1490, 60px);
 
-/* fluid: 50px → 30px */
---space-50: clamp(30px, 50px - (1900px - 100vw) / 42, 50px);
+/* fluid: 50px at 1900px → 30px at 410px (linear) */
+--space-50: clamp(30px, 30px + (100vw - 410px) * 20 / 1490, 50px);
 
-/* fluid: 40px → 24px */
---space-40: clamp(24px, 24px + (100vw - 420px) * 16 / 1480, 40px);
+/* fluid: 40px at 1900px → 24px at 410px (linear) */
+--space-40: clamp(24px, 24px + (100vw - 410px) * 16 / 1490, 40px);
 
 /* fluid: 30px → 20px */
 --space-30: clamp(20px, 20px + (100vw - 420px) * 10 / 1480, 30px);
@@ -351,7 +351,7 @@ body {
 }
 
 @utility text-description {
-  @apply font-museo-sans-300 text-19 leading-[1.52631579] tracking-[0.01895em];
+  @apply font-museo-sans-300 text-19 leading-[1.4] md:leading-[1.52631579] tracking-[0.01895em];
 }
 
 @utility text-description-2 {
