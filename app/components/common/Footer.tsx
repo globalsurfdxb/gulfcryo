@@ -1,12 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useInView } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { BUTTON_FX, pressHandlers } from "./buttonFx";
 import { footerData } from "./data";
 import CommonButton from "./CommonButton";
 import styles from "./Breathe.module.css";
+import Reveal from "./Reveal";
 
 type Props = {
   data: typeof footerData;
@@ -18,8 +20,15 @@ const Footer = ({ data }: Props) => {
   // open accordion column on mobile
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
+  // the sticky footer is always "on screen" to the browser, so its reveal is triggered by a
+  // marker at the end of the page content — it reaches the screen as the page lifts off
+  const markerRef = useRef<HTMLDivElement>(null);
+  const shown = useInView(markerRef, { once: true, margin: "0px 0px -10% 0px" });
+
   return (
-    // on large, tall-enough screens it sticks to the bottom behind the page, so the page lifts off it
+    <>
+    <div ref={markerRef} aria-hidden="true" />
+    {/* on large, tall-enough screens it sticks to the bottom behind the page, so the page lifts off it */}
     <footer className="relative isolate overflow-hidden bg-primary text-white lg:[@media(min-height:700px)]:sticky lg:[@media(min-height:700px)]:bottom-0">
       {/* decorative left shape */}
       <Image
@@ -33,15 +42,18 @@ const Footer = ({ data }: Props) => {
 
       <div className="container pt-120 min-[1900px]:pt-[123px]">
         {/* top: logo + brochure */}
-        <div className="flex flex-wrap items-end justify-between gap-40 border-b border-white/30 pb-40 min-[1900px]:pb-[46px]">
-          <Link href="/" aria-label="Gulf Cryo home" className="w-[clamp(160px,14vw,266px)]">
-            <Image src={data.logo} alt="Gulf Cryo" width={266} height={131} className="h-auto w-full pointer-events-none" />
-          </Link>
-          <CommonButton label={data.brochure.label} href={data.brochure.href} variant="secondary" direction="down" />
-        </div>
+        <Reveal show={shown}>
+          <div className="flex flex-wrap items-end justify-between gap-40 border-b border-white/30 pb-40 min-[1900px]:pb-[46px]">
+            <Link href="/" aria-label="Gulf Cryo home" className="w-[clamp(160px,14vw,266px)]">
+              <Image src={data.logo} alt="Gulf Cryo" width={266} height={131} className="h-auto w-full pointer-events-none" />
+            </Link>
+            <CommonButton label={data.brochure.label} href={data.brochure.href} variant="secondary" direction="down" />
+          </div>
+        </Reveal>
 
         {/* middle: about + socials, then the link columns */}
         <div className="flex flex-col gap-60 pt-40 sm:pt-80 min-md:pb-80 lg:flex-row lg:justify-between">
+          <Reveal show={shown} index={1}>
           <div className="max-w-[340px]">
             <p className="text-15 uppercase leading-[1.6] tracking-[0.024em]">{data.about}</p>
             <ul className="mt-30 flex gap-2.5">
@@ -61,6 +73,7 @@ const Footer = ({ data }: Props) => {
               ))}
             </ul>
           </div>
+          </Reveal>
 
           {/* below md each column is an accordion (one open at a time); md+ shows plain columns */}
           <nav aria-label="Footer" className="flex flex-col max-md:border-t max-md:border-white/20 md:flex-row md:gap-x-90">
@@ -68,7 +81,8 @@ const Footer = ({ data }: Props) => {
               const open = openIndex === index;
               const panelId = `footer-col-${index}`;
               return (
-                <div key={column.title} className="max-md:border-b max-md:border-white/20">
+                <Reveal key={column.title} show={shown} index={2 + index}>
+                <div className="max-md:border-b max-md:border-white/20">
                   <h3 className="text-16 font-museo-sans-700 uppercase leading-[1.1875] tracking-[0.0225em]">
                     <button
                       type="button"
@@ -111,18 +125,22 @@ const Footer = ({ data }: Props) => {
                     </div>
                   </div>
                 </div>
+                </Reveal>
               );
             })}
           </nav>
         </div>
 
         {/* bottom: copyright + countries */}
-        <div className="flex flex-col gap-20 border-white/30 py-50 md:border-t text-15 leading-[1.6] md:leading-[120%] tracking-[0.024em] text-white/60 lg:flex-row lg:items-center">
-          <p>{data.copyright}</p>
-          <p className="lg:ml-[27.3%]">{data.countries.join(" · ")}</p>
-        </div>
+        <Reveal show={shown} index={6}>
+          <div className="flex flex-col gap-20 border-white/30 py-50 md:border-t text-15 leading-[1.6] md:leading-[120%] tracking-[0.024em] text-white/60 lg:flex-row lg:items-center">
+            <p>{data.copyright}</p>
+            <p className="lg:ml-[27.3%]">{data.countries.join(" · ")}</p>
+          </div>
+        </Reveal>
       </div>
     </footer>
+    </>
   );
 };
 

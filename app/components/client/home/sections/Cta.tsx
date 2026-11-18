@@ -3,6 +3,7 @@ import { ctaData } from "../data";
 import styles from "@/app/components/common/Breathe.module.css";
 import ParallaxImage from "@/app/components/common/ParallaxImage";
 import SectionTitle from "@/app/components/common/SectionTitle";
+import Reveal from "@/app/components/common/Reveal";
 import CommonButton from "@/app/components/common/CommonButton";
 
 type Props = {
@@ -32,12 +33,16 @@ const Cta = ({ data }: Props) => {
 
       <div className="container">
         <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} light />
-        <p className="mt-40 text-description text-white/80">{data.description}</p>
-        <div className="mt-50 flex flex-wrap gap-2.5">
-          {data.buttons.map((button) => (
-            <CommonButton key={button.label} label={button.label} href={button.href} variant="outline" />
-          ))}
-        </div>
+        <Reveal index={1}>
+          <p className="mt-40 text-description text-white/80">{data.description}</p>
+        </Reveal>
+        <Reveal index={2}>
+          <div className="mt-50 flex flex-wrap gap-2.5">
+            {data.buttons.map((button) => (
+              <CommonButton key={button.label} label={button.label} href={button.href} variant="outline" />
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

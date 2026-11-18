@@ -67,13 +67,13 @@ const BladeLine = ({ text, delay, className }: { text: string; delay: number; cl
 
   return (
     <span ref={wrapRef} style={{ "--d": `${delay}ms` } as CSSProperties} className={`relative w-fit max-w-full ${className}`}>
-      <span ref={textRef} className="block transition-[clip-path] delay-(--d) duration-1050 ease-[cubic-bezier(0.77,0,0.175,1)] [clip-path:inset(-0.2em_100%_-0.2em_0)] group-data-[shown=true]:[clip-path:inset(-0.2em_0_-0.2em_0)] motion-reduce:[clip-path:none] motion-reduce:transition-none">
+      <span ref={textRef} className="block transition-[clip-path] delay-(--d) duration-950 ease-[cubic-bezier(0.65,0,0.175,1)] [clip-path:inset(-0.2em_100%_-0.2em_0)] group-data-[shown=true]:[clip-path:inset(-0.2em_0_-0.2em_0)] motion-reduce:[clip-path:none] motion-reduce:transition-none">
         {text}
       </span>
       {/* blade */}
       <span
         aria-hidden="true"
-        className={`${styles.blade} pointer-events-none absolute inset-0 -translate-x-full opacity-0 transition-[translate] delay-(--d) duration-1050 ease-[cubic-bezier(0.77,0,0.175,1)] group-data-[shown=true]:translate-x-0`}
+        className={`${styles.blade} pointer-events-none absolute inset-0 -translate-x-full opacity-0 transition-[translate] delay-(--d) duration-950 ease-[cubic-bezier(0.65,0,0.175,1)] group-data-[shown=true]:translate-x-0`}
       >
         <span className="absolute inset-y-[-0.12em] right-0 w-0.75 rounded-full bg-secondary shadow-[0_0_18px_4px_var(--color-secondary)]" />
       </span>
@@ -105,7 +105,7 @@ const SectionTitle = ({ titleOne, titleTwo, light = false, className = "" }: Pro
       <BladeLine text={titleOne} delay={0} className="section-title" />
       {/* space keeps lines separate words for SEO */}
       {titleTwo && " "}
-      {titleTwo && <Line text={titleTwo} delay={570} className="section-title-2" />}
+      {titleTwo && <Line text={titleTwo} delay={510} className="section-title-2" />}
     </h2>
   );
 };

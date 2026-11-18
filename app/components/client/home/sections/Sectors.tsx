@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
-import { motion } from "motion/react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
@@ -10,6 +10,8 @@ import { sectorsData } from "../data";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import CommonButton from "@/app/components/common/CommonButton";
 import ArrowIcon from "@/app/components/common/ArrowIcon";
+import Reveal from "@/app/components/common/Reveal";
+import { CARD_HIDDEN, CARD_SHOWN, REVEAL_MARGIN, revealTransition } from "@/app/components/common/cardReveal";
 
 type Props = {
   data: typeof sectorsData;
@@ -21,6 +23,16 @@ const SectorsMobile = ({ data }: Props) => {
   const [progress, setProgress] = useState(0);
   const active = data.sectors[activeIndex];
 
+  // same card reveal as the partner slider
+  const sliderRef = useRef<HTMLDivElement>(null);
+  const revealed = useInView(sliderRef, { once: true, margin: REVEAL_MARGIN });
+  const reduceMotion = useReducedMotion();
+  const reveal = (index: number) => ({
+    initial: reduceMotion ? false : CARD_HIDDEN,
+    animate: revealed ? CARD_SHOWN : undefined,
+    transition: revealTransition(index),
+  });
+
   const pick = (index: number) => {
     setActiveIndex(index);
     swiper?.slideTo(1);
@@ -31,6 +43,7 @@ const SectorsMobile = ({ data }: Props) => {
       <div className="border-y border-border-color py-130">
         <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
 
+        <div ref={sliderRef}>
         <Swiper
           onSwiper={setSwiper}
           onProgress={(_, p) => setProgress(p)}
@@ -43,6 +56,7 @@ const SectorsMobile = ({ data }: Props) => {
         >
           {/* card 1: sector grid over a fixed background photo */}
           <SwiperSlide className="h-auto!">
+            <motion.div className="h-full origin-bottom" {...reveal(0)}>
             <div className="relative isolate h-full overflow-hidden rounded-[10px] py-[13px] px-[11px] sm:p-30">
               <Image
                 src="/assets/images/home/sectors/mobile-bg.jpg"
@@ -70,10 +84,12 @@ const SectorsMobile = ({ data }: Props) => {
                 ))}
               </ul>
             </div>
+            </motion.div>
           </SwiperSlide>
 
           {/* card 2: details of the picked sector */}
           <SwiperSlide className="h-auto!">
+            <motion.div className="h-full origin-bottom" {...reveal(1)}>
             <motion.div
               key={active.name}
               initial={{ opacity: 0 }}
@@ -108,23 +124,29 @@ const SectorsMobile = ({ data }: Props) => {
                 )}
               </div>
             </motion.div>
+            </motion.div>
           </SwiperSlide>
         </Swiper>
+        </div>
 
         {/* progress: thumb slides with the track */}
-        <div aria-hidden="true" className="mt-5 h-1 w-[90px] overflow-hidden rounded-full bg-black/10">
-          <span
-            className="block h-full w-1/2 rounded-full bg-primary"
-            style={{ transform: `translateX(${Math.min(Math.max(progress, 0), 1) * 100}%)` }}
-          />
-        </div>
+        <Reveal index={2}>
+          <div aria-hidden="true" className="mt-5 h-1 w-[90px] overflow-hidden rounded-full bg-black/10">
+            <span
+              className="block h-full w-1/2 rounded-full bg-primary"
+              style={{ transform: `translateX(${Math.min(Math.max(progress, 0), 1) * 100}%)` }}
+            />
+          </div>
+        </Reveal>
 
         {/* light background here, so the dark-text outline variant */}
-        <div className="mt-40 flex flex-wrap gap-2.5">
-          {data.buttons.map((button) => (
-            <CommonButton key={button.label} label={button.label} href={button.href} variant="outline-dark" />
-          ))}
-        </div>
+        <Reveal index={3}>
+          <div className="mt-40 flex flex-wrap gap-2.5">
+            {data.buttons.map((button) => (
+              <CommonButton key={button.label} label={button.label} href={button.href} variant="outline-dark" />
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -171,6 +193,7 @@ const SectorsDesktop = ({ data }: Props) => {
               const isActive = i === activeIndex;
               return (
                 <li key={sector.name}>
+                  <Reveal index={i}>
                   <button
                     type="button"
                     onMouseEnter={() => setActiveIndex(i)}
@@ -203,6 +226,7 @@ const SectorsDesktop = ({ data }: Props) => {
                       className={`size-6 shrink-0 transition-[opacity,translate] duration-400 ${isActive ? "translate-x-0 opacity-100" : "-translate-x-3 opacity-0"}`}
                     />
                   </button>
+                  </Reveal>
                 </li>
               );
             })}
@@ -217,11 +241,13 @@ const SectorsDesktop = ({ data }: Props) => {
 
         {/* right */}
         <div className="flex flex-1 flex-col justify-between gap-60 pl-60 min-[1900px]:pl-[72px] py-135 text-white">
-          <div className="flex flex-wrap gap-2.5">
-            {data.buttons.map((button) => (
-              <CommonButton key={button.label} label={button.label} href={button.href} variant={button.variant} />
-            ))}
-          </div>
+          <Reveal>
+            <div className="flex flex-wrap gap-2.5">
+              {data.buttons.map((button) => (
+                <CommonButton key={button.label} label={button.label} href={button.href} variant={button.variant} />
+              ))}
+            </div>
+          </Reveal>
 
           {/* key remount replays fade */}
           <motion.div
