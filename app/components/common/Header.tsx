@@ -237,7 +237,7 @@ const Header = ({ data }: Props) => {
     >
       {/* row 1: — | quick links | socials. Shown on every device: below xl it's a simple
           links-left / socials-right bar; socials drop below sm, where they can't fit beside the links */}
-      <div className="bg-primary text-white">
+      <div className="relative z-20 bg-primary text-white">
         <div className="container flex h-10 items-center justify-between gap-4 xl:grid xl:h-[50px] xl:grid-cols-[var(--nav-col)_minmax(0,1fr)_auto]">
           <span aria-hidden="true" className="hidden xl:block" />
           <ul className="flex gap-4 xl:gap-6">
@@ -270,7 +270,7 @@ const Header = ({ data }: Props) => {
 
       {/* row 2: logo | main nav | search + buttons */}
       {/* relative: the phone menu spans this full-width row */}
-      <div className="relative bg-cream-background">
+      <div className="relative z-10 bg-cream-background">
         <div ref={rowRef} className={`container relative h-[clamp(60px,4.526vw,86px)] ${columns}`}>
           <Link href="/" aria-label="Gulf Cryo home" className="w-fit">
             <Image src={data.logo} alt="Gulf Cryo" width={126} height={62} priority className="h-[clamp(40px,3.263vw,62px)] w-auto" />
@@ -414,6 +414,20 @@ const Header = ({ data }: Props) => {
 
         </div>
 
+          {/* dims the page under the phone menu with a primary → deep navy wash; tapping it closes the menu */}
+          <AnimatePresence>
+            {mobileOpen && (
+              <motion.div
+                aria-hidden="true"
+                onClick={() => setMobileOpen(false)}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1, transition: { duration: 0.4, ease: EASE_OUT } }}
+                exit={{ opacity: 0, transition: { duration: 0.24, ease: EASE_IN } }}
+                className="absolute inset-x-0 top-full h-svh bg-linear-to-b from-primary/60 to-[#132942]/90 2xl:hidden"
+              />
+            )}
+          </AnimatePresence>
+
           {/* phone menu: drops from the header row, same curtain motion as the mega menu;
               back to the top level once it has fully closed */}
           <AnimatePresence initial={false} onExitComplete={() => setMobileSub(null)}>
@@ -518,7 +532,7 @@ const Header = ({ data }: Props) => {
                         </ul>
 
                         {/* the header row already shows these from md */}
-                        <motion.div variants={RISE} className="mt-30 flex flex-wrap gap-2.5 md:hidden">
+                        <motion.div variants={RISE} className="mt-30 flex flex-wrap gap-2 sm:gap-2.5 md:hidden">
                           <Link
                             href={data.buttons.quote.href}
                             onClick={() => setMobileOpen(false)}
@@ -538,7 +552,7 @@ const Header = ({ data }: Props) => {
                         </motion.div>
 
                         {/* the top bar drops its socials below sm, so they live here */}
-                        <motion.ul variants={RISE} className="mt-30 flex gap-2.5 sm:hidden">
+                        <motion.ul variants={RISE} className="mt-30 flex gap-1.5 sm:gap-2.5 sm:hidden">
                           {data.socials.map((social) => (
                             <li key={social.label}>
                               <a
