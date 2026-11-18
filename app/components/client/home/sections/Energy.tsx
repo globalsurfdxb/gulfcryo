@@ -15,18 +15,27 @@ const Energy = ({ data }: Props) => {
         <div className="flex flex-col gap-30 lg:flex-row lg:items-start lg:justify-between lg:gap-50">
           <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
           <Reveal index={1}>
-            <p className="text-description text-text-color/60 lg:max-w-[54ch] lg:mt-[6px]">{data.description}</p>
+            <p className="text-description text-text-color/60 lg:max-w-[54ch] lg:mt-[6px]">
+              {data.description}
+            </p>
           </Reveal>
         </div>
 
-        <Reveal index={2}>
-          <BeforeAfter before={data.before} after={data.after} className="mt-50" />
-        </Reveal>
+        <BeforeAfter
+          before={data.before}
+          after={data.after}
+          className="mt-50"
+        />
 
         <Reveal index={3}>
           <div className="mt-50 flex flex-wrap gap-2.5">
             {data.buttons.map((button) => (
-              <CommonButton key={button.label} label={button.label} href={button.href} variant="outline-dark" />
+              <CommonButton
+                key={button.label}
+                label={button.label}
+                href={button.href}
+                variant="outline-dark"
+              />
             ))}
           </div>
         </Reveal>
