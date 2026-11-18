@@ -11,7 +11,12 @@ import SectionTitle from "@/app/components/common/SectionTitle";
 import CommonButton from "@/app/components/common/CommonButton";
 import ArrowIcon from "@/app/components/common/ArrowIcon";
 import Reveal from "@/app/components/common/Reveal";
-import { CARD_HIDDEN, CARD_SHOWN, REVEAL_MARGIN, revealTransition } from "@/app/components/common/cardReveal";
+import {
+  CARD_HIDDEN,
+  CARD_SHOWN,
+  REVEAL_MARGIN,
+  revealTransition,
+} from "@/app/components/common/cardReveal";
 
 type Props = {
   data: typeof sectorsData;
@@ -39,114 +44,151 @@ const SectorsMobile = ({ data }: Props) => {
   };
 
   return (
-    <section className="xl:hidden container overflow-hidden">
-      <div className="border-y border-border-color py-130">
-        <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
+    <section className="overflow-x-clip xl:hidden">
+      {/* below lg the slider runs to the screen edge (the section clips it, not the centred
+          container); from lg the container clips it */}
+      <div className="container lg:overflow-hidden">
+        <div className="border-y border-border-color py-130">
+          <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
 
-        <div ref={sliderRef}>
-        <Swiper
-          onSwiper={setSwiper}
-          onProgress={(_, p) => setProgress(p)}
-          grabCursor
-          speed={700}
-          slidesPerView={1.0484}
-          spaceBetween={10}
-          breakpoints={{ 768: { slidesPerView: 1.3 }, 1024: { slidesPerView: 2 } }}
-          className="mt-40 max-xl:!overflow-visible"
-        >
-          {/* card 1: sector grid over a fixed background photo */}
-          <SwiperSlide className="h-auto!">
-            <motion.div className="h-full origin-bottom" {...reveal(0)}>
-            <div className="relative isolate h-full overflow-hidden rounded-[10px] py-[13px] px-[11px] sm:p-30">
-              <Image
-                src="/assets/images/home/sectors/mobile-bg.jpg"
-                alt=""
-                fill
-                className="-z-20 object-cover"
-              />
-              <span aria-hidden="true" className="absolute inset-0 -z-10 bg-black/70" />
-
-              <ul className="grid grid-cols-2 gap-[5px]">
-                {data.sectors.map((sector, i) => (
-                  <li key={sector.name}>
-                    <button
-                      type="button"
-                      onClick={() => pick(i)}
-                      aria-pressed={i === activeIndex}
-                      className={`flex h-full min-h-[67px] w-full cursor-pointer flex-col items-start gap-[6px] md:gap-2.5 rounded-[7px] border bg-[linear-gradient(180deg,rgba(28,28,28,0.15)_0%,rgba(145,145,145,0.15)_100%)] p-2 text-left text-white backdrop-blur-[30px] transition-colors duration-400 ${i === activeIndex ? "border-white/50" : "border-white/10"}`}
-                    >
-                      <span className="flex size-[30px] items-center justify-center rounded-[5px] border-[0.5px] border-white/10 bg-white/15">
-                        <Image src={sector.icon} alt="" width={20} height={20} className="size-5" />
-                      </span>
-                      <span className="text-[11px] sm:text-description leading-[1.2]">{sector.name}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            </motion.div>
-          </SwiperSlide>
-
-          {/* card 2: details of the picked sector */}
-          <SwiperSlide className="h-auto!">
-            <motion.div className="h-full origin-bottom" {...reveal(1)}>
-            <motion.div
-              key={active.name}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
-              aria-live="polite"
-              className="flex h-full flex-col rounded-[10px] bg-[#EEEEEE] p-3 sm:p-20 text-text-color"
+          <div ref={sliderRef}>
+            <Swiper
+              onSwiper={setSwiper}
+              onProgress={(_, p) => setProgress(p)}
+              grabCursor
+              speed={700}
+              slidesPerView={1.0484}
+              spaceBetween={10}
+              breakpoints={{
+                500: { slidesPerView: 1.15 },
+                650: { slidesPerView: 1.2 },
+                768: { slidesPerView: 1.4 },
+                1024: { slidesPerView: 2 },
+              }}
+              className="mt-40 max-xl:!overflow-visible"
             >
-              <div className="relative aspect-317/150 overflow-hidden rounded-[7px]">
-                {/* card width per breakpoint: 1.05 / 1.3 / 2 slides per view */}
-                <Image
-                  src={active.image}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1024px) 50vw, (min-width: 768px) 75vw, 95vw"
-                  className="object-cover"
+              {/* card 1: sector grid over a fixed background photo */}
+              <SwiperSlide className="h-auto!">
+                <motion.div className="h-full origin-bottom" {...reveal(0)}>
+                  <div className="relative isolate flex h-full flex-col justify-center overflow-hidden rounded-[10px] py-[13px] px-[11px] sm:p-30">
+                    <Image
+                      src="/assets/images/home/sectors/mobile-bg.jpg"
+                      alt=""
+                      fill
+                      className="-z-20 object-cover"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 -z-10 bg-black/70"
+                    />
+
+                    <ul className="grid grid-cols-2 gap-[5px]">
+                      {data.sectors.map((sector, i) => (
+                        <li key={sector.name}>
+                          <button
+                            type="button"
+                            onClick={() => pick(i)}
+                            aria-pressed={i === activeIndex}
+                            className={`flex h-full min-h-[67px] w-full cursor-pointer flex-col items-start gap-[6px] md:gap-2.5 rounded-[7px] border bg-[linear-gradient(180deg,rgba(28,28,28,0.15)_0%,rgba(145,145,145,0.15)_100%)] p-2 text-left text-white backdrop-blur-[30px] transition-colors duration-400 ${i === activeIndex ? "border-white/50" : "border-white/10"}`}
+                          >
+                            <span className="flex size-[30px] items-center justify-center rounded-[5px] border-[0.5px] border-white/10 bg-white/15">
+                              <Image
+                                src={sector.icon}
+                                alt=""
+                                width={20}
+                                height={20}
+                                className="size-5"
+                              />
+                            </span>
+                            <span className="text-[11px] sm:text-description leading-[1.2]">
+                              {sector.name}
+                            </span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </motion.div>
+              </SwiperSlide>
+
+              {/* card 2: details of the picked sector */}
+              <SwiperSlide className="h-auto!">
+                <motion.div className="h-full origin-bottom" {...reveal(1)}>
+                  <motion.div
+                    key={active.name}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.4, ease: "easeOut" }}
+                    aria-live="polite"
+                    className="flex h-full flex-col rounded-[10px] bg-[#EEEEEE] p-3 sm:p-20 text-text-color"
+                  >
+                    <div className="relative aspect-317/150 overflow-hidden rounded-[7px]">
+                      {/* card width per breakpoint: 1.05 / 1.3 / 2 slides per view */}
+                      <Image
+                        src={active.image}
+                        alt=""
+                        fill
+                        sizes="(min-width: 1024px) 50vw, (min-width: 768px) 75vw, 95vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col pt-30">
+                      <h3 className="font-museo-sans-300 text-[20px] sm:text-subtitle leading-[1.2]">
+                        {active.name}
+                      </h3>
+                      {active.tags.length > 0 && (
+                        <ul className="mt-2.5 md:mt-3 flex flex-wrap gap-[5px]">
+                          {active.tags.map((tag) => (
+                            <li
+                              key={tag}
+                              className="rounded-[7px] bg-text-color/10 px-2 py-1 text-[12px] leading-[1.3]"
+                            >
+                              {tag}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {active.gases && (
+                        <p className="mt-auto border-t border-black/10 pt-2.5 text-[15px] leading-[1.3] pb-[28px]">
+                          {active.gases}
+                        </p>
+                      )}
+                    </div>
+                  </motion.div>
+                </motion.div>
+              </SwiperSlide>
+            </Swiper>
+          </div>
+
+          {/* progress: thumb slides with the track */}
+          <Reveal index={2}>
+            <div
+              aria-hidden="true"
+              className="mt-5 h-1 w-[90px] overflow-hidden rounded-full bg-black/10"
+            >
+              <span
+                className="block h-full w-1/2 rounded-full bg-primary"
+                style={{
+                  transform: `translateX(${Math.min(Math.max(progress, 0), 1) * 100}%)`,
+                }}
+              />
+            </div>
+          </Reveal>
+
+          {/* light background here, so the dark-text outline variant */}
+          <Reveal index={3}>
+            <div className="mt-40 flex flex-wrap gap-2.5">
+              {data.buttons.map((button) => (
+                <CommonButton
+                  key={button.label}
+                  label={button.label}
+                  href={button.href}
+                  variant="outline-dark"
                 />
-              </div>
-              <div className="flex flex-1 flex-col pt-30">
-                <h3 className="font-museo-sans-300 text-[20px] sm:text-subtitle leading-[1.2]">{active.name}</h3>
-                {active.tags.length > 0 && (
-                  <ul className="mt-2.5 md:mt-3 flex flex-wrap gap-[5px]">
-                    {active.tags.map((tag) => (
-                      <li key={tag} className="rounded-[7px] bg-text-color/10 px-2 py-1 text-[12px] leading-[1.3]">
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {active.gases && (
-                  <p className="mt-auto border-t border-black/10 pt-2.5 text-[15px] leading-[1.3] pb-[28px]">{active.gases}</p>
-                )}
-              </div>
-            </motion.div>
-            </motion.div>
-          </SwiperSlide>
-        </Swiper>
+              ))}
+            </div>
+          </Reveal>
         </div>
-
-        {/* progress: thumb slides with the track */}
-        <Reveal index={2}>
-          <div aria-hidden="true" className="mt-5 h-1 w-[90px] overflow-hidden rounded-full bg-black/10">
-            <span
-              className="block h-full w-1/2 rounded-full bg-primary"
-              style={{ transform: `translateX(${Math.min(Math.max(progress, 0), 1) * 100}%)` }}
-            />
-          </div>
-        </Reveal>
-
-        {/* light background here, so the dark-text outline variant */}
-        <Reveal index={3}>
-          <div className="mt-40 flex flex-wrap gap-2.5">
-            {data.buttons.map((button) => (
-              <CommonButton key={button.label} label={button.label} href={button.href} variant="outline-dark" />
-            ))}
-          </div>
-        </Reveal>
       </div>
     </section>
   );
@@ -186,7 +228,11 @@ const SectorsDesktop = ({ data }: Props) => {
       <div className="container flex flex-col xl:min-h-svh xl:flex-row">
         {/* left */}
         <div className="relative flex flex-col justify-between gap-200 py-130 3xl:w-[53.6%] max-3xl:pr-30">
-          <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} light />
+          <SectionTitle
+            titleOne={data.titleOne}
+            titleTwo={data.titleTwo}
+            light
+          />
 
           <ul className="grid gap-x-50 3xl:gap-x-12 gap-y-50 sm:grid-flow-col sm:grid-cols-[auto_auto] sm:grid-rows-5 sm:justify-start">
             {data.sectors.map((sector, i) => {
@@ -194,38 +240,43 @@ const SectorsDesktop = ({ data }: Props) => {
               return (
                 <li key={sector.name}>
                   <Reveal index={i}>
-                  <button
-                    type="button"
-                    onMouseEnter={() => setActiveIndex(i)}
-                    onFocus={() => setActiveIndex(i)}
-                    onClick={() => setActiveIndex(i)}
-                    aria-pressed={isActive}
-                    className={`flex cursor-pointer items-center gap-3.75 text-left text-22 uppercase leading-[1.272727272727] tracking-[0.01636em] text-white`}
-                  >
-                    <span className={`flex items-center gap-3.75 transition-opacity duration-400 ${isActive ? "opacity-100" : "opacity-60"}`}>
-                      <Image
-                        src={sector.icon}
-                        alt=""
-                        width={24}
-                        height={24}
-                        className={`size-6 shrink-0 transition-opacity duration-400 ${isActive ? "opacity-100" : "opacity-50"}`}
-                      />
-                      {/* bold copy reserves width */}
-                      <span className="mr-[5px] grid">
-                        <span aria-hidden="true" className="invisible col-start-1 row-start-1 font-museo-sans-700">
-                          {sector.name}
-                        </span>
-                        <span
-                          className={`col-start-1 row-start-1 transition-colors duration-400 ${isActive ? "font-museo-sans-700 text-white" : "font-museo-sans-300 text-white/50"}`}
-                        >
-                          {sector.name}
+                    <button
+                      type="button"
+                      onMouseEnter={() => setActiveIndex(i)}
+                      onFocus={() => setActiveIndex(i)}
+                      onClick={() => setActiveIndex(i)}
+                      aria-pressed={isActive}
+                      className={`flex cursor-pointer items-center gap-3.75 text-left text-22 uppercase leading-[1.272727272727] tracking-[0.01636em] text-white`}
+                    >
+                      <span
+                        className={`flex items-center gap-3.75 transition-opacity duration-400 ${isActive ? "opacity-100" : "opacity-60"}`}
+                      >
+                        <Image
+                          src={sector.icon}
+                          alt=""
+                          width={24}
+                          height={24}
+                          className={`size-6 shrink-0 transition-opacity duration-400 ${isActive ? "opacity-100" : "opacity-50"}`}
+                        />
+                        {/* bold copy reserves width */}
+                        <span className="mr-[5px] grid">
+                          <span
+                            aria-hidden="true"
+                            className="invisible col-start-1 row-start-1 font-museo-sans-700"
+                          >
+                            {sector.name}
+                          </span>
+                          <span
+                            className={`col-start-1 row-start-1 transition-colors duration-400 ${isActive ? "font-museo-sans-700 text-white" : "font-museo-sans-300 text-white/50"}`}
+                          >
+                            {sector.name}
+                          </span>
                         </span>
                       </span>
-                    </span>
-                    <ArrowIcon
-                      className={`size-6 shrink-0 transition-[opacity,translate] duration-400 ${isActive ? "translate-x-0 opacity-100" : "-translate-x-3 opacity-0"}`}
-                    />
-                  </button>
+                      <ArrowIcon
+                        className={`size-6 shrink-0 transition-[opacity,translate] duration-400 ${isActive ? "translate-x-0 opacity-100" : "-translate-x-3 opacity-0"}`}
+                      />
+                    </button>
                   </Reveal>
                 </li>
               );
@@ -244,7 +295,12 @@ const SectorsDesktop = ({ data }: Props) => {
           <Reveal>
             <div className="flex flex-wrap gap-2.5">
               {data.buttons.map((button) => (
-                <CommonButton key={button.label} label={button.label} href={button.href} variant={button.variant} />
+                <CommonButton
+                  key={button.label}
+                  label={button.label}
+                  href={button.href}
+                  variant={button.variant}
+                />
               ))}
             </div>
           </Reveal>
@@ -261,14 +317,19 @@ const SectorsDesktop = ({ data }: Props) => {
             {active.tags.length > 0 && (
               <ul className="mt-50 flex flex-wrap gap-x-[7px] gap-y-[6px] 3xl:mr-[36px]">
                 {active.tags.map((tag) => (
-                  <li key={tag} className="rounded-[10px] bg-[#E9E9E933] px-2.5 py-1 text-description-4 max-h-[32px]">
+                  <li
+                    key={tag}
+                    className="rounded-[10px] bg-[#E9E9E933] px-2.5 py-1 text-description-4 max-h-[32px]"
+                  >
                     {tag}
                   </li>
                 ))}
               </ul>
             )}
             {active.gases && (
-              <p className="mt-40 border-t border-white/20 pt-40 3xl:mr-[36px] text-subtitle tracking-[-1%]">{active.gases}</p>
+              <p className="mt-40 border-t border-white/20 pt-40 3xl:mr-[36px] text-subtitle tracking-[-1%]">
+                {active.gases}
+              </p>
             )}
           </motion.div>
         </div>
