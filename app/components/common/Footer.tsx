@@ -52,11 +52,12 @@ const Footer = ({ data }: Props) => {
         </Reveal>
 
         {/* middle: about + socials, then the link columns */}
-        <div className="flex flex-col gap-60 pt-40 sm:pt-80 min-md:pb-80 lg:flex-row lg:justify-between">
+        {/* lg–2xl: about + socials share one row, the four link columns sit below; 2xl+: side by side */}
+        <div className="flex flex-col gap-60 pt-40 sm:pt-80 lg:w-[92%] lg:pb-80 2xl:w-auto 2xl:flex-row 2xl:justify-between">
           <Reveal show={shown} index={1}>
-          <div className="max-w-[340px]">
-            <p className="text-15 uppercase leading-[1.6] tracking-[0.024em]">{data.about}</p>
-            <ul className="mt-30 flex gap-2.5">
+          <div className="max-w-[340px] lg:flex lg:max-w-none lg:items-center lg:justify-between lg:gap-60 2xl:block 2xl:max-w-[340px]">
+            <p className="text-15 uppercase leading-[1.6] tracking-[0.024em] lg:max-w-[260px] 2xl:max-w-none">{data.about}</p>
+            <ul className="mt-30 flex gap-2.5 lg:mt-0 lg:shrink-0 2xl:mt-30">
               {data.socials.map((social) => (
                 <li key={social.label}>
                   <a
@@ -75,21 +76,21 @@ const Footer = ({ data }: Props) => {
           </div>
           </Reveal>
 
-          {/* below md each column is an accordion (one open at a time); md+ shows plain columns */}
-          <nav aria-label="Footer" className="flex flex-col max-md:border-t max-md:border-white/20 md:flex-row md:gap-x-90">
+          {/* below lg each column is an accordion (one open at a time); lg+ shows plain columns */}
+          <nav aria-label="Footer" className="flex flex-col max-lg:border-t max-lg:border-white/20 lg:grid lg:grid-cols-[repeat(4,auto)] lg:justify-between lg:gap-x-60 2xl:flex 2xl:flex-row 2xl:gap-x-90">
             {data.columns.map((column, index) => {
               const open = openIndex === index;
               const panelId = `footer-col-${index}`;
               return (
                 <Reveal key={column.title} show={shown} index={2 + index}>
-                <div className="max-md:border-b max-md:border-white/20">
+                <div className="max-lg:border-b max-lg:border-white/20">
                   <h3 className="text-16 font-museo-sans-700 uppercase leading-[1.1875] tracking-[0.0225em]">
                     <button
                       type="button"
                       aria-expanded={open}
                       aria-controls={panelId}
                       onClick={() => setOpenIndex(open ? null : index)}
-                      className="flex w-full cursor-pointer items-center justify-between gap-20 py-20 text-left uppercase md:hidden"
+                      className="flex w-full cursor-pointer items-center justify-between gap-20 py-20 text-left uppercase lg:hidden"
                     >
                       {column.title}
                       {/* plus that turns into a minus */}
@@ -100,17 +101,17 @@ const Footer = ({ data }: Props) => {
                         />
                       </span>
                     </button>
-                    <span className="max-md:hidden">{column.title}</span>
+                    <span className="max-lg:hidden">{column.title}</span>
                   </h3>
                   {/* 0fr → 1fr animates the height; invisible keeps closed links out of the tab order */}
                   <div
                     id={panelId}
-                    className={`grid transition-[grid-template-rows,visibility] ${EASE} md:visible md:grid-rows-[1fr] ${
+                    className={`grid transition-[grid-template-rows,visibility] ${EASE} lg:visible lg:grid-rows-[1fr] ${
                       open ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <ul className="flex flex-col gap-5 max-md:pb-30 md:mt-30 min-[1900px]:mt-8">
+                      <ul className="flex flex-col gap-5 max-lg:pb-30 lg:mt-30 min-[1900px]:mt-8">
                         {column.links.map((link) => (
                           <li key={link.label}>
                             <Link
@@ -133,7 +134,7 @@ const Footer = ({ data }: Props) => {
 
         {/* bottom: copyright + countries */}
         <Reveal show={shown} index={6}>
-          <div className="flex flex-col gap-20 border-white/30 py-50 md:border-t text-15 leading-[1.6] md:leading-[120%] tracking-[0.024em] text-white/60 lg:flex-row lg:items-center">
+          <div className="flex flex-col gap-20 border-white/30 py-50 lg:border-t text-15 leading-[1.6] md:leading-[120%] tracking-[0.024em] text-white/60 lg:flex-row lg:items-center">
             <p>{data.copyright}</p>
             <p className="lg:ml-[27.3%]">{data.countries.join(" · ")}</p>
           </div>
