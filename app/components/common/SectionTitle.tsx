@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type CSSProperties } from "react";
+import { useLayoutEffect, useRef, type CSSProperties } from "react";
 import { useInView } from "motion/react";
 import styles from "./SectionTitle.module.css";
 
@@ -39,20 +39,47 @@ const Line = ({ text, delay, className }: { text: string; delay: number; classNa
 };
 
 // blade sweeps the line in
-const BladeLine = ({ text, delay, className }: { text: string; delay: number; className: string }) => (
-  <span style={{ "--d": `${delay}ms` } as CSSProperties} className={`relative w-fit ${className}`}>
-    <span className="block transition-[clip-path] delay-(--d) duration-1050 ease-[cubic-bezier(0.77,0,0.175,1)] [clip-path:inset(-0.2em_100%_-0.2em_0)] group-data-[shown=true]:[clip-path:inset(-0.2em_0_-0.2em_0)] motion-reduce:[clip-path:none] motion-reduce:transition-none">
-      {text}
+const BladeLine = ({ text, delay, className }: { text: string; delay: number; className: string }) => {
+  const wrapRef = useRef<HTMLSpanElement>(null);
+  const textRef = useRef<HTMLSpanElement>(null);
+
+  // w-fit on wrapped text fills the whole row, so the blade would run past the words.
+  // Size the box to the longest rendered line instead, re-measured whenever the row resizes.
+  useLayoutEffect(() => {
+    const wrap = wrapRef.current;
+    const textEl = textRef.current;
+    const row = wrap?.parentElement;
+    if (!wrap || !textEl || !row) return;
+    const range = document.createRange();
+    const measure = () => {
+      wrap.style.width = "";
+      range.selectNodeContents(textEl);
+      // +1px so sub-pixel rounding never re-wraps the last word
+      wrap.style.width = `${Math.ceil(range.getBoundingClientRect().width) + 1}px`;
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(row);
+    // webfont swap changes line widths
+    document.fonts?.ready.then(measure);
+    return () => observer.disconnect();
+  }, [text]);
+
+  return (
+    <span ref={wrapRef} style={{ "--d": `${delay}ms` } as CSSProperties} className={`relative w-fit max-w-full ${className}`}>
+      <span ref={textRef} className="block transition-[clip-path] delay-(--d) duration-1050 ease-[cubic-bezier(0.77,0,0.175,1)] [clip-path:inset(-0.2em_100%_-0.2em_0)] group-data-[shown=true]:[clip-path:inset(-0.2em_0_-0.2em_0)] motion-reduce:[clip-path:none] motion-reduce:transition-none">
+        {text}
+      </span>
+      {/* blade */}
+      <span
+        aria-hidden="true"
+        className={`${styles.blade} pointer-events-none absolute inset-0 -translate-x-full opacity-0 transition-[translate] delay-(--d) duration-1050 ease-[cubic-bezier(0.77,0,0.175,1)] group-data-[shown=true]:translate-x-0`}
+      >
+        <span className="absolute inset-y-[-0.12em] right-0 w-0.75 rounded-full bg-secondary shadow-[0_0_18px_4px_var(--color-secondary)]" />
+      </span>
     </span>
-    {/* blade */}
-    <span
-      aria-hidden="true"
-      className={`${styles.blade} pointer-events-none absolute inset-0 -translate-x-full opacity-0 transition-[translate] delay-(--d) duration-1050 ease-[cubic-bezier(0.77,0,0.175,1)] group-data-[shown=true]:translate-x-0`}
-    >
-      <span className="absolute inset-y-[-0.12em] right-0 w-0.75 rounded-full bg-secondary shadow-[0_0_18px_4px_var(--color-secondary)]" />
-    </span>
-  </span>
-);
+  );
+};
 
 const SectionTitle = ({ titleOne, titleTwo, light = false, className = "" }: Props) => {
   const ref = useRef<HTMLHeadingElement>(null);
@@ -62,7 +89,7 @@ const SectionTitle = ({ titleOne, titleTwo, light = false, className = "" }: Pro
     <h2
       ref={ref}
       data-shown={shown}
-      className={`group flex flex-col gap-2 uppercase ${light ? "text-white" : "text-text-color"} ${className}`}
+      className={`group flex flex-col gap-1 md:gap-2 uppercase ${light ? "text-white" : "text-text-color"} ${className}`}
     >
       <BladeLine text={titleOne} delay={0} className="section-title" />
       {/* space keeps lines separate words for SEO */}
