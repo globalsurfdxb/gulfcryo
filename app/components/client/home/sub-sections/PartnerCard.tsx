@@ -25,7 +25,7 @@ const StatRow = ({ stat, first }: { stat: Stat; first: boolean }) => {
     check();
     const observer = new ResizeObserver(check);
     observer.observe(label);
-    return () => observer.disconnect();
+    return () => observer.disconnect(); 
   }, []);
 
   return (
