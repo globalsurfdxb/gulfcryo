@@ -78,9 +78,19 @@ const Intro = () => {
 
     // 2. it springs back into the square while the wordmark sharpens in beside it
     later(SHRINK, () => animate(block, { scaleX: [wide, 1] }, { type: "spring", stiffness: 170, damping: 14, mass: 1 }));
-    const ordered = [...letters].sort((a, b) => a.getBBox().x - b.getBBox().x);
-    ordered.forEach((el, i) =>
+    // the Arabic line sits above "Gulf" (its glyphs end by y≈11 in the viewBox); it waits for the O
+    const isArabic = (el: SVGPathElement) => {
+      const box = el.getBBox();
+      return box.y + box.height < 12;
+    };
+    const latin = letters.filter((el) => !isArabic(el)).sort((a, b) => a.getBBox().x - b.getBBox().x);
+    const arabic = letters.filter(isArabic).sort((a, b) => b.getBBox().x - a.getBBox().x);
+    latin.forEach((el, i) =>
       animate(el, { opacity: [0, 1], x: [-6, 0], filter: ["blur(4px)", "blur(0px)"] }, { duration: 0.5, delay: SHRINK + 0.1 + i * 0.035, ease: OUT }),
+    );
+    // 3a. the Arabic writes in right to left while the O is drawn
+    arabic.forEach((el, i) =>
+      animate(el, { opacity: [0, 1], x: [6, 0], filter: ["blur(4px)", "blur(0px)"] }, { duration: 0.45, delay: OPEN + 0.05 + i * 0.05, ease: OUT }),
     );
 
     // 3. the white O is drawn into the square in one sweep
