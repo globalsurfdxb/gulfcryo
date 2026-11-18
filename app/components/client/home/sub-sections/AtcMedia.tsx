@@ -21,7 +21,7 @@ const AtcMedia = ({ steps }: Props) => {
   };
 
   return (
-    <div className="relative aspect-817/604 overflow-hidden rounded-[10px] bg-primary">
+    <div className="relative aspect-817/604 w-full max-lg:max-h-[350px] lg:min-h-[470px] overflow-hidden rounded-[10px] bg-primary">
       {/* own stacking context, so the images' z-order never rises above the overlay and steps */}
       <div className="absolute inset-0 isolate">
         {steps.map((step, i) => {

@@ -30,8 +30,8 @@ const Delivery = ({ data }: Props) => {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="py-140">
-      <div className="container overflow-hidden">
+    <section className="overflow-x-clip py-140">
+      <div className="container md:overflow-hidden">
         <div className="flex flex-col max-md:gap-30 md:flex-row md:items-end justify-between gap-20">
           <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
           <Reveal index={1} className="shrink-0">
@@ -55,6 +55,7 @@ const Delivery = ({ data }: Props) => {
             slidesPerView={1.15}
             spaceBetween={10}
             breakpoints={{
+              490: { slidesPerView: 1.5 },
               768: { slidesPerView: 2 },
               1280: { slidesPerView: 3 },
             }}

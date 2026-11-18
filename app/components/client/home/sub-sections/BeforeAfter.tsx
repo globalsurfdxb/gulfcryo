@@ -68,7 +68,7 @@ const BeforeAfter = ({ before, after, initial = 37.8, className = "" }: Props) =
   return (
     <div
       ref={frameRef}
-      className={`relative aspect-1600/595 w-full min-h-[220px] select-none overflow-hidden rounded-[10px] ${className}`}
+      className={`relative aspect-1600/595 w-full min-h-[220px] sm:min-h-[280px] md:min-h-[320px] select-none overflow-hidden rounded-[10px] ${className}`}
     >
       <Image src={after.image} alt={after.alt} fill sizes="100vw" className="object-cover" draggable={false} />
 
