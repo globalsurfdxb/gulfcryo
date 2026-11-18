@@ -46,7 +46,7 @@ const CommonButton = ({ label, href, variant = "secondary", direction = "right",
     <Link
       href={href}
       {...pressHandlers}
-      className={`group relative inline-flex h-[clamp(42px,60px-(1601px-100vw)*0.03,60px)] w-fit items-center gap-5 rounded-full border px-50 uppercase ${BUTTON_FX} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary ${styles.button} ${className}`}
+      className={`group relative inline-flex h-[clamp(35px,60px-(1601px-100vw)*0.03,60px)] w-fit items-center gap-2.5 md:gap-5 rounded-full border px-20 md:px-50 uppercase ${BUTTON_FX} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary ${styles.button} ${className}`}
     >
       <span className="text-description-2 text-trim text-nowrap">{label}</span>
       <Image
@@ -55,7 +55,7 @@ const CommonButton = ({ label, href, variant = "secondary", direction = "right",
         aria-hidden="true"
         width={24}
         height={24}
-        className={`size-6 transition-[filter,translate] ${EASE} motion-reduce:transition-none ${styles.icon} ${directions[direction]} ${iconClassName}`}
+        className={`size-5 md:size-6 transition-[filter,translate] ${EASE} motion-reduce:transition-none ${styles.icon} ${directions[direction]} ${iconClassName}`}
       />
     </Link>
   );

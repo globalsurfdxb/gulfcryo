@@ -10,41 +10,39 @@ type Props = {
   duration?: number;
 };
 
-// steps and fill share widths so they align
-const columns = "grid grid-cols-[repeat(var(--steps),minmax(0,1fr))] 3xl:grid-cols-[repeat(var(--steps),125px)] 3xl:gap-x-[28px]";
+// below md the labels spread evenly (justify-between); from md they sit in equal columns.
+// Each step owns its fill segment, so the fill always lines up with its label.
+// ::before draws the shared track 15px under the labels
+const listClass =
+  "relative flex justify-between pb-3 md:pb-[20px] before:absolute before:inset-x-0 before:bottom-0 before:h-[5px] before:rounded-[5px] before:bg-white/10 md:grid md:grid-cols-[repeat(var(--steps),minmax(0,1fr))] 3xl:grid-cols-[repeat(var(--steps),125px)] 3xl:gap-x-[28px]";
 
 const StepProgress = ({ steps, current, onChange, duration = 4 }: Props) => {
   return (
-    <div style={{ "--steps": steps.length } as React.CSSProperties}>
-      <ol className={columns}>
-        {steps.map((step, i) => (
-          <li key={step}>
-            <button
-              type="button"
-              onClick={() => onChange(i)}
-              aria-current={i === current ? "step" : undefined}
-              className={`cursor-pointer text-19 leading-[1.31578947] tracking-[-1%] transition-colors duration-400 ${i === current ? "text-white" : "text-white/30 hover:text-white/70"}`}
-            >
-              {step}
-            </button>
-          </li>
-        ))}
-      </ol>
-
-      {/* track */}
-      <div className={`mt-[15px] h-[5px] rounded-[5px] bg-white/10 ${columns}`}>
-        <motion.span
-          key={current}
-          aria-hidden="true"
-          className="origin-left rounded-[5px] bg-linear-to-r from-white to-white/0"
-          style={{ gridColumnStart: current + 1 }}
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration, ease: "linear" }}
-          onAnimationComplete={() => onChange((current + 1) % steps.length)}
-        />
-      </div>
-    </div>
+    <ol style={{ "--steps": steps.length } as React.CSSProperties} className={listClass}>
+      {steps.map((step, i) => (
+        <li key={step} className="relative">
+          <button
+            type="button"
+            onClick={() => onChange(i)}
+            aria-current={i === current ? "step" : undefined}
+            className={`cursor-pointer text-19 leading-[1.31578947] tracking-[-1%] transition-colors duration-400 ${i === current ? "text-white" : "text-white/30 hover:text-white/70"}`}
+          >
+            {step}
+          </button>
+          {i === current && (
+            <motion.span
+              key={current}
+              aria-hidden="true"
+              className="absolute inset-x-0 top-[calc(100%+15px)] h-[5px] origin-left rounded-[5px] bg-linear-to-r from-white to-white/0"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration, ease: "linear" }}
+              onAnimationComplete={() => onChange((current + 1) % steps.length)}
+            />
+          )}
+        </li>
+      ))}
+    </ol>
   );
 };
 

@@ -13,7 +13,7 @@ const Energy = ({ data }: Props) => {
       <div className="container">
         <div className="flex flex-col gap-30 lg:flex-row lg:items-start lg:justify-between lg:gap-50">
           <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
-          <p className="text-description text-text-color/60 lg:max-w-[54ch] mt-[6px]">{data.description}</p>
+          <p className="text-description text-text-color/60 lg:max-w-[54ch] lg:mt-[6px]">{data.description}</p>
         </div>
 
         <BeforeAfter before={data.before} after={data.after} className="mt-50" />

@@ -1,3 +1,29 @@
+export type MenuLink = { label: string; href: string };
+export type MenuColumn = { title: string; links: MenuLink[] };
+
+// header mega menu, one shape per layout
+export type MegaMenu =
+  | {
+      type: "tabs";
+      tabs: {
+        label: string;
+        href: string;
+        links: MenuLink[];
+        card: { title: string; text: string; cta: MenuLink };
+      }[];
+    }
+  | {
+      type: "products";
+      gases: { title: string; groups: { label: string; links: MenuLink[] }[] };
+      columns: MenuColumn[];
+    }
+  | { type: "columns"; columns: MenuColumn[] };
+
+export type NavItem = { label: string; href: string; menu?: MegaMenu };
+
+// TODO: real hrefs once the pages exist
+const links = (...labels: string[]): MenuLink[] => labels.map((label) => ({ label, href: "#" }));
+
 // shared by the header and footer (links from gulfcryo.com)
 const socials = {
   facebook: { label: "Facebook", href: "https://www.facebook.com/GulfCryo", icon: "/assets/icons/socials/fb.svg" },
@@ -16,12 +42,128 @@ export const headerData = {
   ],
   socials: [socials.linkedin, socials.facebook, socials.instagram, socials.youtube],
   nav: [
-    { label: "Solutions", href: "#" },
-    { label: "Products & Services", href: "#" },
+    {
+      label: "Solutions",
+      href: "#",
+      menu: {
+        type: "tabs",
+        tabs: [
+          {
+            label: "Solution by industry",
+            href: "#",
+            links: links(
+              "Oil, gas & petrochemicals",
+              "Food & beverage",
+              "Metals & steel",
+              "Healthcare",
+              "Chemicals & refining",
+              "Manufacturing",
+              "Energy & utilities",
+              "Water & environmental",
+              "Laboratories",
+            ),
+            card: {
+              title: "Solutions by Industry",
+              text: "Sector-specific gas supply, equipment and service packages built around how your plant actually runs.",
+              cta: { label: "All industries", href: "#" },
+            },
+          },
+          {
+            label: "Solutions by Applications",
+            href: "#",
+            // TODO: placeholder list; confirm with content team
+            links: links(
+              "Welding & cutting",
+              "Food freezing & chilling",
+              "Inerting & blanketing",
+              "Heat treatment",
+              "Water treatment",
+              "Beverage carbonation",
+              "Medical oxygen supply",
+              "Laser cutting",
+              "Enhanced oil recovery",
+              "Cryogenic grinding",
+            ),
+            card: {
+              title: "Solutions by Applications",
+              text: "Process-led gas solutions matched to the job, from cutting and freezing to inerting and treatment.",
+              cta: { label: "All applications", href: "#" },
+            },
+          },
+        ],
+      },
+    },
+    {
+      label: "Products & Services",
+      href: "#",
+      menu: {
+        type: "products",
+        gases: {
+          title: "Gases",
+          groups: [
+            {
+              label: "Industrial Gases",
+              links: links("Air gases", "Oxygen", "Nitrogen", "Argon", "Hydrogen", "Helium", "Carbon dioxide", "Acetylene", "Dry ice"),
+            },
+            {
+              label: "Medical Gases",
+              // TODO: placeholder list; confirm with content team
+              links: links("Medical oxygen", "Medical air", "Nitrous oxide", "Entonox", "Medical CO₂", "Heliox"),
+            },
+            {
+              label: "Specialty Gases",
+              // TODO: placeholder list; confirm with content team
+              links: links("High-purity gases", "Calibration mixtures", "Laser gases", "Welding mixtures", "Refrigerants", "SF₆"),
+            },
+          ],
+        },
+        columns: [
+          {
+            title: "Equipment",
+            links: links("Cryogenic storage tanks", "Vaporizers", "Manifold racks & regulators", "Cylinders & dewars", "Dry ice blasting equipment"),
+          },
+          {
+            title: "Services",
+            links: links(
+              "Storage & installation",
+              "Maintenance & gas management",
+              "Engineering & construction",
+              "Analytical & calibration services",
+              "Equipment rental",
+            ),
+          },
+          {
+            title: "Supply mode",
+            links: links(
+              "Bulk & cryogenic liquid",
+              "Cylinder & packaged",
+              "On-site generation (ASU)",
+              "Pipeline supply",
+              "Mobile Distribution System",
+              "Cross-border logistics",
+            ),
+          },
+        ],
+      },
+    },
     { label: "Energy Transition", href: "#" },
     { label: "Future Technologies", href: "#" },
-    { label: "About Us", href: "#" },
-  ],
+    {
+      label: "About Us",
+      href: "#",
+      menu: {
+        type: "columns",
+        columns: [
+          { title: "Company", links: links("Overview", "History", "Leadership", "Governance") },
+          {
+            title: "Operations",
+            links: links("Footprint", "HSE", "Engineering & construction", "Certifications", "Sustainability"),
+          },
+          { title: "Connect", links: links("Careers", "News", "Contact") },
+        ],
+      },
+    },
+  ] satisfies NavItem[] as NavItem[],
   search: { label: "Search", href: "#" },
   buttons: {
     quote: { label: "Request a quote", href: "#" },
