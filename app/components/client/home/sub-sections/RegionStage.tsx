@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type TouchEvent } from "react";
 import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { capabilityData } from "../data";
 import CommonButton from "@/app/components/common/CommonButton";
@@ -66,6 +66,10 @@ const Figure = ({ value, play, still = false, className = "" }: FigureProps) => 
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
+// stepper swipe: min horizontal travel (px), and it must be mostly sideways
+const SWIPE_MIN = 40;
+const SWIPE_RATIO = 1.5;
+
 // pin query must match RegionStage.module.css
 
 // chapters share one grid cell and cross-fade
@@ -87,6 +91,26 @@ const RegionStage = ({ data }: Props) => {
   // height, not scale, keeps rounded ends
   const fillHeight = useTransform(fill, (value) => `${value * 100}%`);
   const inView = useInView(pinRef, { amount: 0.3 });
+  // pinned = scroll drives the chapters; otherwise the stepper does (click or swipe)
+  const pinnedRef = useRef(false);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+
+  const onTouchStart = (e: TouchEvent) => {
+    const t = e.touches[0];
+    touchStart.current = pinnedRef.current || e.touches.length > 1 ? null : { x: t.clientX, y: t.clientY };
+  };
+
+  const onTouchEnd = (e: TouchEvent) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) < Math.abs(dy) * SWIPE_RATIO) return;
+    // swipe left = next, right = previous; stops at the ends
+    setActive((i) => Math.min(total - 1, Math.max(0, i + (dx < 0 ? 1 : -1))));
+  };
 
   useLayoutEffect(() => {
     const track = trackRef.current;
@@ -127,6 +151,7 @@ const RegionStage = ({ data }: Props) => {
     const measure = () => {
       const style = getComputedStyle(pin);
       pinned = style.position === "sticky";
+      pinnedRef.current = pinned;
       pad = parseFloat(style.paddingTop) || 0;
       track.style.setProperty("--rs-pin-h", `${pin.offsetHeight}px`);
       schedule();
@@ -149,7 +174,13 @@ const RegionStage = ({ data }: Props) => {
 
   return (
     <div ref={trackRef} className={styles.track} style={{ "--rs-steps": total } as CSSProperties}>
-      <div ref={pinRef} className={`${styles.pin} py-70`}>
+      <div
+        ref={pinRef}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+        onTouchCancel={() => (touchStart.current = null)}
+        className={`${styles.pin} py-70`}
+      >
         <div className="container grid gap-y-50 lg:grid-cols-[minmax(0,680fr)_minmax(0,878fr)] 3xl:[@media(min-height:780px)]:grid-cols-[minmax(0,637fr)_minmax(0,921fr)] lg:items-center 3xl:gap-x-[2.6%] xl:[@media(min-height:640px)_and_(max-height:779px)]:grid-cols-2">
           <div className="flex min-w-0 flex-col gap-[clamp(24px,5.26vw,100px)] xl:[@media(min-height:640px)]:gap-[clamp(24px,min(5.26vw,(100svh-620px)*0.5),100px)]">
             <div>
