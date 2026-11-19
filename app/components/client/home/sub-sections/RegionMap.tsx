@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import Image from "next/image";
-import { useInView, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { capabilityData } from "../data";
 import styles from "./RegionStage.module.css";
 
@@ -130,11 +130,23 @@ const PILL_COMPACT = {
   left: "@max-[560px]:min-h-0 @max-[560px]:gap-0 @max-[560px]:p-[0.45em] @max-[560px]:translate-x-1/2",
 };
 
+// below lg the map is too small for the summary to open at its pin: it would cover the
+// very markers it describes, so it opens in the corner opposite the market instead
+const DETACH_QUERY = "(max-width: 1023.98px)";
+const subscribeDetach = (onChange: () => void) => {
+  const query = window.matchMedia(DETACH_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+};
+const useDetached = () =>
+  useSyncExternalStore(subscribeDetach, () => window.matchMedia(DETACH_QUERY).matches, () => false);
+
 const RegionMap = ({ data, layer, inView }: Props) => {
   const { width: W, height: H, markets } = data;
   const mapRef = useRef<HTMLDivElement>(null);
   const revealed = useInView(mapRef, { once: true, amount: 0.35 });
   const reduce = useReducedMotion();
+  const detached = useDetached();
   // hovered/focused/tapped market overrides the chapter
   const [lifted, setLifted] = useState<string | null>(null);
   // pills already lifted once; their entrance must not replay
@@ -153,6 +165,7 @@ const RegionMap = ({ data, layer, inView }: Props) => {
 
   const pins = new Map<string, Point>(markets.map((market) => [market.id, market.pin]));
   const liftedPin = lifted ? pins.get(lifted) : undefined;
+  const liftedMarket = lifted ? markets.find((market) => market.id === lifted) : undefined;
 
   // lifted market first, then chapter
   const markerState = (marketId: string, kind: Kind): State => {
@@ -342,10 +355,37 @@ const RegionMap = ({ data, layer, inView }: Props) => {
         />
       ))}
 
+      {/* detached summary (below lg): diagonally opposite the market, so the ring and its dots stay clear */}
+      <AnimatePresence>
+        {detached && liftedMarket && (
+          <motion.div
+            key={liftedMarket.id}
+            aria-hidden="true"
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: liftedMarket.pin[1] / H > 0.5 ? -6 : 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, transition: { duration: 0.15 } }}
+            transition={{ duration: 0.3, ease: [0.2, 0.7, 0.2, 1] }}
+            className={`pointer-events-none absolute z-5 flex max-w-[64%] items-start gap-[0.2667em] rounded-[1em] bg-primary px-[0.5333em] py-[0.5em] font-museo-sans-300 text-(length:--rs-pill) leading-[1.35] tracking-[0.024em] text-white shadow-[0_0.4em_1.2em_rgb(19_41_66/0.18)] ${
+              liftedMarket.pin[1] / H > 0.5 ? "top-[2%]" : "bottom-[2%]"
+            } ${liftedMarket.pin[0] / W > 0.5 ? "left-[2%]" : "right-[2%]"}`}
+          >
+            <span className="mt-[0.444em] size-[round(0.462em,1px)] flex-none rounded-full bg-secondary" />
+            <span className="flex items-start gap-[0.45em]">
+              <span className="whitespace-nowrap">{liftedMarket.name}</span>
+              <span className="my-[0.2em] w-px flex-none self-stretch bg-current opacity-50" />
+              <span>{summarise(liftedMarket.facilities)}</span>
+            </span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* country pills, sized in em */}
       <ul className="contents">
         {markets.map((market, i) => {
-          const isLifted = lifted === market.id;
+          const selected = lifted === market.id;
+          // opens in place from lg; below lg it stays compact (highlighted) and the summary detaches
+          const isLifted = selected && !detached;
+          const marked = selected && detached;
           const summary = summarise(market.facilities);
           // near the right edge, open left
           const side = market.side === "left" || (isLifted && market.pin[0] / W > 0.62) ? "left" : "right";
@@ -359,9 +399,9 @@ const RegionMap = ({ data, layer, inView }: Props) => {
                   isLifted
                     ? // capped to the room on its side
                       `${styles.pop} ${side === "left" ? "origin-right" : "origin-left"} z-5 max-w-[max(13em,calc(var(--room)*1cqw-1.5cqw))] -translate-y-[1.175em] items-start bg-primary py-[0.5em] leading-[1.35] text-white`
-                    : `${settled.has(market.id) ? styles.settled : ""} z-3 -translate-y-1/2 items-center bg-primary/16 leading-none text-text-color/70 ${PILL_COMPACT[side]}`
+                    : `${settled.has(market.id) ? styles.settled : ""} z-3 -translate-y-1/2 items-center leading-none ${marked ? "bg-primary text-white" : "bg-primary/16 text-text-color/70"} ${PILL_COMPACT[side]}`
                 }`}
-                aria-pressed={isLifted}
+                aria-pressed={selected}
                 aria-label={`${market.name}: ${summary}`}
                 style={vars({
                   "--x": percent(market.pin[0], W),
@@ -387,7 +427,7 @@ const RegionMap = ({ data, layer, inView }: Props) => {
                 </svg>
                 {/* sizes rounded to stay circular */}
                 <span
-                  className={`size-[round(0.462em,1px)] flex-none rounded-full shadow-[0_0_0.45em_rgb(54_88_136/0.49)] transition-colors duration-280 ${isLifted ? "mt-[0.444em] bg-secondary" : "bg-primary"}`}
+                  className={`size-[round(0.462em,1px)] flex-none rounded-full shadow-[0_0_0.45em_rgb(54_88_136/0.49)] transition-colors duration-280 ${isLifted ? "mt-[0.444em] bg-secondary" : marked ? "bg-secondary" : "bg-primary"}`}
                 />
                 {/* separator spans a wrapped summary */}
                 <span className={`flex items-start gap-[0.45em] ${isLifted ? "" : "@max-[560px]:hidden"}`}>
