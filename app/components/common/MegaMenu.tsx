@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import ArrowIcon from "./ArrowIcon";
+import { INTRO_MARK } from "./introLogo";
 import type { MegaMenu as MegaMenuData, MenuColumn, MenuLink } from "./data";
 
 const EASE = "duration-400 ease-[cubic-bezier(0.4,0,0.2,1)]";
@@ -40,21 +41,23 @@ const Column = ({ column, className = "" }: { column: MenuColumn; className?: st
   </div>
 );
 
-// brand crescent, bottom-left of the card
+// brand mark (the logo's square "O"), bottom-left of the card: full-strength gradient
+// fill, with the whole layer at 15% — as in the design
 const CardShape = () => (
-  <svg viewBox="0 0 242 244" aria-hidden="true" className="pointer-events-none absolute -bottom-16 -left-8 w-[242px]">
+  <svg
+    viewBox="0 6.32947 46.4286 46.7517"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+    className="pointer-events-none absolute -bottom-0.5 left-0 h-[244px] w-[242px] opacity-15"
+  >
     <defs>
-      <linearGradient id="mega-card-shape" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="#365888" />
-        <stop offset="100%" stopColor="#6181B4" />
+      {/* = linear-gradient(36.25deg, #365888 1.35%, rgba(255,255,255,0) 62.58%), bottom-left → top-right */}
+      <linearGradient id="mega-card-shape" x1="0.085" y1="1.061" x2="0.915" y2="-0.061">
+        <stop offset="1.35%" stopColor="#365888" />
+        <stop offset="62.58%" stopColor="#FFFFFF" stopOpacity="0" />
       </linearGradient>
     </defs>
-    <path
-      fillRule="evenodd"
-      fill="url(#mega-card-shape)"
-      fillOpacity="0.15"
-      d="M121 0a121 122 0 1 1 0 244a121 122 0 1 1 0-244ZM136 18a96 97 0 1 0 0 194a96 97 0 1 0 0-194Z"
-    />
+    <path d={INTRO_MARK.d} fill="url(#mega-card-shape)" />
   </svg>
 );
 
@@ -96,7 +99,7 @@ const TabsMenu = ({ menu }: { menu: Extract<MegaMenuData, { type: "tabs" }> }) =
         ))}
       </ul>
 
-      <div className="relative flex min-h-[278px] flex-col overflow-hidden rounded-md bg-[linear-gradient(180deg,#EFF1F4_0%,#E5E8ED_100%)] p-[25px]">
+      <div className="relative flex min-h-[278px] flex-col overflow-hidden rounded-md bg-[linear-gradient(180deg,rgb(54_88_136/0.05)_0%,rgb(97_129_180/0.05)_100%)] p-[25px]">
         <CardShape />
         <p className="relative font-museo-sans-300 text-30 leading-[1.1] text-primary">{tab.card.title}</p>
         <p className="relative mt-5 font-museo-sans-300 text-16 leading-[1.35] tracking-[0.01em] text-[#5C5C5C]">{tab.card.text}</p>
