@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
@@ -139,11 +140,13 @@ const SectorsMobile = ({ data }: Props) => {
                       {active.tags.length > 0 && (
                         <ul className="mt-2.5 md:mt-3 flex flex-wrap gap-[5px]">
                           {active.tags.map((tag) => (
-                            <li
-                              key={tag}
-                              className="rounded-[7px] bg-text-color/10 px-2 py-1 text-[12px] leading-[1.3]"
-                            >
-                              {tag}
+                            <li key={tag.label}>
+                              <Link
+                                href={tag.href}
+                                className="block cursor-pointer rounded-[7px] border border-transparent bg-text-color/10 px-[7px] py-[3px] text-[12px] leading-[1.3] transform-gpu will-change-transform [transition:transform_700ms_cubic-bezier(0.16,1,0.3,1),background-color_400ms_ease-out,border-color_400ms_ease-out] hover:-translate-y-[2px] hover:border-text-color/40 hover:bg-text-color/15 active:translate-y-0 active:[transition-duration:200ms] focus-visible:outline focus-visible:outline-1 focus-visible:outline-text-color/40"
+                              >
+                                {tag.label}
+                              </Link>
                             </li>
                           ))}
                         </ul>
@@ -317,11 +320,13 @@ const SectorsDesktop = ({ data }: Props) => {
             {active.tags.length > 0 && (
               <ul className="mt-50 flex flex-wrap gap-x-[7px] gap-y-[6px] 3xl:mr-[36px]">
                 {active.tags.map((tag) => (
-                  <li
-                    key={tag}
-                    className="rounded-[10px] bg-[#E9E9E933] px-2.5 py-1 text-description-4 max-h-[32px]"
-                  >
-                    {tag}
+                  <li key={tag.label}>
+                    <Link
+                      href={tag.href}
+                      className="block cursor-pointer rounded-[10px] border border-transparent bg-[#E9E9E933] px-[9px] py-[3px] text-description-4 max-h-[32px] transform-gpu will-change-transform [transition:transform_700ms_cubic-bezier(0.16,1,0.3,1),background-color_400ms_ease-out,border-color_400ms_ease-out] hover:-translate-y-[2px] hover:border-white/70 hover:bg-white/25 active:translate-y-0 active:[transition-duration:200ms] focus-visible:outline focus-visible:outline-1 focus-visible:outline-white/60"
+                    >
+                      {tag.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
