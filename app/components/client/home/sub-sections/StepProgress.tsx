@@ -12,9 +12,10 @@ type Props = {
 
 // below md the labels spread evenly (justify-between); from md they sit in equal columns.
 // Each step owns its fill segment, so the fill always lines up with its label.
-// ::before draws the shared track 15px under the labels
+// ::before draws the shared track at the list's bottom; the gap above it is --gap
+// (7px below md, 15px from md), and the list's padding is that gap + the 5px track
 const listClass =
-  "relative flex justify-between pb-3 md:pb-[20px] before:absolute before:inset-x-0 before:bottom-0 before:h-[5px] before:rounded-[5px] before:bg-white/10 md:grid md:grid-cols-[repeat(var(--steps),minmax(0,1fr))] 3xl:grid-cols-[repeat(var(--steps),125px)] 3xl:gap-x-[28px]";
+  "relative flex justify-between [--gap:7px] md:[--gap:15px] pb-[calc(var(--gap)+5px)] before:absolute before:inset-x-0 before:bottom-0 before:h-[5px] before:rounded-[5px] before:bg-white/10 md:grid md:grid-cols-[repeat(var(--steps),minmax(0,1fr))] 3xl:grid-cols-[repeat(var(--steps),125px)] 3xl:gap-x-[28px]";
 
 const StepProgress = ({ steps, current, onChange, duration = 4 }: Props) => {
   return (
@@ -33,7 +34,7 @@ const StepProgress = ({ steps, current, onChange, duration = 4 }: Props) => {
             <motion.span
               key={current}
               aria-hidden="true"
-              className="absolute inset-x-0 top-[calc(100%+15px)] h-[5px] origin-left rounded-[5px] bg-linear-to-r from-white to-white/0"
+              className="absolute inset-x-0 top-[calc(100%+var(--gap))] h-[5px] origin-left rounded-[5px] bg-linear-to-r from-white to-white/0"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration, ease: "linear" }}
