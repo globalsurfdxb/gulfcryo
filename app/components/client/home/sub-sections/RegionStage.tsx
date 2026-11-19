@@ -236,7 +236,7 @@ const RegionStage = ({ data }: Props) => {
               </div>
 
               <ul
-                className="mt-30 flex flex-wrap gap-30 border-t border-border-color pt-30"
+                className="mt-30 flex flex-wrap gap-3.5 sm:gap-30 border-t border-border-color pt-30"
                 aria-label="Map key"
               >
                 {data.legend.map((item) => (
