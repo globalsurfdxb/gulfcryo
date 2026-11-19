@@ -266,7 +266,7 @@ const partners: Partner[] = [
       { value: "300,000", label: "MT CO₂ per year" },
       { value: "20", label: "Year agreement" },
     ],
-    footer: "Signed at COP27, November 2022 · Supports Saudi Vision 2030",
+    footer: "Commissioning 2026 · KSA",
   },
   {
     name: "Emsteel",
@@ -290,14 +290,50 @@ const partners: Partner[] = [
       { value: "18,250", label: "MT CO₂ captured per year" },
       { value: "99.99%", label: "Pure, food-grade CO₂" },
     ],
-    footer: "Captured from natural gas engines · Ras Al Khaimah",
+    footer: "CCUS plant · Ras Al Khaimah",
+  },
+    {
+    name: "Equate",
+    description: "Region’s first CCUS project",
+    image: "/assets/images/home/delivery/4.jpg",
+    imageAlt: "Gulf Cryo and Equate partners at the CCUS project event in Kuwait",
+    href: "#",
+    stats: [
+      { value: "2014", label: "CCUS operations began at Equate" },
+      { value: "1st", label: "CCUS project in the Middle East" },
+    ],
+    footer: "Energy · Kuwait",
+  },
+  {
+    name: "Petro Rabigh",
+    description: "CO₂ recovery unit at Petro Rabigh",
+    image: "/assets/images/home/delivery/5.jpg",
+    imageAlt: "Gulf Cryo CO₂ recovery unit at Petro Rabigh",
+    href: "#",
+    stats: [
+      { value: "109,500", label: "MT CO₂ captured per year" },
+      { value: "On-site", label: "Reuse, with excess to merchant market" },
+    ],
+    footer: "Refining · KSA",
+  },
+  {
+    name: "CO2 Minx",
+    description: "CO₂ mineralization in concrete",
+    image: "/assets/images/home/delivery/6.jpg",
+    imageAlt: "Concrete core sample showing CO₂ mineralization",
+    href: "#",
+    stats: [
+      { value: "CO₂", label: "Mineralized into concrete" },
+      { value: "New", label: "Utilization route for captured CO₂" },
+    ],
+    footer: "Construction materials · KSA",
   },
 ];
 
 export const deliveryData = {
   titleOne: "Working in partnership.",
   titleTwo: "Delivering at scale.",
-  partners: [...partners, ...partners],
+  partners: partners,
 };
 
 export const statsData = {
