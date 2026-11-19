@@ -62,7 +62,7 @@ const RISE = {
 const MOBILE_ITEM =
   "py-[14px] font-museo-sans-500 text-16 uppercase tracking-[-1%] text-[#5C5C5C] transition-colors duration-400 hover:text-primary focus-visible:text-primary";
 const MOBILE_LINK =
-  "inline-block font-museo-sans-300 text-15 leading-[1.2] tracking-[-1%] text-text-color transition-[color,translate] duration-400 hover:translate-x-1 hover:text-primary focus-visible:translate-x-1 focus-visible:text-primary";
+  "inline-block font-museo-sans-300 text-16 leading-[1.2] tracking-[-1%] text-text-color transition-[color,translate] duration-400 hover:translate-x-1 hover:text-primary focus-visible:translate-x-1 focus-visible:text-primary";
 
 // fixed; hides on scroll down
 const Header = ({ data }: Props) => {
@@ -238,7 +238,7 @@ const Header = ({ data }: Props) => {
       {/* row 1: — | quick links | socials. Shown on every device: below xl it's a simple
           links-left / socials-right bar; socials drop below sm, where they can't fit beside the links */}
       <div className="relative z-20 bg-primary text-white">
-        <div className="container flex h-10 items-center justify-between gap-4 xl:grid xl:h-[50px] xl:grid-cols-[var(--nav-col)_minmax(0,1fr)_auto]">
+        <div className="container flex h-10 items-center justify-between gap-4 xl:grid xl:h-[50px] xl:gap-0 xl:grid-cols-[var(--nav-col)_minmax(0,1fr)_auto]">
           <span aria-hidden="true" className="hidden xl:block" />
           <ul className="flex gap-4 xl:gap-6">
             {data.topLinks.map((link) => (
@@ -443,13 +443,14 @@ const Header = ({ data }: Props) => {
                 }
                 transition={{ duration: 0.55, ease: EASE_OUT }}
                 ref={mobilePanelRef}
-                className="absolute inset-x-0 top-full max-h-[calc(100svh-var(--header-offset,110px))] overflow-y-auto overscroll-contain border-t border-[#BFBFBF]/40 bg-cream-background shadow-[0_12px_24px_rgb(19_41_66/0.1)] 2xl:hidden"
+                className="absolute inset-x-0 top-full flex h-[calc(100svh-var(--header-offset,110px))] flex-col overflow-y-auto overscroll-contain border-t border-[#BFBFBF]/40 bg-cream-background shadow-[0_12px_24px_rgb(19_41_66/0.1)] 2xl:hidden"
               >
                 {/* drill-down: items with a mega menu slide to a second view with their links */}
-                <nav aria-label="Mobile" className="container overflow-x-clip pt-20 pb-40">
+                {/* full panel width (each view carries the container) so the bottom divider can run edge to edge */}
+                <nav aria-label="Mobile" className="flex flex-1 flex-col overflow-x-clip pt-20 pb-40">
                   <AnimatePresence mode="popLayout" initial={false} custom={mobileDir}>
                     {mobileSubItem?.menu ? (
-                      <motion.div key={`sub-${mobileSub}`} custom={mobileDir} variants={DRILL} initial="enter" animate="center" exit="exit">
+                      <motion.div key={`sub-${mobileSub}`} custom={mobileDir} variants={DRILL} initial="enter" animate="center" exit="exit" className="container">
                         {/* back + title, pinned to the top of the panel while the groups scroll under it */}
                         <motion.div
                           variants={RISE}
@@ -473,19 +474,19 @@ const Header = ({ data }: Props) => {
                           </Link>
                         </motion.div>
 
-                        {/* one card per group; two columns from sm */}
-                        <div className="mt-20 grid gap-2.5 sm:grid-cols-2">
+                        {/* one group per block, split by a bottom line; two columns from sm */}
+                        <div className="grid sm:grid-cols-2 sm:gap-x-30">
                           {menuSections(mobileSubItem.menu).map((section) => (
                             <motion.div
                               key={section.title}
                               variants={RISE}
-                              className="flex flex-col rounded-[10px] border border-[#BFBFBF]/40 bg-[#BFBFBF]/10 p-20"
+                              className="flex flex-col border-b border-[#BFBFBF]/40 py-[calc(var(--space-20)+3px)] last:border-b-0 sm:odd:nth-last-2:border-b-0"
                             >
-                              <p className="font-museo-sans-500 text-14 uppercase leading-[1.2] tracking-[-1%] text-primary">{section.title}</p>
+                              <p className="font-museo-sans-500 text-16 uppercase leading-[1.2] tracking-[-1%] text-primary">{section.title}</p>
                               {section.text && (
-                                <p className="mt-2 font-museo-sans-300 text-14 leading-[1.4] text-[#5C5C5C]">{section.text}</p>
+                                <p className="mt-2 font-museo-sans-300 text-16 leading-[1.4] text-[#5C5C5C]">{section.text}</p>
                               )}
-                              <ul className="mt-3.5 flex flex-col gap-2.5">
+                              <ul className="mt-3.5 flex flex-col gap-2">
                                 {section.links.map((link) => (
                                   <li key={link.label}>
                                     <Link href={link.href} onClick={() => setMobileOpen(false)} className={MOBILE_LINK}>
@@ -498,7 +499,7 @@ const Header = ({ data }: Props) => {
                                 <Link
                                   href={section.cta.href}
                                   onClick={() => setMobileOpen(false)}
-                                  className="group mt-20 flex w-fit items-center gap-2.5 pt-1 font-museo-sans-500 text-14 uppercase text-text-color"
+                                  className="group mt-20 flex w-fit items-center gap-2.5 pt-1 font-museo-sans-500 text-16 uppercase text-text-color"
                                 >
                                   {section.cta.label}
                                   <ArrowIcon className="size-5 text-primary transition-transform duration-400 group-hover:translate-x-1" />
@@ -509,8 +510,8 @@ const Header = ({ data }: Props) => {
                         </div>
                       </motion.div>
                     ) : (
-                      <motion.div key="root" custom={mobileDir} variants={DRILL} initial="enter" animate="center" exit="exit">
-                        <ul>
+                      <motion.div key="root" custom={mobileDir} variants={DRILL} initial="enter" animate="center" exit="exit" className="container flex flex-1 flex-col">
+                        <ul className="mb-30">
                           {data.nav.map((link, index) => (
                             <motion.li key={link.label} variants={RISE} className="border-b border-[#BFBFBF]/40">
                               {link.menu ? (
@@ -531,8 +532,11 @@ const Header = ({ data }: Props) => {
                           ))}
                         </ul>
 
+                        {/* buttons + socials sit at the bottom of the full-height panel, under a divider;
+                            from md the header row shows the buttons, so the block (and its line) goes */}
+                        <div className="relative mt-auto pt-30 before:absolute before:top-0 before:left-1/2 before:h-px before:w-screen before:-translate-x-1/2 before:bg-[#BFBFBF]/40 md:hidden">
                         {/* the header row already shows these from md */}
-                        <motion.div variants={RISE} className="mt-30 flex flex-wrap gap-2 sm:gap-2.5 md:hidden">
+                        <motion.div variants={RISE} className="flex flex-wrap gap-2 sm:gap-2.5 md:hidden">
                           <Link
                             href={data.buttons.quote.href}
                             onClick={() => setMobileOpen(false)}
@@ -568,6 +572,7 @@ const Header = ({ data }: Props) => {
                             </li>
                           ))}
                         </motion.ul>
+                        </div>
                       </motion.div>
                     )}
                   </AnimatePresence>
