@@ -1,0 +1,42 @@
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+import LenisProvider from "@/app/components/providers/LenisProvider";
+import Header from "@/app/components/common/Header";
+import Footer from "@/app/components/common/Footer";
+import Intro from "@/app/components/common/Intro";
+import { MotionModeProvider } from "@/app/components/common/motionMode";
+import { headerData, footerData } from "@/app/components/common/data";
+
+// shared by the / and /v2 root layouts
+export const siteMetadata: Metadata = {
+  title: "Gulf Cryo",
+  description: "Gulf Cryo",
+  // staging only: noindex (+ header in next.config.ts), remove at launch
+  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
+};
+
+export const siteViewport: Viewport = {
+  colorScheme: "light",
+};
+
+// INTRO=false in .env.local skips the intro while developing; production always plays it
+const showIntro = process.env.NODE_ENV !== "development" || process.env.INTRO !== "false";
+
+// alwaysAnimate: ignore the device's reduce-motion setting (/v2)
+const SiteFrame = ({ alwaysAnimate = false, children }: { alwaysAnimate?: boolean; children: ReactNode }) => (
+  <html lang="en" className="h-full antialiased" data-motion={alwaysAnimate ? "always" : undefined}>
+    <body className="min-h-full flex flex-col">
+      <MotionModeProvider alwaysAnimate={alwaysAnimate}>
+        <LenisProvider alwaysAnimate={alwaysAnimate}>
+          {showIntro && <Intro />}
+          <Header data={headerData} />
+          {/* page content slides up off the footer, which waits underneath (footer reveal) */}
+          <main className="relative z-10 bg-background shadow-[0_24px_48px_rgb(0_0_0/0.18)]">{children}</main>
+          <Footer data={footerData} />
+        </LenisProvider>
+      </MotionModeProvider>
+    </body>
+  </html>
+);
+
+export default SiteFrame;
