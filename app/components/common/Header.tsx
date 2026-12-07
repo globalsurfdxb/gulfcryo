@@ -3,7 +3,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReduceMotion } from "@/app/components/common/motionMode";
 import { BUTTON_FX, pressHandlers } from "./buttonFx";
 import { headerData } from "./data";
 import { STAGE_PINNED_EVENT } from "./events";
@@ -82,7 +83,7 @@ const Header = ({ data }: Props) => {
   const navRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const triggerRefs = useRef<(HTMLAnchorElement | null)[]>([]);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReduceMotion();
   // phone menu (below md, behind the hamburger)
   const [mobileOpen, setMobileOpen] = useState(false);
   // drilled-into nav item, and slide direction (1 deeper, -1 back)

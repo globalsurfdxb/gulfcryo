@@ -17,7 +17,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .blade {
+  :global(html:not([data-motion="always"])) .blade {
     display: none;
   }
 }

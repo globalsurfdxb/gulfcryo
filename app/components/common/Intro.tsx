@@ -149,7 +149,7 @@ const Intro = () => {
     <div
       ref={rootRef}
       aria-hidden="true"
-      className="fixed inset-0 z-100 motion-reduce:hidden"
+      className="fixed inset-0 z-100 calm:hidden"
     >
       <div data-panel className="absolute inset-0 bg-white" />
       {/* above the panel, so the hole never cuts the logo */}

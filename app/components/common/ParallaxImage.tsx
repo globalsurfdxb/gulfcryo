@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useReduceMotion } from "@/app/components/common/motionMode";
 
 type Props = {
   src: string;
@@ -13,7 +14,7 @@ type Props = {
 // background image that drifts slower than the page while its section scrolls past
 const ParallaxImage = ({ src, alt = "", className = "" }: Props) => {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   // image is 130% tall, so ±10% of it stays within the spare 15% each side
   const y = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-10%", "10%"]);

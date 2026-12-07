@@ -21,7 +21,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .drift {
+  :global(html:not([data-motion="always"])) .drift {
     animation: none;
   }
 }

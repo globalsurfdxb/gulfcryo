@@ -1,4 +1,14 @@
 @import "tailwindcss"; 
+
+/* use calm: instead of motion-reduce: — honours the device's reduce-motion setting,
+   except on /v2 (<html data-motion="always">) */
+@custom-variant calm {
+  @media (prefers-reduced-motion: reduce) {
+    html:not([data-motion="always"]) & {
+      @slot;
+    }
+  }
+}
  
 @theme {
   --breakpoint-*: initial;

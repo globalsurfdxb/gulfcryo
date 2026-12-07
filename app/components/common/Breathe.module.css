@@ -26,8 +26,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .breathe,
-  .breathe.more {
+  :global(html:not([data-motion="always"])) .breathe,
+  :global(html:not([data-motion="always"])) .breathe.more {
     animation: none;
   }
 }

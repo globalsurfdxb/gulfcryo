@@ -55,7 +55,7 @@ const CommonButton = ({ label, href, variant = "secondary", direction = "right",
         aria-hidden="true"
         width={24}
         height={24}
-        className={`size-5 md:size-6 transition-[filter,translate] ${EASE} motion-reduce:transition-none ${styles.icon} ${directions[direction]} ${iconClassName}`}
+        className={`size-5 md:size-6 transition-[filter,translate] ${EASE} calm:transition-none ${styles.icon} ${directions[direction]} ${iconClassName}`}
       />
     </Link>
   );

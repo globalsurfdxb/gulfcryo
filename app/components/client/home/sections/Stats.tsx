@@ -14,7 +14,7 @@ const Stats = ({ data }: Props) => {
       <div className="container">
         <Reveal>
         <div className="relative overflow-hidden">
-          <div className="flex w-max animate-marquee motion-reduce:animate-none">
+          <div className="flex w-max animate-marquee calm:animate-none">
             {[0, 1].map((copy) => (
               <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0">
                 {run.map((stat, i) => (

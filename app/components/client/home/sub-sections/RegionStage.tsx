@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type TouchEvent } from "react";
-import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from "motion/react";
+import { animate, motion, useInView, useMotionValue, useTransform } from "motion/react";
+import { useReduceMotion } from "@/app/components/common/motionMode";
 import { capabilityData } from "../data";
 import CommonButton from "@/app/components/common/CommonButton";
 import { STAGE_PINNED_EVENT } from "@/app/components/common/events";
@@ -28,7 +29,7 @@ type FigureProps = {
 const COUNT_SPAN = 100;
 
 const Figure = ({ value, play, still = false, className = "" }: FigureProps) => {
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const match = still ? null : value.match(/\d[\d,]*/);
   const counts = match !== null;
   const target = match ? parseInt(match[0].replace(/,/g, ""), 10) : 0;
@@ -74,7 +75,7 @@ const SWIPE_RATIO = 1.5;
 
 // chapters share one grid cell and cross-fade
 const layerClass = (on: boolean) =>
-  `col-start-1 row-start-1 min-w-0 transition-[opacity,translate] duration-[280ms,520ms] ease-[cubic-bezier(0.4,0,0.2,1),cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none ${
+  `col-start-1 row-start-1 min-w-0 transition-[opacity,translate] duration-[280ms,520ms] ease-[cubic-bezier(0.4,0,0.2,1),cubic-bezier(0.2,0.7,0.2,1)] calm:transition-none ${
     on
       ? "opacity-100 delay-140 starting:translate-y-3.5 starting:opacity-0"
       : "pointer-events-none translate-y-3.5 opacity-0 max-xl:hidden [@media(max-height:639.98px)]:hidden"
