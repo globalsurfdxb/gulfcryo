@@ -280,19 +280,20 @@ const partners: Partner[] = [
     ],
     footer: "Signed May 2026 · Abu Dhabi",
   },
+  // removed at client request (no RAK Ceramics on any page)
+  // {
+  //   name: "RAK CERAMICS",
+  //   description: "UAE's first high-purity CCUS plant",
+  //   image: "/assets/images/home/delivery/33.jpg",
+  //   imageAlt: "Gulf Cryo and Fraunhofer UMSICHT agreement signing",
+  //   href: "#",
+  //   stats: [
+  //     { value: "18,250", label: "MT CO₂ captured per year" },
+  //     { value: "99.99%", label: "Pure, food-grade CO₂" },
+  //   ],
+  //   footer: "CCUS plant · Ras Al Khaimah",
+  // },
   {
-    name: "RAK CERAMICS",
-    description: "UAE's first high-purity CCUS plant",
-    image: "/assets/images/home/delivery/33.jpg",
-    imageAlt: "Gulf Cryo and Fraunhofer UMSICHT agreement signing",
-    href: "#",
-    stats: [
-      { value: "18,250", label: "MT CO₂ captured per year" },
-      { value: "99.99%", label: "Pure, food-grade CO₂" },
-    ],
-    footer: "CCUS plant · Ras Al Khaimah",
-  },
-    {
     name: "Equate",
     description: "Region’s first CCUS project",
     image: "/assets/images/home/delivery/4.jpg",
