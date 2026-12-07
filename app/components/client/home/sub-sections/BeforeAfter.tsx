@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import Image from "next/image";
-import { animate, useInView, useReducedMotion, type AnimationPlaybackControls } from "motion/react";
+import { animate, useInView, type AnimationPlaybackControls } from "motion/react";
+import { useReduceMotion } from "@/app/components/common/motionMode";
 
 type Props = {
   before: { image: string; alt: string };
@@ -19,7 +20,7 @@ const INTRO_FROM = 88;
 
 const BeforeAfter = ({ before, after, initial = 37.8, className = "" }: Props) => {
   const frameRef = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const [position, setPosition] = useState(INTRO_FROM);
   const [dragging, setDragging] = useState(false);
   const inView = useInView(frameRef, { once: true, amount: 0.5 });

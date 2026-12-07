@@ -199,24 +199,24 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pin {
+  :global(html:not([data-motion="always"])) .pin {
     transition: none;
   }
 
-  .flow {
+  :global(html:not([data-motion="always"])) .flow {
     display: none;
   }
 
-  .chord,
-  .pulse,
-  .ringIn,
-  .breathe,
-  [data-revealed="true"] .arrive,
-  [data-revealed] .arrive.pop {
+  :global(html:not([data-motion="always"])) .chord,
+  :global(html:not([data-motion="always"])) .pulse,
+  :global(html:not([data-motion="always"])) .ringIn,
+  :global(html:not([data-motion="always"])) .breathe,
+  :global(html:not([data-motion="always"])) [data-revealed="true"] .arrive,
+  :global(html:not([data-motion="always"])) [data-revealed] .arrive.pop {
     animation: none;
   }
 
-  .pulse[data-state="on"] {
+  :global(html:not([data-motion="always"])) .pulse[data-state="on"] {
     opacity: 0.6;
   }
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
+import { useReduceMotion } from "@/app/components/common/motionMode";
 
 // tiny scroll reveal: wrap any element and it fades in, lifting a few px, once on screen.
 //   <Reveal index={1}>
@@ -31,7 +32,7 @@ type Props = {
 const Reveal = ({ index = 0, delay = 0, y = 30, show, className, children }: Props) => {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -8% 0px" });
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReduceMotion();
   const shown = show ?? inView;
 
   return (

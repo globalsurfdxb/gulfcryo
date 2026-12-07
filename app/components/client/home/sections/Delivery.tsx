@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
+import { useReduceMotion } from "@/app/components/common/motionMode";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
@@ -27,7 +28,7 @@ const Delivery = ({ data }: Props) => {
   // reveal once the slider is well into view
   const sliderRef = useRef<HTMLDivElement>(null);
   const revealed = useInView(sliderRef, { once: true, margin: REVEAL_MARGIN });
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReduceMotion();
 
   return (
     <section className="overflow-x-clip py-140">

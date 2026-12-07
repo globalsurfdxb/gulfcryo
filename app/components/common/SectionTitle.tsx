@@ -16,7 +16,7 @@ const Word = ({ word, index }: { word: string; index: number }) => (
   <span className="mb-[-0.12em] inline-block overflow-hidden pb-[0.12em] align-top">
     <span
       style={{ "--i": index } as CSSProperties}
-      className="inline-block origin-bottom-left translate-y-[115%] rotate-[7deg] opacity-0 blur-[6px] transition-[translate,rotate,opacity,filter] delay-[calc(var(--d,0ms)+var(--i)*90ms)] duration-1300 ease-[cubic-bezier(0.16,1,0.3,1)] group-data-[shown=true]:translate-y-0 group-data-[shown=true]:rotate-0 group-data-[shown=true]:opacity-100 group-data-[shown=true]:blur-none motion-reduce:translate-y-0 motion-reduce:rotate-0 motion-reduce:opacity-100 motion-reduce:blur-none motion-reduce:transition-none"
+      className="inline-block origin-bottom-left translate-y-[115%] rotate-[7deg] opacity-0 blur-[6px] transition-[translate,rotate,opacity,filter] delay-[calc(var(--d,0ms)+var(--i)*90ms)] duration-1300 ease-[cubic-bezier(0.16,1,0.3,1)] group-data-[shown=true]:translate-y-0 group-data-[shown=true]:rotate-0 group-data-[shown=true]:opacity-100 group-data-[shown=true]:blur-none calm:translate-y-0 calm:rotate-0 calm:opacity-100 calm:blur-none calm:transition-none"
     >
       {word}
     </span>
@@ -67,7 +67,7 @@ const BladeLine = ({ text, delay, className }: { text: string; delay: number; cl
 
   return (
     <span ref={wrapRef} style={{ "--d": `${delay}ms` } as CSSProperties} className={`relative w-fit max-w-full ${className}`}>
-      <span ref={textRef} className="block transition-[clip-path] delay-(--d) duration-950 ease-[cubic-bezier(0.65,0,0.175,1)] [clip-path:inset(-0.2em_100%_-0.2em_0)] group-data-[shown=true]:[clip-path:inset(-0.2em_0_-0.2em_0)] motion-reduce:[clip-path:none] motion-reduce:transition-none">
+      <span ref={textRef} className="block transition-[clip-path] delay-(--d) duration-950 ease-[cubic-bezier(0.65,0,0.175,1)] [clip-path:inset(-0.2em_100%_-0.2em_0)] group-data-[shown=true]:[clip-path:inset(-0.2em_0_-0.2em_0)] calm:[clip-path:none] calm:transition-none">
         {text}
       </span>
       {/* blade */}

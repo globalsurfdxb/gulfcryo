@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
+import { useReduceMotion } from "@/app/components/common/motionMode";
 import { capabilityData } from "../data";
 import styles from "./RegionStage.module.css";
 
@@ -145,7 +146,7 @@ const RegionMap = ({ data, layer, inView }: Props) => {
   const { width: W, height: H, markets } = data;
   const mapRef = useRef<HTMLDivElement>(null);
   const revealed = useInView(mapRef, { once: true, amount: 0.35 });
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const detached = useDetached();
   // hovered/focused/tapped market overrides the chapter
   const [lifted, setLifted] = useState<string | null>(null);

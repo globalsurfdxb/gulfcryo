@@ -13,7 +13,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wipe {
+  :global(html:not([data-motion="always"])) .wipe {
     animation: none;
   }
 }
