@@ -1,3 +1,5 @@
+import type { TeamData } from "@/app/components/common/team/types";
+
 export const chairmanData = {
   titleOne: "Chairman's",
   titleTwo: "Message",
@@ -10,4 +12,60 @@ export const chairmanData = {
 <p>Gulf Cryo has taken significant strides in decarbonization, with advancements in carbon capture, innovative Clean CO2 applications, and low-carbon hydrogen solutions. Our commitment to sustainability is stronger than ever.</p>
 <p>While we lead regionally, we excel at operating as a local entity in each country. This flexibility, combined with adherence to global standards and a deep understanding of local markets, sets us apart from other gas companies. Our focus on teamwork, diligence, and collaboration with our partners and stakeholders has driven us forward.</p>
 <p>We closed the year with a meaningful presence at COP28 in Dubai, where we contributed to global discussions on decarbonizing the region. As we look to the future, Gulf Cryo remains dedicated to saving lives, ensuring sustainability, and enhancing efficiency in all we do. We continue to stand as a trusted leader in the industrial gas sector, valued by shareholders and backed by the strong commitment of our employees.</p>`,
+};
+
+export const governanceData: TeamData = {
+  titleOne: "Corporate",
+  titleTwo: "Governance",
+  description:
+    "They are responsible for Gulf Cryo's overall day-to-day management supervising in particular change projects and the development of activities.",
+  groups: [
+    {
+      title: "Board of Directors",
+      members: [
+      {
+        name: "Nader Sultan",
+        role: "Director",
+        text: "Our Team Director leads with vision, collaboration, and results.",
+        image: "/assets/images/leadership/1.png",
+        linkedin: "#",
+      },
+      {
+        name: "Nader Sultan",
+        role: "Director",
+        text: "Our Team Director leads with vision, collaboration, and results.",
+        image: "/assets/images/leadership/2.png",
+        linkedin: "#",
+      },
+      {
+        name: "Nader Sultan",
+        role: "Director",
+        text: "Our Team Director leads with vision, collaboration, and results.",
+        image: "/assets/images/leadership/3.png",
+        linkedin: "#",
+      },
+      {
+        name: "Nader Sultan",
+        role: "Director",
+        text: "Our Team Director leads with vision, collaboration, and results.",
+        image: "/assets/images/leadership/1.png",
+        linkedin: "#",
+      },
+      {
+        name: "Nader Sultan",
+        role: "Director",
+        text: "Our Team Director leads with vision, collaboration, and results.",
+        image: "/assets/images/leadership/2.png",
+        linkedin: "#",
+      },
+      {
+        name: "Nader Sultan",
+        role: "Director",
+        text: "Our Team Director leads with vision, collaboration, and results.",
+        image: "/assets/images/leadership/3.png",
+        linkedin: "#",
+      },
+      ],
+    },
+  ],
 };
