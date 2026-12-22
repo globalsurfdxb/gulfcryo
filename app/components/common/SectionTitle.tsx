@@ -8,6 +8,8 @@ type Props = {
   titleOne: string;
   titleTwo?: string;
   light?: boolean;
+  // h1 when the title opens the page
+  as?: "h1" | "h2";
   className?: string;
 };
 
@@ -91,13 +93,13 @@ const subscribeNarrow = (onChange: () => void) => {
 const useNarrow = () =>
   useSyncExternalStore(subscribeNarrow, () => window.matchMedia(NARROW).matches, () => false);
 
-const SectionTitle = ({ titleOne, titleTwo, light = false, className = "" }: Props) => {
+const SectionTitle = ({ titleOne, titleTwo, light = false, as: Tag = "h2", className = "" }: Props) => {
   const ref = useRef<HTMLHeadingElement>(null);
   const narrow = useNarrow();
   const shown = useInView(ref, { once: true, margin: narrow ? "0px" : "0px 0px -12% 0px" });
 
   return (
-    <h2
+    <Tag
       ref={ref}
       data-shown={shown}
       className={`group flex flex-col gap-1 md:gap-2 uppercase ${light ? "text-white" : "text-text-color"} ${className}`}
@@ -106,7 +108,7 @@ const SectionTitle = ({ titleOne, titleTwo, light = false, className = "" }: Pro
       {/* space keeps lines separate words for SEO */}
       {titleTwo && " "}
       {titleTwo && <Line text={titleTwo} delay={510} className="section-title-2" />}
-    </h2>
+    </Tag>
   );
 };
 
