@@ -69,3 +69,9 @@ export const governanceData: TeamData = {
     },
   ],
 };
+
+export const marqueeData = [
+  'An <span class="font-museo-sans-500">Enabler</span>',
+  'An <span class="font-museo-sans-500">Invisible</span>',
+  'A <span class="font-museo-sans-500">Partner</span>',
+];
