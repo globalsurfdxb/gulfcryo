@@ -1,0 +1,15 @@
+.track {
+  animation: marquee var(--duration) linear infinite;
+}
+
+@keyframes marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html:not([data-motion="always"])) .track {
+    animation: none;
+  }
+}
