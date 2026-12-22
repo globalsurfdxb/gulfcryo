@@ -308,6 +308,24 @@ body {
   .container { max-width: 1630px; }
 }
 
+/* ---------- Header + inner pages ---------- */
+/* fixed header heights: the one source for Header.tsx and the inner-page offset.
+   (--header-offset is different: set live by Header.tsx, 0px while the header is hidden) */
+:root {
+  --header-top-h: 40px;
+  --header-main-h: clamp(60px, 4.526vw, 86px);
+  --header-h: calc(var(--header-top-h) + var(--header-main-h));
+}
+
+@media (min-width: 1280px) {
+  :root { --header-top-h: 50px; }
+}
+
+/* first section of an inner page: clears the fixed header, then the usual section top */
+@utility pt-page {
+  padding-top: calc(var(--header-h) + var(--space-140));
+}
+
 @utility hero-title {
   @apply font-museo-sans-300 text-90 leading-[1.2] tracking-[0.004em];
 }
