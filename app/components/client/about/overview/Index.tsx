@@ -1,10 +1,12 @@
 import Legacy from "./sections/Legacy";
-import { legacyData } from "./data";
+import KeyValue from "./sections/KeyValue";
+import { legacyData, keyValueData } from "./data";
 
 const Index = () => {
   return (
     <>
       <Legacy data={legacyData} />
+      <KeyValue data={keyValueData} />
     </>
   );
 };
