@@ -22,13 +22,19 @@ export const siteViewport: Viewport = {
 // INTRO=false in .env.local skips the intro while developing; production always plays it
 const showIntro = process.env.NODE_ENV !== "development" || process.env.INTRO !== "false";
 
-// alwaysAnimate: ignore the device's reduce-motion setting (/v2)
-const SiteFrame = ({ alwaysAnimate = false, children }: { alwaysAnimate?: boolean; children: ReactNode }) => (
+type Props = {
+  // ignore the device's reduce-motion setting (/v2)
+  alwaysAnimate?: boolean;
+  intro?: boolean;
+  children: ReactNode;
+};
+
+const SiteFrame = ({ alwaysAnimate = false, intro = true, children }: Props) => (
   <html lang="en" className="h-full antialiased" data-motion={alwaysAnimate ? "always" : undefined}>
     <body className="min-h-full flex flex-col">
       <MotionModeProvider alwaysAnimate={alwaysAnimate}>
         <LenisProvider alwaysAnimate={alwaysAnimate}>
-          {showIntro && <Intro />}
+          {showIntro && intro && <Intro />}
           <Header data={headerData} />
           {/* page content slides up off the footer, which waits underneath (footer reveal) */}
           <main className="relative z-10 bg-background shadow-[0_24px_48px_rgb(0_0_0/0.18)]">{children}</main>
