@@ -1,14 +1,16 @@
 import SectionTitle from "@/app/components/common/SectionTitle";
 import Reveal from "@/app/components/common/Reveal";
 import TeamSlider from "./TeamSlider";
+import TeamGrid from "./TeamGrid";
 import type { TeamData } from "./types";
 
 type Props = {
   data: TeamData;
+  layout?: "slider" | "grid";
   className?: string;
 };
 
-const TeamSection = ({ data, className = "py-140" }: Props) => {
+const TeamSection = ({ data, layout = "slider", className = "py-140" }: Props) => {
   return (
     <section className={`overflow-x-clip ${className}`}>
       <div className="container">
@@ -31,7 +33,7 @@ const TeamSection = ({ data, className = "py-140" }: Props) => {
             <Reveal>
               <h3 className="text-subtitle uppercase text-text-color">{group.title}</h3>
             </Reveal>
-            <TeamSlider members={group.members} />
+            {layout === "grid" ? <TeamGrid members={group.members} /> : <TeamSlider members={group.members} />}
           </div>
         ))}
       </div>
