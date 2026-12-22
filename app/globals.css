@@ -291,51 +291,19 @@ body {
 @media (min-width: 960px) {
   .container { max-width: 900px; }
 }
- 
+
 @media (min-width: 1024px) {
-  .container { max-width: 960px; }
+  .container { max-width: calc(100% - 60px); }
 }
  
-@media (min-width: 1100px) {
-  .container { max-width: 1050px; }
-}
- 
-@media (min-width: 1140px) {
-  .container { max-width: 1100px; }
-}
- 
-@media (min-width: 1280px) {
-  .container { max-width: 1210px; }
-}
- 
-@media (min-width: 1340px) {
-  .container { max-width: 1280px; }
-}
- 
-@media (min-width: 1440px) {
-  .container { max-width: 1390px; }
-}
- 
-@media (min-width: 1500px) {
-  .container { max-width: 1440px; }
-}
- 
-@media (min-width: 1600px) {
-  .container { max-width: 1490px; }
-}
- 
-@media (min-width: 1700px) {
-  .container { max-width: 1540px; }
+@media (min-width: 1400px) {
+  .container { max-width: calc(100% - 80px); }
 }
 
-@media screen and (min-width: 1800px) {
-  .container { max-width: 1590px; }
+@media (min-width: 1750px) {
+  .container { max-width: calc(47.5% + 727.5px); }
 }
 
-@media screen and (min-width: 1850px) {
-  .container { max-width: 1610px; }
-}
- 
 @media (min-width: 1900px) {
   .container { max-width: 1630px; }
 }
