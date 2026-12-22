@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useSyncExternalStore, type CSSProperties } from "react";
+import { Fragment, useLayoutEffect, useRef, useSyncExternalStore, type CSSProperties } from "react";
 import { useInView } from "motion/react";
 import styles from "./SectionTitle.module.css";
 
@@ -25,17 +25,31 @@ const Word = ({ word, index }: { word: string; index: number }) => (
   </span>
 );
 
-// real spaces keep text copyable
+// real spaces keep text copyable; "\n" breaks the line
 const Line = ({ text, delay, className }: { text: string; delay: number; className: string }) => {
-  const words = text.split(" ");
+  // word index runs on across lines so the stagger keeps going
+  let n = 0;
   return (
     <span style={{ "--d": `${delay}ms` } as CSSProperties} className={className}>
-      {words.map((word, i) => (
-        <span key={i}>
-          <Word word={word} index={i} />
-          {i < words.length - 1 && " "}
-        </span>
-      ))}
+      {text.split("\n").map((row, r) => {
+        const words = row.split(" ");
+        return (
+          <Fragment key={r}>
+            {r > 0 && (
+              <>
+                {" "}
+                <br />
+              </>
+            )}
+            {words.map((word, i) => (
+              <span key={i}>
+                <Word word={word} index={n++} />
+                {i < words.length - 1 && " "}
+              </span>
+            ))}
+          </Fragment>
+        );
+      })}
     </span>
   );
 };
