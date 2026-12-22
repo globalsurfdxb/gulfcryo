@@ -68,3 +68,39 @@ export const keyValueData = {
   ] as { value: string; still?: boolean; title: string; text: string; image: string; icon: string }[],
 };
 
+const purposePath = "/assets/images/about/purpose";
+
+export const purposeData = {
+  title: "Built on purpose",
+  description:
+    "Our mission, vision, and values shape every decision we make — from pioneering sustainable gas solutions to building lasting partnerships across the region.",
+  tabs: [
+    {
+      number: "01",
+      title: "Our mission",
+      icon: `${purposePath}/icons/1.svg`,
+      image: `${purposePath}/1.jpg`,
+      imageAlt: "Gulf Cryo team reviewing plans together",
+      text: "To grow as a sustainable industrial & medical gases leader — driven by trusted relationships, built on integrity, and focused on delivering value through innovation & excellence.",
+    },
+    {
+      number: "02",
+      title: "Our vision",
+      icon: `${purposePath}/icons/2.svg`,
+      // TODO: placeholder copy. Image: CC0 (rawpixel via Openverse)
+      image: `${purposePath}/2.jpg`,
+      imageAlt: "Wind turbines over a field at sunrise",
+      text: "To lead the region’s transition to cleaner industry — making sustainable gases and low-carbon solutions the standard across every market we serve.",
+    },
+    {
+      number: "03",
+      title: "Our values",
+      icon: `${purposePath}/icons/3.svg`,
+      // TODO: placeholder copy. Image: CC0 (rawpixel via Openverse)
+      image: `${purposePath}/3.jpg`,
+      imageAlt: "Team members stacking their hands together",
+      text: "Safety first, integrity always, and a commitment to excellence — working as one team with our customers and partners to deliver lasting value.",
+    },
+  ],
+};
+
