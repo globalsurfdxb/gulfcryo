@@ -75,3 +75,73 @@ export const marqueeData = [
   'An <span class="font-museo-sans-500">Invisible</span>',
   'A <span class="font-museo-sans-500">Partner</span>',
 ];
+
+export const executiveData: TeamData = {
+  titleOne: "Executive",
+  titleTwo: "Team",
+  description:
+    "They are responsible for Gulf Cryo's overall day-to-day management supervising in particular change projects and the development of activities.",
+  groups: [
+    {
+      title: "Our Executive Team coordinate the group's overall business & affairs.",
+      members: [
+      {
+        name: "Nader Sultan",
+        role: "Director",
+        text: "Our Team Director leads with vision, collaboration, and results.",
+        image: "/assets/images/leadership/1.png",
+        linkedin: "#",
+      },
+      {
+        name: "Nader Sultan",
+        role: "Director",
+        text: "Our Team Director leads with vision, collaboration, and results.",
+        image: "/assets/images/leadership/2.png",
+        linkedin: "#",
+      },
+      {
+        name: "Nader Sultan",
+        role: "Director",
+        text: "Our Team Director leads with vision, collaboration, and results.",
+        image: "/assets/images/leadership/3.png",
+        linkedin: "#",
+      },
+      {
+        name: "Nader Sultan",
+        role: "Director",
+        text: "Our Team Director leads with vision, collaboration, and results.",
+        image: "/assets/images/leadership/1.png",
+        linkedin: "#",
+      },
+      {
+        name: "Nader Sultan",
+        role: "Director",
+        text: "Our Team Director leads with vision, collaboration, and results.",
+        image: "/assets/images/leadership/2.png",
+        linkedin: "#",
+      },
+      {
+        name: "Nader Sultan",
+        role: "Director",
+        text: "Our Team Director leads with vision, collaboration, and results.",
+        image: "/assets/images/leadership/3.png",
+        linkedin: "#",
+      },
+      {
+        name: "Nader Sultan",
+        role: "Director",
+        text: "Our Team Director leads with vision, collaboration, and results.",
+        image: "/assets/images/leadership/2.png",
+        linkedin: "#",
+      },
+      {
+        name: "Nader Sultan",
+        role: "Director",
+        text: "Our Team Director leads with vision, collaboration, and results.",
+        image: "/assets/images/leadership/1.png",
+        linkedin: "#",
+      },
+      ],
+    },
+  ],
+};
