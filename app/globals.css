@@ -120,6 +120,9 @@ input:-webkit-autofill:active {
 --text-color: #1C1C1C;
 --border-color: #EEEEEE;
 
+/* fluid: 200px at 1900px → 72px at 410px (linear) */
+--text-200: clamp(72px, 72px + (100vw - 410px) * 128 / 1490, 200px);
+
 /* fluid: 90px at 1900px → 32px at 410px (linear) */
 --text-90: clamp(32px, 32px + (100vw - 410px) * 58 / 1490, 90px);
 
@@ -229,6 +232,7 @@ input:-webkit-autofill:active {
   --font-museo-sans-500: "Museo Sans 500", sans-serif;
   --font-museo-sans-700: "Museo Sans 700", sans-serif;
 
+  --text-200: var(--text-200);
   --text-90: var(--text-90);
   --text-60: var(--text-60);
   --text-50: var(--text-50);
