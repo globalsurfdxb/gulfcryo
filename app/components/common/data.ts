@@ -154,7 +154,10 @@ export const headerData = {
       menu: {
         type: "columns",
         columns: [
-          { title: "Company", links: links("Overview", "History", "Leadership", "Governance") },
+          {
+            title: "Company",
+            links: [{ label: "Overview", href: "/about/overview" }, ...links("History", "Leadership", "Governance")],
+          },
           {
             title: "Operations",
             links: links("Footprint", "HSE", "Engineering & construction", "Certifications", "Sustainability"),
