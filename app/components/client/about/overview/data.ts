@@ -125,3 +125,36 @@ export const journeyData = {
   ],
 };
 
+const sinceYearsPath = "/assets/images/about/since-years";
+
+export const sinceYearsData = {
+  titleOne: "The rise of Gulf Cryo",
+  titleTwo: "Since 1953",
+  shape: `${sinceYearsPath}/bg.svg`,
+  milestones: [
+    {
+      year: "1953",
+      title: "Salim Huniedi",
+      text: "establishes Kuwait Oxygen & Acetylene Company for industrial gases.",
+      image: `${sinceYearsPath}/1953.jpg`,
+      imageAlt: "Industrial gas storage silos seen from below",
+    },
+    {
+      year: "1977",
+      // TODO: placeholder copy and image, replace with the 1977 milestone
+      title: "Expansion to the UAE",
+      text: "Milestone details to follow.",
+      image: `${sinceYearsPath}/1953.jpg`,
+      imageAlt: "Industrial gas storage silos seen from below",
+    },
+    {
+      year: "1993",
+      // TODO: placeholder copy and image, replace with the 1993 milestone
+      title: "Regional growth",
+      text: "Milestone details to follow.",
+      image: `${sinceYearsPath}/1953.jpg`,
+      imageAlt: "Industrial gas storage silos seen from below",
+    },
+  ],
+};
+
