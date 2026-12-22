@@ -104,3 +104,24 @@ export const purposeData = {
   ],
 };
 
+const journeyPath = "/assets/images/about/journey";
+
+export const journeyData = {
+  titleOne: "Our journey",
+  titleTwo: "Fueling growth, built on vision.",
+  quote: "“You can never cross the ocean unless you have the courage to lose sight of the shore.” — Christopher Columbus",
+  slides: [
+    {
+      title: "A Legacy That Began in Kuwait",
+      text: "Gulf Cryo began as the first gas manufacturer in Kuwait, supplying industrial gases like oxygen and nitrogen to support the petroleum sector. In the 1970s, the vision expanded to the UAE with the founding of Arabian Industrial Gases Company in Sharjah — laying the groundwork for a successful group with a regional footprint.",
+      image: `${journeyPath}/1.jpg`,
+    },
+    {
+      // TODO: the design repeats slide 1's copy here; replace with this chapter's title and text
+      title: "A Legacy That Began in Kuwait",
+      text: "Gulf Cryo began as the first gas manufacturer in Kuwait, supplying industrial gases like oxygen and nitrogen to support the petroleum sector. In the 1970s, the vision expanded to the UAE with the founding of Arabian Industrial Gases Company in Sharjah — laying the groundwork for a successful group with a regional footprint.",
+      image: `${journeyPath}/2.jpg`,
+    },
+  ],
+};
+
