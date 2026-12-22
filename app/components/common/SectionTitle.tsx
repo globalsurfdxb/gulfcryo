@@ -10,6 +10,8 @@ type Props = {
   light?: boolean;
   // h1 when the title opens the page
   as?: "h1" | "h2";
+  // light line first, bold second (the blade stays on the bold line)
+  lightFirst?: boolean;
   className?: string;
 };
 
@@ -107,7 +109,7 @@ const subscribeNarrow = (onChange: () => void) => {
 const useNarrow = () =>
   useSyncExternalStore(subscribeNarrow, () => window.matchMedia(NARROW).matches, () => false);
 
-const SectionTitle = ({ titleOne, titleTwo, light = false, as: Tag = "h2", className = "" }: Props) => {
+const SectionTitle = ({ titleOne, titleTwo, light = false, as: Tag = "h2", lightFirst = false, className = "" }: Props) => {
   const ref = useRef<HTMLHeadingElement>(null);
   const narrow = useNarrow();
   const shown = useInView(ref, { once: true, margin: narrow ? "0px" : "0px 0px -12% 0px" });
@@ -118,10 +120,20 @@ const SectionTitle = ({ titleOne, titleTwo, light = false, as: Tag = "h2", class
       data-shown={shown}
       className={`group flex flex-col gap-1 md:gap-2 uppercase ${light ? "text-white" : "text-text-color"} ${className}`}
     >
-      <BladeLine text={titleOne} delay={0} className="section-title" />
-      {/* space keeps lines separate words for SEO */}
-      {titleTwo && " "}
-      {titleTwo && <Line text={titleTwo} delay={510} className="section-title-2" />}
+      {/* the blade always sweeps the bold line; space keeps lines separate words for SEO */}
+      {lightFirst ? (
+        <>
+          <Line text={titleOne} delay={0} className="section-title-2" />
+          {titleTwo && " "}
+          {titleTwo && <BladeLine text={titleTwo} delay={510} className="section-title" />}
+        </>
+      ) : (
+        <>
+          <BladeLine text={titleOne} delay={0} className="section-title" />
+          {titleTwo && " "}
+          {titleTwo && <Line text={titleTwo} delay={510} className="section-title-2" />}
+        </>
+      )}
     </Tag>
   );
 };
