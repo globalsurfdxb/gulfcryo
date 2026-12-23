@@ -14,3 +14,16 @@ export type VisionData = {
   imageAlt: string;
   mask: string;
 };
+
+export type FocusArea = {
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+};
+
+export type FocusAreasData = {
+  titleOne: string;
+  titleTwo: string;
+  items: FocusArea[];
+};

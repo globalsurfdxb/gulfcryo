@@ -1,4 +1,4 @@
-import type { HeroData, VisionData } from "./types";
+import type { FocusAreasData, HeroData, VisionData } from "./types";
 
 export const heroData: HeroData = {
   titleOne: "Sustainable",
@@ -16,4 +16,41 @@ export const visionData: VisionData = {
   image: "/assets/images/sustainability/bg.jpg",
   imageAlt: "Aerial view of a river winding through forest",
   mask: "/assets/images/sustainability/logo-mark.svg",
+};
+
+export const focusAreasData: FocusAreasData = {
+  titleOne: "Key",
+  titleTwo: "Focus Areas",
+  items: [
+    {
+      title: "Carbon Reduction",
+      description: "Implementing innovative solutions to minimize our carbon footprint and achieve net-zero emissions.",
+      image: "/assets/images/sustainability/focus-area/1.jpg",
+      imageAlt: "Forest with trees forming the letters CO2",
+    },
+    {
+      title: "Energy Efficiency",
+      description: "Optimising production and distribution to use less energy and draw more of it from renewable sources.",
+      image: "/assets/images/sustainability/focus-area/2.jpg",
+      imageAlt: "Solar panels on a green field",
+    },
+    {
+      title: "Green Hydrogen & Circular Economy",
+      description: "Investing in green hydrogen and recovering by-product gases so resources stay in use for longer.",
+      image: "/assets/images/sustainability/focus-area/3.jpg",
+      imageAlt: "Wind turbines beside an industrial plant",
+    },
+    {
+      title: "Water Management",
+      description: "Reducing water consumption across our plants through recycling, monitoring and efficient cooling.",
+      image: "/assets/images/sustainability/focus-area/4.jpg",
+      imageAlt: "A water droplet falling into still water",
+    },
+    {
+      title: "Waste Reduction & Recycling",
+      description: "Cutting waste at source and recycling cylinders, packaging and materials wherever possible.",
+      image: "/assets/images/sustainability/focus-area/5.jpg",
+      imageAlt: "Blue recycling bin with the recycling symbol",
+    },
+  ],
 };
