@@ -36,7 +36,7 @@ export const headerData = {
   logo: "/assets/logos/header-logo.svg",
   topLinks: [
     { label: "Locations", href: "#" },
-    { label: "News", href: "#" },
+    { label: "News", href: "/news" },
     { label: "Careers", href: "#" },
     { label: "Safety & Data Sheet", href: "#" },
   ],
@@ -167,7 +167,7 @@ export const headerData = {
             title: "Operations",
             links: links("Footprint", "HSE", "Engineering & construction", "Certifications", "Sustainability"),
           },
-          { title: "Connect", links: links("Careers", "News", "Contact") },
+          { title: "Connect", links: [...links("Careers"), { label: "News", href: "/news" }, ...links("Contact")] },
         ],
       },
     },
@@ -219,7 +219,7 @@ export const footerData = {
       links: [
         { label: "Contact", href: "#" },
         { label: "Careers", href: "#" },
-        { label: "News", href: "#" },
+        { label: "News", href: "/news" },
         { label: "Investor info", href: "#" },
         { label: "Privacy", href: "#" },
         { label: "Certificates", href: "#" },
