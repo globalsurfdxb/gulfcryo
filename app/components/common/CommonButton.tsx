@@ -6,7 +6,8 @@ import { BUTTON_FX, pressHandlers } from "./buttonFx";
 
 type Props = {
   label: string;
-  href: string;
+  href?: string;
+  onClick?: () => void;
   variant?: "secondary" | "outline" | "outline-dark";
   // arrow direction; "down" for downloads
   direction?: "right" | "down";
@@ -40,14 +41,11 @@ const directions = {
 
 const EASE = "duration-400 ease-[cubic-bezier(0.4,0,0.2,1)]";
 
-const CommonButton = ({ label, href, variant = "secondary", direction = "right", className = "", iconClassName = "" }: Props) => {
+const CommonButton = ({ label, href, onClick, variant = "secondary", direction = "right", className = "", iconClassName = "" }: Props) => {
   const styles = variants[variant];
-  return (
-    <Link
-      href={href}
-      {...pressHandlers}
-      className={`group relative inline-flex h-[clamp(35px,60px-(1601px-100vw)*0.03,60px)] w-fit items-center gap-2.5 md:gap-5 rounded-full border px-20 md:px-50 uppercase ${BUTTON_FX} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary ${styles.button} ${className}`}
-    >
+  const classes = `group relative inline-flex h-[clamp(35px,60px-(1601px-100vw)*0.03,60px)] w-fit items-center gap-2.5 md:gap-5 rounded-full border px-20 md:px-50 uppercase ${BUTTON_FX} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary ${styles.button} ${className}`;
+  const content = (
+    <>
       <span className="text-description-2 text-trim text-nowrap">{label}</span>
       <Image
         src="/assets/icons/btn-arrow-right-primary.svg"
@@ -57,6 +55,20 @@ const CommonButton = ({ label, href, variant = "secondary", direction = "right",
         height={24}
         className={`size-5 md:size-6 transition-[filter,translate] ${EASE} calm:transition-none ${styles.icon} ${directions[direction]} ${iconClassName}`}
       />
+    </>
+  );
+
+  if (!href) {
+    return (
+      <button type="button" onClick={onClick} {...pressHandlers} className={classes}>
+        {content}
+      </button>
+    );
+  }
+
+  return (
+    <Link href={href} onClick={onClick} {...pressHandlers} className={classes}>
+      {content}
     </Link>
   );
 };
