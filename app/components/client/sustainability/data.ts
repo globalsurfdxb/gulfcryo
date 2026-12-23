@@ -1,4 +1,4 @@
-import type { FocusAreasData, HeroData, VisionData } from "./types";
+import type { FocusAreasData, HeroData, ImpactData, VisionData } from "./types";
 
 export const heroData: HeroData = {
   titleOne: "Sustainable",
@@ -51,6 +51,41 @@ export const focusAreasData: FocusAreasData = {
       description: "Cutting waste at source and recycling cylinders, packaging and materials wherever possible.",
       image: "/assets/images/sustainability/focus-area/5.jpg",
       imageAlt: "Blue recycling bin with the recycling symbol",
+    },
+  ],
+};
+
+export const impactData: ImpactData = {
+  titleOne: "Our",
+  titleTwo: "Impact",
+  background: "/assets/images/sustainability/impact/bg.jpg",
+  items: [
+    {
+      label: "Carbon Reduction",
+      icon: "/assets/images/sustainability/impact/icons/1.svg",
+      value: "50K",
+      unit: "Tons CO₂ Saved",
+      description: "50,000 tons of CO₂ saved marks a major step in reducing our carbon footprint and protecting the planet through sustainable practices and green innovation.",
+      image: "/assets/images/sustainability/impact/1.jpg",
+      imageAlt: "Green forest beside a factory chimney behind torn paper",
+    },
+    {
+      label: "Emissions Reduced",
+      icon: "/assets/images/sustainability/impact/icons/2.svg",
+      value: "35%",
+      unit: "Lower Emissions",
+      description: "Cleaner production, efficient logistics and on-site generation have cut emissions across our operations by more than a third.",
+      image: "/assets/images/sustainability/impact/2.jpg",
+      imageAlt: "Industrial chimneys against a clear blue sky",
+    },
+    {
+      label: "Water Conserved",
+      icon: "/assets/images/sustainability/impact/icons/3.svg",
+      value: "2M",
+      unit: "Litres Saved Every Year",
+      description: "Closed-loop cooling and water recycling at our plants save millions of litres every year, protecting a vital resource in the region.",
+      image: "/assets/images/sustainability/impact/3.jpg",
+      imageAlt: "Water drops falling onto open hands",
     },
   ],
 };

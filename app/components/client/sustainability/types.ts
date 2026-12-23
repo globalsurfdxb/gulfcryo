@@ -27,3 +27,20 @@ export type FocusAreasData = {
   titleTwo: string;
   items: FocusArea[];
 };
+
+export type ImpactItem = {
+  label: string;
+  icon: string;
+  value: string;
+  unit: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+};
+
+export type ImpactData = {
+  titleOne: string;
+  titleTwo: string;
+  background: string;
+  items: ImpactItem[];
+};
