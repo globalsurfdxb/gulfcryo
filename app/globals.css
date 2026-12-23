@@ -120,6 +120,9 @@ input:-webkit-autofill:active {
 --text-color: #1C1C1C;
 --border-color: #EEEEEE;
 
+/* fluid: 200px at 1900px → 72px at 410px (linear) */
+--text-200: clamp(72px, 72px + (100vw - 410px) * 128 / 1490, 200px);
+
 /* fluid: 90px at 1900px → 32px at 410px (linear) */
 --text-90: clamp(32px, 32px + (100vw - 410px) * 58 / 1490, 90px);
 
@@ -128,6 +131,12 @@ input:-webkit-autofill:active {
 
 /* fluid: 50px → 28px */
 --text-50: clamp(28px, 50px - (1900px - 100vw) / 48, 50px);
+
+/* fluid: 40px at 1900px → 24px at 410px (linear) */
+--text-40: clamp(24px, 24px + (100vw - 410px) * 16 / 1490, 40px);
+
+/* fluid: 32px → 22px */
+--text-32: clamp(22px, 22px + (100vw - 420px) * 10 / 1480, 32px);
 
 /* fluid: 30px → 22px */
 --text-30: clamp(22px, 22px + (100vw - 420px) * 8 / 1480, 30px);
@@ -223,9 +232,12 @@ input:-webkit-autofill:active {
   --font-museo-sans-500: "Museo Sans 500", sans-serif;
   --font-museo-sans-700: "Museo Sans 700", sans-serif;
 
+  --text-200: var(--text-200);
   --text-90: var(--text-90);
   --text-60: var(--text-60);
   --text-50: var(--text-50);
+  --text-40: var(--text-40);
+  --text-32: var(--text-32);
   --text-30: var(--text-30);
   --text-24: var(--text-24);
   --text-22: var(--text-22);
@@ -291,53 +303,39 @@ body {
 @media (min-width: 960px) {
   .container { max-width: 900px; }
 }
- 
+
 @media (min-width: 1024px) {
-  .container { max-width: 960px; }
+  .container { max-width: calc(100% - 60px); }
 }
  
-@media (min-width: 1100px) {
-  .container { max-width: 1050px; }
-}
- 
-@media (min-width: 1140px) {
-  .container { max-width: 1100px; }
-}
- 
-@media (min-width: 1280px) {
-  .container { max-width: 1210px; }
-}
- 
-@media (min-width: 1340px) {
-  .container { max-width: 1280px; }
-}
- 
-@media (min-width: 1440px) {
-  .container { max-width: 1390px; }
-}
- 
-@media (min-width: 1500px) {
-  .container { max-width: 1440px; }
-}
- 
-@media (min-width: 1600px) {
-  .container { max-width: 1490px; }
-}
- 
-@media (min-width: 1700px) {
-  .container { max-width: 1540px; }
+@media (min-width: 1400px) {
+  .container { max-width: calc(100% - 80px); }
 }
 
-@media screen and (min-width: 1800px) {
-  .container { max-width: 1590px; }
+@media (min-width: 1750px) {
+  .container { max-width: calc(47.5% + 727.5px); }
 }
 
-@media screen and (min-width: 1850px) {
-  .container { max-width: 1610px; }
-}
- 
 @media (min-width: 1900px) {
   .container { max-width: 1630px; }
+}
+
+/* ---------- Header + inner pages ---------- */
+/* fixed header heights: the one source for Header.tsx and the inner-page offset.
+   (--header-offset is different: set live by Header.tsx, 0px while the header is hidden) */
+:root {
+  --header-top-h: 40px;
+  --header-main-h: clamp(60px, 4.526vw, 86px);
+  --header-h: calc(var(--header-top-h) + var(--header-main-h));
+}
+
+@media (min-width: 1280px) {
+  :root { --header-top-h: 50px; }
+}
+
+/* first section of an inner page: clears the fixed header, then the usual section top */
+@utility pt-page {
+  padding-top: calc(var(--header-h) + var(--space-140));
 }
 
 @utility hero-title {

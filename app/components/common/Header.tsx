@@ -239,7 +239,7 @@ const Header = ({ data }: Props) => {
       {/* row 1: — | quick links | socials. Shown on every device: below xl it's a simple
           links-left / socials-right bar; socials drop below sm, where they can't fit beside the links */}
       <div className="relative z-20 bg-primary text-white">
-        <div className="container flex h-10 items-center justify-between gap-4 xl:grid xl:h-[50px] xl:gap-0 xl:grid-cols-[var(--nav-col)_minmax(0,1fr)_auto]">
+        <div className="container flex h-(--header-top-h) items-center justify-between gap-4 xl:grid xl:gap-0 xl:grid-cols-[var(--nav-col)_minmax(0,1fr)_auto]">
           <span aria-hidden="true" className="hidden xl:block" />
           <ul className="flex gap-4 xl:gap-6">
             {data.topLinks.map((link) => (
@@ -272,7 +272,7 @@ const Header = ({ data }: Props) => {
       {/* row 2: logo | main nav | search + buttons */}
       {/* relative: the phone menu spans this full-width row */}
       <div className="relative z-10 bg-cream-background">
-        <div ref={rowRef} className={`container relative h-[clamp(60px,4.526vw,86px)] ${columns}`}>
+        <div ref={rowRef} className={`container relative h-(--header-main-h) ${columns}`}>
           <Link href="/" aria-label="Gulf Cryo home" className="w-fit">
             <Image src={data.logo} alt="Gulf Cryo" width={126} height={62} priority className="h-[clamp(40px,3.263vw,62px)] w-auto" />
           </Link>

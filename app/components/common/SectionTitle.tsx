@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useSyncExternalStore, type CSSProperties } from "react";
+import { Fragment, useLayoutEffect, useRef, useSyncExternalStore, type CSSProperties } from "react";
 import { useInView } from "motion/react";
 import styles from "./SectionTitle.module.css";
 
@@ -8,6 +8,10 @@ type Props = {
   titleOne: string;
   titleTwo?: string;
   light?: boolean;
+  // h1 when the title opens the page
+  as?: "h1" | "h2";
+  // light line first, bold second (the blade stays on the bold line)
+  lightFirst?: boolean;
   className?: string;
 };
 
@@ -23,17 +27,31 @@ const Word = ({ word, index }: { word: string; index: number }) => (
   </span>
 );
 
-// real spaces keep text copyable
+// real spaces keep text copyable; "\n" breaks the line
 const Line = ({ text, delay, className }: { text: string; delay: number; className: string }) => {
-  const words = text.split(" ");
+  // word index runs on across lines so the stagger keeps going
+  let n = 0;
   return (
     <span style={{ "--d": `${delay}ms` } as CSSProperties} className={className}>
-      {words.map((word, i) => (
-        <span key={i}>
-          <Word word={word} index={i} />
-          {i < words.length - 1 && " "}
-        </span>
-      ))}
+      {text.split("\n").map((row, r) => {
+        const words = row.split(" ");
+        return (
+          <Fragment key={r}>
+            {r > 0 && (
+              <>
+                {" "}
+                <br />
+              </>
+            )}
+            {words.map((word, i) => (
+              <span key={i}>
+                <Word word={word} index={n++} />
+                {i < words.length - 1 && " "}
+              </span>
+            ))}
+          </Fragment>
+        );
+      })}
     </span>
   );
 };
@@ -91,22 +109,32 @@ const subscribeNarrow = (onChange: () => void) => {
 const useNarrow = () =>
   useSyncExternalStore(subscribeNarrow, () => window.matchMedia(NARROW).matches, () => false);
 
-const SectionTitle = ({ titleOne, titleTwo, light = false, className = "" }: Props) => {
+const SectionTitle = ({ titleOne, titleTwo, light = false, as: Tag = "h2", lightFirst = false, className = "" }: Props) => {
   const ref = useRef<HTMLHeadingElement>(null);
   const narrow = useNarrow();
   const shown = useInView(ref, { once: true, margin: narrow ? "0px" : "0px 0px -12% 0px" });
 
   return (
-    <h2
+    <Tag
       ref={ref}
       data-shown={shown}
       className={`group flex flex-col gap-1 md:gap-2 uppercase ${light ? "text-white" : "text-text-color"} ${className}`}
     >
-      <BladeLine text={titleOne} delay={0} className="section-title" />
-      {/* space keeps lines separate words for SEO */}
-      {titleTwo && " "}
-      {titleTwo && <Line text={titleTwo} delay={510} className="section-title-2" />}
-    </h2>
+      {/* the blade always sweeps the bold line; space keeps lines separate words for SEO */}
+      {lightFirst ? (
+        <>
+          <Line text={titleOne} delay={0} className="section-title-2" />
+          {titleTwo && " "}
+          {titleTwo && <BladeLine text={titleTwo} delay={510} className="section-title" />}
+        </>
+      ) : (
+        <>
+          <BladeLine text={titleOne} delay={0} className="section-title" />
+          {titleTwo && " "}
+          {titleTwo && <Line text={titleTwo} delay={510} className="section-title-2" />}
+        </>
+      )}
+    </Tag>
   );
 };
 
