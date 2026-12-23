@@ -52,6 +52,15 @@ export type SolutionServices = {
   items: Service[];
 };
 
+export type SolutionBrochure = {
+  titleOne: string;
+  titleTwo: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  cta: { label: string; href: string };
+};
+
 export type Solution = {
   slug: string;
   title: string;
@@ -59,4 +68,5 @@ export type Solution = {
   products: SolutionProducts;
   applications: SolutionApplications;
   services: SolutionServices;
+  brochure: SolutionBrochure;
 };

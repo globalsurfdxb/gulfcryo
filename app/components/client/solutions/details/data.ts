@@ -144,6 +144,14 @@ export const solutionsData: Solution[] = [
         },
       ],
     },
+    brochure: {
+      titleOne: "Download",
+      titleTwo: "Our Brochure",
+      description: "Explore Gulf Cryo’s complete range of gas solutions for the food and beverage industry—designed to enhance quality, safety, and shelf life.",
+      image: "/assets/images/solutions/brochure/brochure.jpg",
+      imageAlt: "Gulf Cryo food and beverage brochure cover",
+      cta: { label: "Download Brochure", href: "#" },
+    },
   },
 ];
 
