@@ -51,17 +51,11 @@ export const headerData = {
           {
             label: "Solution by industry",
             href: "#",
-            links: links(
-              "Oil, gas & petrochemicals",
-              "Food & beverage",
-              "Metals & steel",
-              "Healthcare",
-              "Chemicals & refining",
-              "Manufacturing",
-              "Energy & utilities",
-              "Water & environmental",
-              "Laboratories",
-            ),
+            links: [
+              ...links("Oil, gas & petrochemicals"),
+              { label: "Food & beverage", href: "/solutions/food-and-beverage" },
+              ...links("Metals & steel", "Healthcare", "Chemicals & refining", "Manufacturing", "Energy & utilities", "Water & environmental", "Laboratories"),
+            ],
             card: {
               title: "Solutions by Industry",
               text: "Sector-specific gas supply, equipment and service packages built around how your plant actually runs.",
@@ -167,7 +161,7 @@ export const headerData = {
             title: "Operations",
             links: links("Footprint", "HSE", "Engineering & construction", "Certifications", "Sustainability"),
           },
-          { title: "Connect", links: [...links("Careers"), { label: "News", href: "/news" }, ...links("Contact")] },
+          { title: "Connect", links: [...links("Careers"), { label: "News", href: "/news" }, { label: "Contact", href: "/contact" }] },
         ],
       },
     },
@@ -198,7 +192,7 @@ export const footerData = {
       title: "Solutions by industry",
       links: [
         { label: "Oil & gas industry", href: "#" },
-        { label: "Food & beverage", href: "#" },
+        { label: "Food & beverage", href: "/solutions/food-and-beverage" },
         { label: "Healthcare", href: "#" },
         { label: "Metals", href: "#" },
         { label: "All industries", href: "#" },
@@ -217,7 +211,7 @@ export const footerData = {
     {
       title: "Connect",
       links: [
-        { label: "Contact", href: "#" },
+        { label: "Contact", href: "/contact" },
         { label: "Careers", href: "#" },
         { label: "News", href: "/news" },
         { label: "Investor info", href: "#" },
