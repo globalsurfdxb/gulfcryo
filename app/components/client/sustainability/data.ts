@@ -1,4 +1,4 @@
-import type { FocusAreasData, HeroData, ImpactData, VisionData } from "./types";
+import type { ComplianceData, FocusAreasData, HeroData, ImpactData, VisionData } from "./types";
 
 export const heroData: HeroData = {
   titleOne: "Sustainable",
@@ -86,6 +86,28 @@ export const impactData: ImpactData = {
       description: "Closed-loop cooling and water recycling at our plants save millions of litres every year, protecting a vital resource in the region.",
       image: "/assets/images/sustainability/impact/3.jpg",
       imageAlt: "Water drops falling onto open hands",
+    },
+  ],
+};
+
+export const complianceData: ComplianceData = {
+  titleOne: "Compliance &",
+  titleTwo: "Sustainability",
+  items: [
+    {
+      title: "UN SDG Alignment",
+      icon: "/assets/images/sustainability/compliance/1.jpg",
+      description: "We align with the UN Sustainable Development Goals to drive responsible environmental, social, and economic growth.",
+    },
+    {
+      title: "Corporate Social Responsibility (CSR)",
+      icon: "/assets/images/sustainability/compliance/2.jpg",
+      description: "Our CSR initiatives focus on community development, education, and environmental protection, fostering long-term positive impact.",
+    },
+    {
+      title: "Sustainable Economic Growth",
+      icon: "/assets/images/sustainability/compliance/3.jpg",
+      description: "Focuses on fostering sustained, inclusive and sustainable economic growth, full and productive employment, and decent work for all.",
     },
   ],
 };

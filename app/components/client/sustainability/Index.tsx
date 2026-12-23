@@ -2,7 +2,8 @@ import Hero from "./sections/Hero";
 import Vision from "./sections/Vision";
 import FocusAreas from "./sections/FocusAreas";
 import Impact from "./sections/Impact";
-import { focusAreasData, heroData, impactData, visionData } from "./data";
+import Compliance from "./sections/Compliance";
+import { complianceData, focusAreasData, heroData, impactData, visionData } from "./data";
 
 const Index = () => {
   return (
@@ -11,6 +12,7 @@ const Index = () => {
       <Vision data={visionData} />
       <FocusAreas data={focusAreasData} />
       <Impact data={impactData} />
+      <Compliance data={complianceData} />
     </>
   );
 };

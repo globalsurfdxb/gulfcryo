@@ -44,3 +44,15 @@ export type ImpactData = {
   background: string;
   items: ImpactItem[];
 };
+
+export type ComplianceItem = {
+  title: string;
+  description: string;
+  icon?: string;
+};
+
+export type ComplianceData = {
+  titleOne: string;
+  titleTwo: string;
+  items: ComplianceItem[];
+};
