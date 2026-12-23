@@ -51,17 +51,11 @@ export const headerData = {
           {
             label: "Solution by industry",
             href: "#",
-            links: links(
-              "Oil, gas & petrochemicals",
-              "Food & beverage",
-              "Metals & steel",
-              "Healthcare",
-              "Chemicals & refining",
-              "Manufacturing",
-              "Energy & utilities",
-              "Water & environmental",
-              "Laboratories",
-            ),
+            links: [
+              ...links("Oil, gas & petrochemicals"),
+              { label: "Food & beverage", href: "/solutions/food-and-beverage" },
+              ...links("Metals & steel", "Healthcare", "Chemicals & refining", "Manufacturing", "Energy & utilities", "Water & environmental", "Laboratories"),
+            ],
             card: {
               title: "Solutions by Industry",
               text: "Sector-specific gas supply, equipment and service packages built around how your plant actually runs.",
@@ -198,7 +192,7 @@ export const footerData = {
       title: "Solutions by industry",
       links: [
         { label: "Oil & gas industry", href: "#" },
-        { label: "Food & beverage", href: "#" },
+        { label: "Food & beverage", href: "/solutions/food-and-beverage" },
         { label: "Healthcare", href: "#" },
         { label: "Metals", href: "#" },
         { label: "All industries", href: "#" },
