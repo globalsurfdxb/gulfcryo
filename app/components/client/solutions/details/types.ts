@@ -21,9 +21,29 @@ export type SolutionProducts = {
   items: Product[];
 };
 
+export type Application = {
+  title: string;
+  gases: string[];
+  description: string;
+  benefits: string[];
+  supplyMode: string;
+  image: string;
+};
+
+export type SolutionApplications = {
+  titleOne: string;
+  titleTwo: string;
+  benefitsLabel: string;
+  supplyModeLabel: string;
+  bullet: string;
+  cta: { label: string; href: string };
+  items: Application[];
+};
+
 export type Solution = {
   slug: string;
   title: string;
   expertise: SolutionExpertise;
   products: SolutionProducts;
+  applications: SolutionApplications;
 };
