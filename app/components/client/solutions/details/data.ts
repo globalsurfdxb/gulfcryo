@@ -113,6 +113,37 @@ export const solutionsData: Solution[] = [
         },
       ],
     },
+    services: {
+      titleOne: "Our",
+      titleTwo: "Services",
+      items: [
+        {
+          title: "Hygienic Gas Applications",
+          image: "/assets/images/solutions/services/1.jpg",
+          imageAlt: "Worker in protective suit sanitising a warehouse aisle",
+        },
+        {
+          title: "On-Site Solutions",
+          image: "/assets/images/solutions/services/2.jpg",
+          imageAlt: "Industrial storage tanks at a waterfront terminal",
+        },
+        {
+          title: "Carbonation Systems",
+          image: "/assets/images/solutions/services/3.jpg",
+          imageAlt: "Glass bottles moving along a bottling line",
+        },
+        {
+          title: "Cryogenic Freezing",
+          image: "/assets/images/solutions/services/4.jpg",
+          imageAlt: "Berries surrounded by cold nitrogen vapour",
+        },
+        {
+          title: "Regulatory Compliance",
+          image: "/assets/images/solutions/services/5.jpg",
+          imageAlt: "Food technicians in protective gear inspecting production",
+        },
+      ],
+    },
   },
 ];
 

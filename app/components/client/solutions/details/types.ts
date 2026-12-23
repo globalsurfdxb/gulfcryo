@@ -40,10 +40,23 @@ export type SolutionApplications = {
   items: Application[];
 };
 
+export type Service = {
+  title: string;
+  image: string;
+  imageAlt: string;
+};
+
+export type SolutionServices = {
+  titleOne: string;
+  titleTwo: string;
+  items: Service[];
+};
+
 export type Solution = {
   slug: string;
   title: string;
   expertise: SolutionExpertise;
   products: SolutionProducts;
   applications: SolutionApplications;
+  services: SolutionServices;
 };
