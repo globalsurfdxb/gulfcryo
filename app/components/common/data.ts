@@ -167,7 +167,7 @@ export const headerData = {
             title: "Operations",
             links: links("Footprint", "HSE", "Engineering & construction", "Certifications", "Sustainability"),
           },
-          { title: "Connect", links: [...links("Careers"), { label: "News", href: "/news" }, ...links("Contact")] },
+          { title: "Connect", links: [...links("Careers"), { label: "News", href: "/news" }, { label: "Contact", href: "/contact" }] },
         ],
       },
     },
@@ -217,7 +217,7 @@ export const footerData = {
     {
       title: "Connect",
       links: [
-        { label: "Contact", href: "#" },
+        { label: "Contact", href: "/contact" },
         { label: "Careers", href: "#" },
         { label: "News", href: "/news" },
         { label: "Investor info", href: "#" },
