@@ -20,7 +20,7 @@ const SectionHeader = ({ titleOne, titleTwo, description, as, lineColor = "borde
     />
     {description && (
       <Reveal index={1}>
-        <p className="text-description text-text-color/60 max-w-[42ch]">{description}</p>
+        <p className="text-description text-text-color/60 max-w-[52ch]">{description}</p>
       </Reveal>
     )}
   </div>
