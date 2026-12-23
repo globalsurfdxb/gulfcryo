@@ -1,4 +1,4 @@
-import SectionTitle from "@/app/components/common/SectionTitle";
+import SectionHeader from "@/app/components/common/SectionHeader";
 import Reveal from "@/app/components/common/Reveal";
 import TeamSlider from "./TeamSlider";
 import TeamGrid from "./TeamGrid";
@@ -14,19 +14,7 @@ const TeamSection = ({ data, layout = "slider", className = "py-140" }: Props) =
   return (
     <section className={`overflow-x-clip ${className}`}>
       <div className="container">
-        <div className="grid gap-30 border-b border-[#1C1C1C1A] pb-30 lg:flex lg:items-start justify-between lg:gap-x-60">
-          <SectionTitle
-            lightFirst
-            titleOne={data.titleOne}
-            titleTwo={data.titleTwo}
-            className="md:flex-row md:flex-wrap md:items-baseline md:gap-x-2"
-          />
-          {data.description && (
-            <Reveal index={1}>
-              <p className="text-description text-text-color/60 lg:pr-50 min-[1900px]:pr-[54px] max-w-[52ch]">{data.description}</p>
-            </Reveal>
-          )}
-        </div>
+        <SectionHeader titleOne={data.titleOne} titleTwo={data.titleTwo} description={data.description} />
 
         {data.groups.map((group) => (
           <div key={group.title} className="mt-70">
