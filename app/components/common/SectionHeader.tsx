@@ -7,13 +7,14 @@ type Props = {
   description?: string;
   as?: "h1" | "h2";
   lineColor?: string;
+  lightFirst?: boolean;
 };
 
-const SectionHeader = ({ titleOne, titleTwo, description, as, lineColor = "border-[#1C1C1C1A]" }: Props) => (
+const SectionHeader = ({ titleOne, titleTwo, description, as, lineColor = "border-[#1C1C1C1A]", lightFirst = Boolean(titleTwo) }: Props) => (
   <div className={`grid gap-30 border-b ${lineColor} pb-30 lg:flex lg:items-start justify-between lg:gap-x-60`}>
     <SectionTitle
       as={as}
-      lightFirst={Boolean(titleTwo)}
+      lightFirst={lightFirst}
       titleOne={titleOne}
       titleTwo={titleTwo}
       className="md:flex-row md:flex-wrap md:items-baseline md:gap-x-2"
