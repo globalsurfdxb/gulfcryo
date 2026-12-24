@@ -38,6 +38,20 @@ export type ApplicationsData = {
   items: ApplicationItem[];
 };
 
+export type WhyChooseItem = {
+  title: string;
+  icon: string;
+  image: string;
+  imageAlt: string;
+};
+
+export type WhyChooseData = {
+  titleOne: string;
+  titleTwo: string;
+  description: string;
+  items: WhyChooseItem[];
+};
+
 export type Product = {
   slug: string;
   title: string;
@@ -45,4 +59,5 @@ export type Product = {
   overview: OverviewData;
   specifications: SpecificationsData;
   applications: ApplicationsData;
+  whyChoose: WhyChooseData;
 };

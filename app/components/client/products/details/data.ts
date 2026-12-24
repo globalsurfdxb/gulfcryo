@@ -78,6 +78,37 @@ export const productsData: Product[] = [
         },
       ],
     },
+    whyChoose: {
+      titleOne: "Why Choose",
+      titleTwo: "Gulf Cryo",
+      description: "Partner with the region's most trusted industrial gas supplier for reliability, quality, and service excellence",
+      items: [
+        {
+          title: "Regional Leader",
+          icon: "/assets/images/product-details/why-choose/1.svg",
+          image: "/assets/images/product-details/why-choose/highlights/1.jpg",
+          imageAlt: "Two engineers in hard hats reviewing a tablet on a factory floor",
+        },
+        {
+          title: "Reliable Supply Chain",
+          icon: "/assets/images/product-details/why-choose/2.svg",
+          image: "/assets/images/product-details/why-choose/highlights/2.jpg",
+          imageAlt: "Gas tanker truck on an open highway under a blue sky",
+        },
+        {
+          title: "Sustainability Focus",
+          icon: "/assets/images/product-details/why-choose/3.svg",
+          image: "/assets/images/product-details/why-choose/highlights/3.jpg",
+          imageAlt: "Field of solar mirrors arranged in curved rows across dry terrain",
+        },
+        {
+          title: "Technical Support",
+          icon: "/assets/images/product-details/why-choose/4.svg",
+          image: "/assets/images/product-details/why-choose/highlights/4.jpg",
+          imageAlt: "Technician in a hard hat and face shield testing an electrical control panel",
+        },
+      ],
+    },
   },
 ];
 
