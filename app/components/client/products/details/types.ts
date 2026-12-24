@@ -17,9 +17,19 @@ export type OverviewData = {
   content: string;
 };
 
+export type SpecificationsData = {
+  titleOne: string;
+  titleTwo: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  cta: { label: string; href: string };
+};
+
 export type Product = {
   slug: string;
   title: string;
   banner: BannerData;
   overview: OverviewData;
+  specifications: SpecificationsData;
 };
