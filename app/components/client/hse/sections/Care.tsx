@@ -1,0 +1,48 @@
+"use client";
+
+import { useState } from "react";
+import Reveal from "@/app/components/common/Reveal";
+import SplitHeader from "../sub-sections/SplitHeader";
+import type { CareData } from "../types";
+
+const Care = ({ data }: { data: CareData }) => {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  return (
+    <section className="py-140">
+      <div className="container">
+        <SplitHeader titleOne={data.titleOne} titleTwo={data.titleTwo} description={data.description} />
+
+        <div className="grid gap-0.5 sm:grid-cols-2 lg:grid-cols-4">
+          {data.items.map((item, i) => {
+            const active = activeIndex === i;
+            return (
+              <Reveal key={item.title} index={i} className="h-full">
+                <article
+                  onPointerEnter={() => setActiveIndex(i)}
+                  className="relative isolate h-full min-h-[300px] overflow-hidden rounded-[20px] bg-cream-background px-40 pt-30 pb-40 lg:min-h-[340px] 3xl:min-h-[392px]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-0 -z-1 bg-[linear-gradient(180deg,#365888_0%,#173250_100%)] transition-opacity duration-500 calm:transition-none ${active ? "opacity-100" : "opacity-0"}`}
+                  />
+                  <span
+                    aria-hidden="true"
+                    style={{ maskImage: `url("${item.icon}")` }}
+                    className={`block size-[44px] mask-contain mask-center mask-no-repeat transition-colors duration-500 calm:transition-none 3xl:size-[54px] ${active ? "bg-white" : "bg-primary"}`}
+                  />
+                  <h3 className={`mt-30 text-subtitle transition-colors duration-500 calm:transition-none ${active ? "text-white" : "text-text-color"}`}>{item.title}</h3>
+                  <p className={`mt-30 text-description transition-colors duration-500 calm:transition-none ${active ? "text-white" : "text-text-color/60"}`}>
+                    {item.description}
+                  </p>
+                </article>
+              </Reveal>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Care;
