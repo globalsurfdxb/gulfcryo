@@ -1,4 +1,4 @@
-import type { HeroData, CareData, CommitmentData, PolicyDocument, PoliciesData, QualityData } from "./types";
+import type { HeroData, CareData, CommitmentData, PolicyDocument, PoliciesData, QualityData, CertificationsData } from "./types";
 
 export const heroData: HeroData = {
   titleOne: "SHEQ – Safety, Health, Environment & Quality",
@@ -114,6 +114,37 @@ export const qualityData: QualityData = {
       description: "Training and competency ensure skills and safety.",
       icon: "/assets/images/hse/quality/icons/4.svg",
       image: "/assets/images/hse/quality/4.jpg",
+    },
+  ],
+};
+
+export const certificationsData: CertificationsData = {
+  title: "Certifications",
+  description: "Our certifications demonstrate commitment to global standards, ensuring quality, safety, and trust.",
+  items: [
+    {
+      title: "ISO 14001:2015",
+      description: "Environmental Management",
+      logo: "/assets/images/hse/certifications/1.svg",
+      logoAlt: "ISO 14001 certification mark",
+    },
+    {
+      title: "ISO 9001:2015",
+      description: "Quality Management",
+      logo: "/assets/images/hse/certifications/1.svg",
+      logoAlt: "ISO 9001 certification mark",
+    },
+    {
+      title: "ISO 45001:2018",
+      description: "Occupational Health & Safety",
+      logo: "/assets/images/hse/certifications/1.svg",
+      logoAlt: "ISO 45001 certification mark",
+    },
+    {
+      title: "ISO 9001:2015",
+      description: "Quality Management",
+      logo: "/assets/images/hse/certifications/1.svg",
+      logoAlt: "ISO 9001 certification mark",
     },
   ],
 };

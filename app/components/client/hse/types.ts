@@ -54,3 +54,16 @@ export type QualityData = {
   description: string;
   items: QualityItem[];
 };
+
+export type CertificationItem = {
+  title: string;
+  description: string;
+  logo: string;
+  logoAlt: string;
+};
+
+export type CertificationsData = {
+  title: string;
+  description: string;
+  items: CertificationItem[];
+};
