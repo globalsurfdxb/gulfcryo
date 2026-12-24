@@ -40,3 +40,17 @@ export type StoriesData = {
   background: string;
   items: StoryItem[];
 };
+
+export type FamilyImage = {
+  src: string;
+  alt: string;
+};
+
+export type FamilyData = {
+  titleOne: string;
+  titleTwo: string;
+  description: string;
+  videoLabel: string;
+  video: string;
+  images: FamilyImage[];
+};

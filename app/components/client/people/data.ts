@@ -1,4 +1,4 @@
-import type { CoreValuesData, StoriesData, TogetherData } from "./types";
+import type { CoreValuesData, FamilyData, StoriesData, TogetherData } from "./types";
 
 export const coreValuesData: CoreValuesData = {
   titleOne: "Our Core Values:",
@@ -61,5 +61,22 @@ export const storiesData: StoriesData = {
       quote: "Every day brings a new challenge, and the team always comes together to deliver for our customers safely and on time.",
       image: "/assets/images/people/impact/4.jpg",
     },
+  ],
+};
+
+export const familyData: FamilyData = {
+  titleOne: "Beyond Work:",
+  titleTwo: "We Are a Family",
+  description: "From innovation labs to community initiatives,\nour people make every step meaningful",
+  videoLabel: "Watch Video",
+  video: "",
+  images: [
+    { src: "/assets/images/people/beyond-work/1.jpg", alt: "Engineer checking equipment on a tablet beside a pump" },
+    { src: "/assets/images/people/beyond-work/2.jpg", alt: "Technician selecting tools from a workshop rack" },
+    { src: "/assets/images/people/beyond-work/3.jpg", alt: "Two engineers inspecting plant pipework" },
+    { src: "/assets/images/people/beyond-work/4.jpg", alt: "Engineer reviewing plans in front of a refinery" },
+    { src: "/assets/images/people/beyond-work/5.jpg", alt: "Smiling engineer in safety glasses and hard hat" },
+    { src: "/assets/images/people/beyond-work/6.jpg", alt: "Technician giving a thumbs up beside machinery" },
+    { src: "/assets/images/people/beyond-work/7.jpg", alt: "Engineer using a tablet at a refinery at dusk" },
   ],
 };
