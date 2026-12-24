@@ -1,4 +1,4 @@
-import type { CoreValuesData, TogetherData } from "./types";
+import type { CoreValuesData, StoriesData, TogetherData } from "./types";
 
 export const coreValuesData: CoreValuesData = {
   titleOne: "Our Core Values:",
@@ -27,5 +27,39 @@ export const togetherData: TogetherData = {
     { value: 20, suffix: "+", label: "Expertise" },
     { value: 10, suffix: "+", label: "Nationality" },
     { value: 70, suffix: "+", label: "Years of Experience" },
+  ],
+};
+
+export const storiesData: StoriesData = {
+  titleOne: "Meet the People",
+  titleTwo: "Behind Our Impact",
+  description: "Stories from our teams across Gulf Cryo",
+  background: "/assets/images/people/impact/background.jpg",
+  items: [
+    {
+      name: "Ahmed Al-Fahd",
+      role: "Chief Technical & Safety Officer (CTSO)",
+      quote: "Working at Gulf Cryo has been a great experience. The company invests heavily in safety, training, and new technologies.",
+      image: "/assets/images/people/impact/1.jpg",
+      shade: [42.23, 103.39],
+    },
+    {
+      name: "Fahad Bin Tariq",
+      role: "VP of Carbon & Hydrogen Solutions",
+      quote: "Gulf Cryo provides a stable work environment and exposure to the industrial gas sector, which is very valuable.",
+      image: "/assets/images/people/impact/2.jpg",
+    },
+    {
+      name: "Khalid Al-Majid",
+      role: "Chief Executive Officer (CEO)",
+      quote: "The company is well-known in the industry and offers a strong brand to work under, but internal communication between departments could be improved.",
+      image: "/assets/images/people/impact/3.jpg",
+    },
+    {
+      name: "Khalid Al-Mansour",
+      role: "Operations Manager",
+      quote: "Every day brings a new challenge, and the team always comes together to deliver for our customers safely and on time.",
+      image: "/assets/images/people/impact/4.jpg",
+    },
   ],
 };

@@ -24,3 +24,19 @@ export type TogetherData = {
   images: TogetherImage[];
   stats: TogetherStat[];
 };
+
+export type StoryItem = {
+  name: string;
+  role: string;
+  quote: string;
+  image: string;
+  shade?: [number, number];
+};
+
+export type StoriesData = {
+  titleOne: string;
+  titleTwo: string;
+  description: string;
+  background: string;
+  items: StoryItem[];
+};
