@@ -68,7 +68,7 @@ const Compliance = ({ data }: { data: ComplianceData }) => {
                     <h3 className="font-museo-sans-300 text-30 leading-[130%] tracking-[0.012em] text-text-color">{item.title}</h3>
                   </div>
                   <hr className="my-30 border-[#1C1C1C99]" />
-                  <p className="font-museo-sans-300 text-24 leading-[130%] tracking-[0.015em] text-text-color/60">{item.description}</p>
+                  <p className="text-description-3 text-text-color/60">{item.description}</p>
                 </article>
               </SwiperSlide>
             ))}
