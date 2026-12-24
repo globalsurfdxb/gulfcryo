@@ -31,6 +31,53 @@ export const productsData: Product[] = [
       imageAlt: "Gulf Cryo air separation column and storage tanks under a blue sky",
       cta: { label: "Download Brochure", href: "#" },
     },
+    applications: {
+      title: "Applications",
+      items: [
+        {
+          title: "Healthcare & Medical",
+          description: "Oxygen and medical air support breathing, anesthesia, and life-support, ensuring safe patient care.",
+          icon: "/assets/images/product-details/applications/icons/healthcare.svg",
+          image: "/assets/images/product-details/applications/1.jpg",
+        },
+        {
+          title: "Food & Beverage",
+          description: "CO₂ and nitrogen safely preserve freshness and quality in food and beverages.",
+          icon: "/assets/images/product-details/applications/icons/food-beverage.svg",
+          image: "/assets/images/product-details/applications/2.jpg",
+        },
+        {
+          title: "Electronics & Manufacturing",
+          description: "High-purity gases ensure precision and reliability in electronics and manufacturing.",
+          icon: "/assets/images/product-details/applications/icons/electronics.svg",
+          image: "/assets/images/product-details/applications/3.jpg",
+        },
+        {
+          title: "Oil & Gas",
+          description: "Air and oxygen efficiently support combustion and refining in the oil and gas industry.",
+          icon: "/assets/images/product-details/applications/icons/oil-gas.svg",
+          image: "/assets/images/product-details/applications/4.jpg",
+        },
+        {
+          title: "Metal & Steel Processing",
+          description: "Oxygen and nitrogen efficiently support cutting, welding, and refining in steel processing.",
+          icon: "/assets/images/product-details/applications/icons/metal-steel.svg",
+          image: "/assets/images/product-details/applications/5.jpg",
+        },
+        {
+          title: "Chemical & Pharmaceutical",
+          description: "High-purity gases support synthesis, analysis, and production in chemical and pharmaceutical processes.",
+          icon: "/assets/images/product-details/applications/icons/chemical.svg",
+          image: "/assets/images/product-details/applications/6.jpg",
+        },
+        {
+          title: "Research & Laboratories",
+          description: "Specialty gases support testing, analysis, and innovation in research and laboratories.",
+          icon: "/assets/images/product-details/applications/icons/research.svg",
+          image: "/assets/images/product-details/applications/7.jpg",
+        },
+      ],
+    },
   },
 ];
 

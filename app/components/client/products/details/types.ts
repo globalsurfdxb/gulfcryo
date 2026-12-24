@@ -26,10 +26,23 @@ export type SpecificationsData = {
   cta: { label: string; href: string };
 };
 
+export type ApplicationItem = {
+  title: string;
+  description: string;
+  icon: string;
+  image: string;
+};
+
+export type ApplicationsData = {
+  title: string;
+  items: ApplicationItem[];
+};
+
 export type Product = {
   slug: string;
   title: string;
   banner: BannerData;
   overview: OverviewData;
   specifications: SpecificationsData;
+  applications: ApplicationsData;
 };
