@@ -52,6 +52,18 @@ export type WhyChooseData = {
   items: WhyChooseItem[];
 };
 
+export type DownloadItem = {
+  title: string;
+  meta: string;
+  href: string;
+};
+
+export type DownloadsData = {
+  title: string;
+  description: string;
+  items: DownloadItem[];
+};
+
 export type Product = {
   slug: string;
   title: string;
@@ -60,4 +72,5 @@ export type Product = {
   specifications: SpecificationsData;
   applications: ApplicationsData;
   whyChoose: WhyChooseData;
+  downloads: DownloadsData;
 };

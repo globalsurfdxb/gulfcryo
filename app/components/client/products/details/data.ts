@@ -109,6 +109,15 @@ export const productsData: Product[] = [
         },
       ],
     },
+    downloads: {
+      title: "Downloads",
+      description: "Access datasheets, SDS, and brochures.",
+      items: [
+        { title: "Download Brochure", meta: "PDF 1.2MB", href: "#" },
+        { title: "Safety Data Sheet (SDS)", meta: "PDF 2.2MB", href: "#" },
+        { title: "Product Brochure", meta: "PDF 3.2MB", href: "#" },
+      ],
+    },
   },
 ];
 
