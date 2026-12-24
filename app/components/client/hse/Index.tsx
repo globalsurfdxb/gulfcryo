@@ -4,7 +4,8 @@ import Commitment from "./sections/Commitment";
 import Policies from "./sections/Policies";
 import Quality from "./sections/Quality";
 import Certifications from "./sections/Certifications";
-import { careData, commitmentData, heroData, policiesData, qualityData, certificationsData } from "./data";
+import Reports from "./sections/Reports";
+import { careData, commitmentData, heroData, policiesData, qualityData, certificationsData, reportsData } from "./data";
 
 const Index = () => {
   return (
@@ -15,6 +16,7 @@ const Index = () => {
       <Policies data={policiesData} />
       <Quality data={qualityData} />
       <Certifications data={certificationsData} />
+      <Reports data={reportsData} />
     </>
   );
 };

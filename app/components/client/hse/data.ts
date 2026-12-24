@@ -1,4 +1,4 @@
-import type { HeroData, CareData, CommitmentData, PolicyDocument, PoliciesData, QualityData, CertificationsData } from "./types";
+import type { CareData, CommitmentData, HeroData, PoliciesData, PolicyDocument, QualityData, CertificationsData, ReportChange, ReportsData } from "./types";
 
 export const heroData: HeroData = {
   titleOne: "SHEQ – Safety, Health, Environment & Quality",
@@ -147,4 +147,29 @@ export const certificationsData: CertificationsData = {
       logoAlt: "ISO 9001 certification mark",
     },
   ],
+};
+
+const up = (value: string, improved = true): ReportChange => ({ value, trend: "up", improved });
+const down = (value: string, improved = true): ReportChange => ({ value, trend: "down", improved });
+
+export const reportsData: ReportsData = {
+  titleOne: "Sustainability",
+  titleTwo: "& SHEQ Reports",
+  panelTitle: "Reports & Performance Data",
+  panelDescription: "Download reports and explore year-by-year performance highlights.",
+  download: { label: "Download Reports", href: "#" },
+  metricLabel: "Metric",
+  columns: ["24 vs 23", "24 vs 22"],
+  metrics: [
+    { label: "Safe Manhours in Million", changes: [up("81%"), up("119%")] },
+    { label: "Safe Km (High Severity) Million", changes: [up("79%"), up("119%")] },
+    { label: "LTIR (Lost Time Injury Rate)", changes: [down("-45%"), down("-54%")] },
+    { label: "SVIR (High Severity Vehicle Incident Rate)", changes: [down("-44%"), down("-54%")] },
+    { label: "RVIR (Rollover Vehicle Incident Rate)", changes: [down("-70%"), down("-77%")] },
+    { label: "High Severity non driving Incident Rate", changes: [up("66%"), up("83%")] },
+    { label: "High Severity Operation & Others Incident Rate", changes: [up("-25%", false), up("100%")] },
+    { label: "Manhours in Million", changes: [up("21%"), up("46%")] },
+    { label: "Km in Million", changes: [up("34%"), up("464%")] },
+  ],
+  legend: { improvement: "Improvement", regression: "Regression" },
 };

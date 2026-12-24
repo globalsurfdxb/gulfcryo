@@ -67,3 +67,26 @@ export type CertificationsData = {
   description: string;
   items: CertificationItem[];
 };
+
+export type ReportChange = {
+  value: string;
+  trend: "up" | "down";
+  improved: boolean;
+};
+
+export type ReportMetric = {
+  label: string;
+  changes: ReportChange[];
+};
+
+export type ReportsData = {
+  titleOne: string;
+  titleTwo: string;
+  panelTitle: string;
+  panelDescription: string;
+  download: { label: string; href: string };
+  metricLabel: string;
+  columns: string[];
+  metrics: ReportMetric[];
+  legend: { improvement: string; regression: string };
+};
