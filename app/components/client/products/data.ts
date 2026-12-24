@@ -1,4 +1,4 @@
-import type { IntroData } from "./types";
+import type { GasesData, IntroData } from "./types";
 
 export const introData: IntroData = {
   titleOne: "Industrial Gas",
@@ -10,5 +10,21 @@ export const introData: IntroData = {
   stats: [
     { value: 70, suffix: "+", label: "Years of Gas Excellence" },
     { value: 10, suffix: "", label: "Countries in operation" },
+  ],
+};
+
+export const gasesData: GasesData = {
+  titleOne: "Industrial",
+  titleTwo: "Gases",
+  description:
+    "Gulf Cryo provides a wide range of industrial gases to support diverse industries. Our high-quality gases are produced and supplied.",
+  items: [
+    { label: "Air Gases", icon: "/assets/images/products/icons/air-gases.svg", image: "/assets/images/products/gases/air-gases.jpg", href: "/products/air-gases" },
+    { label: "Acetylene", icon: "/assets/images/products/icons/acetylene.svg", image: "/assets/images/products/gases/acetylene.jpg", href: "#" },
+    { label: "Carbon Dioxide", icon: "/assets/images/products/icons/carbon-dioxide.svg", image: "/assets/images/products/gases/carbon-dioxide.jpg", href: "#" },
+    { label: "Hydrogen", icon: "/assets/images/products/icons/hydrogen.svg", image: "/assets/images/products/gases/hydrogen.jpg", href: "#" },
+    { label: "Helium Gas", icon: "/assets/images/products/icons/helium.svg", image: "/assets/images/products/gases/helium.jpg", href: "#" },
+    { label: "Specialty Gas", icon: "/assets/images/products/icons/specialty-gas.svg", image: "/assets/images/products/gases/specialty-gas.jpg", href: "#" },
+    { label: "Dry Ice", icon: "/assets/images/products/icons/dry-ice.svg", image: "/assets/images/products/gases/dry-ice.jpg", href: "#" },
   ],
 };

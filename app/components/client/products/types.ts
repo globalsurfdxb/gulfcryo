@@ -12,3 +12,17 @@ export type IntroData = {
   imageAlt: string;
   stats: IntroStat[];
 };
+
+export type GasItem = {
+  label: string;
+  icon: string;
+  image: string;
+  href: string;
+};
+
+export type GasesData = {
+  titleOne: string;
+  titleTwo: string;
+  description: string;
+  items: GasItem[];
+};

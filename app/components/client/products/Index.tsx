@@ -1,10 +1,12 @@
 import Intro from "./sections/Intro";
-import { introData } from "./data";
+import Gases from "./sections/Gases";
+import { gasesData, introData } from "./data";
 
 const Index = () => {
   return (
     <>
       <Intro data={introData} />
+      <Gases data={gasesData} />
     </>
   );
 };
