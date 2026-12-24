@@ -1,4 +1,4 @@
-import type { HeroData, CareData, CommitmentData } from "./types";
+import type { HeroData, CareData, CommitmentData, PolicyDocument, PoliciesData } from "./types";
 
 export const heroData: HeroData = {
   titleOne: "SHEQ – Safety, Health, Environment & Quality",
@@ -37,4 +37,51 @@ export const careData: CareData = {
 
 export const commitmentData: CommitmentData = {
   quote: "We are one of the first in the region to commit to Responsible Care, ensuring our operations exceed international benchmarks.",
+};
+
+const documents = (): PolicyDocument[] => [
+  { label: "EN", lang: "en", href: "#" },
+  { label: "العربية", lang: "ar", href: "#" },
+];
+
+export const policiesData: PoliciesData = {
+  listTitle: "HSE Policies",
+  titleOne: "Health, Safety &",
+  titleTwo: "Environment (HSE)",
+  paragraphs: [
+    "At Gulf Cryo L.L.C., we are committed to providing a safe and healthy work environment for all our employees, contractors, visitors, and other stakeholders. As part of this commitment, we have developed this Health and Safety policy to guide our operations within the gas industry.",
+    "We implement risk-based controls, behavior-based safety, and emergency preparedness across operations.",
+  ],
+  items: [
+    {
+      title: "Safety Policy",
+      description: "Commitment to eliminating harm through risk controls and safe systems of work.",
+      documents: documents(),
+    },
+    {
+      title: "Health & Wellbeing Policy",
+      description: "Protecting the physical and mental wellbeing of our people through prevention and support.",
+      documents: documents(),
+    },
+    {
+      title: "Environmental Policy",
+      description: "Reducing emissions, waste, and resource use across every site we operate.",
+      documents: documents(),
+    },
+    {
+      title: "Quality Policy (HSE Integration)",
+      description: "Delivering consistent product quality with safety and environmental care built in.",
+      documents: documents(),
+    },
+    {
+      title: "Sustainability & Climate Policy",
+      description: "Advancing low-carbon operations and long-term resilience across the business.",
+      documents: documents(),
+    },
+    {
+      title: "Stakeholder Safety Policy",
+      description: "Extending our safety standards to contractors, visitors, customers, and communities.",
+      documents: documents(),
+    },
+  ],
 };

@@ -20,3 +20,23 @@ export type CareData = {
 export type CommitmentData = {
   quote: string;
 };
+
+export type PolicyDocument = {
+  label: string;
+  lang: "en" | "ar";
+  href: string;
+};
+
+export type PolicyItem = {
+  title: string;
+  description: string;
+  documents: PolicyDocument[];
+};
+
+export type PoliciesData = {
+  listTitle: string;
+  titleOne: string;
+  titleTwo: string;
+  paragraphs: string[];
+  items: PolicyItem[];
+};
