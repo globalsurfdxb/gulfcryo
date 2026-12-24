@@ -16,3 +16,7 @@ export type CareData = {
   description: string;
   items: CareItem[];
 };
+
+export type CommitmentData = {
+  quote: string;
+};

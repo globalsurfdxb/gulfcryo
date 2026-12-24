@@ -1,4 +1,4 @@
-import type { HeroData, CareData } from "./types";
+import type { HeroData, CareData, CommitmentData } from "./types";
 
 export const heroData: HeroData = {
   titleOne: "SHEQ – Safety, Health, Environment & Quality",
@@ -33,4 +33,8 @@ export const careData: CareData = {
       icon: "/assets/images/hse/care/icons/4.svg",
     },
   ],
+};
+
+export const commitmentData: CommitmentData = {
+  quote: "We are one of the first in the region to commit to Responsible Care, ensuring our operations exceed international benchmarks.",
 };
