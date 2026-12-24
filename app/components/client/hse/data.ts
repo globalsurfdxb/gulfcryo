@@ -1,4 +1,4 @@
-import type { HeroData, CareData, CommitmentData, PolicyDocument, PoliciesData } from "./types";
+import type { HeroData, CareData, CommitmentData, PolicyDocument, PoliciesData, QualityData } from "./types";
 
 export const heroData: HeroData = {
   titleOne: "SHEQ – Safety, Health, Environment & Quality",
@@ -82,6 +82,38 @@ export const policiesData: PoliciesData = {
       title: "Stakeholder Safety Policy",
       description: "Extending our safety standards to contractors, visitors, customers, and communities.",
       documents: documents(),
+    },
+  ],
+};
+
+export const qualityData: QualityData = {
+  titleOne: "Quality",
+  titleTwo: "Assurance",
+  description: "At Gulf Cryo, Quality Assurance ensures consistent, safe, and reliable products through strict standards and continuous improvement.",
+  items: [
+    {
+      title: "Safety & Compliance",
+      description: "Gulf Cryo ensuring compliant operations.",
+      icon: "/assets/images/hse/quality/icons/1.svg",
+      image: "/assets/images/hse/quality/1.jpg",
+    },
+    {
+      title: "Process Control",
+      description: "Guaranteeing safe, consistent, reliable products.",
+      icon: "/assets/images/hse/quality/icons/2.svg",
+      image: "/assets/images/hse/quality/2.jpg",
+    },
+    {
+      title: "Calibration & Testing",
+      description: "Calibration and testing ensure accuracy.",
+      icon: "/assets/images/hse/quality/icons/3.svg",
+      image: "/assets/images/hse/quality/3.jpg",
+    },
+    {
+      title: "Training & Competency",
+      description: "Training and competency ensure skills and safety.",
+      icon: "/assets/images/hse/quality/icons/4.svg",
+      image: "/assets/images/hse/quality/4.jpg",
     },
   ],
 };

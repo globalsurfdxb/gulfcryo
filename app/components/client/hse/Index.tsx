@@ -2,7 +2,8 @@ import PageHero from "@/app/components/common/PageHero";
 import Care from "./sections/Care";
 import Commitment from "./sections/Commitment";
 import Policies from "./sections/Policies";
-import { careData, commitmentData, heroData, policiesData } from "./data";
+import Quality from "./sections/Quality";
+import { careData, commitmentData, heroData, policiesData, qualityData } from "./data";
 
 const Index = () => {
   return (
@@ -11,6 +12,7 @@ const Index = () => {
       <Care data={careData} />
       <Commitment data={commitmentData} />
       <Policies data={policiesData} />
+      <Quality data={qualityData} />
     </>
   );
 };

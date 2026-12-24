@@ -40,3 +40,17 @@ export type PoliciesData = {
   paragraphs: string[];
   items: PolicyItem[];
 };
+
+export type QualityItem = {
+  title: string;
+  description: string;
+  icon: string;
+  image: string;
+};
+
+export type QualityData = {
+  titleOne: string;
+  titleTwo: string;
+  description: string;
+  items: QualityItem[];
+};
