@@ -234,7 +234,7 @@ const Header = ({ data }: Props) => {
     <header
       ref={headerRef}
       style={{ "--nav-col": NAV_COL } as CSSProperties}
-      className={`fixed inset-x-0 top-0 z-50 shadow-[0_1px_6px_rgb(19_41_66/0.08)] transition-transform duration-500 ease-out ${hidden ? "-translate-y-full" : "translate-y-0"}`}
+      className={`fixed inset-x-0 top-0 z-50 shadow-[0_4px_30px_rgb(0_0_0/0.05)] transition-transform duration-500 ease-out ${hidden ? "-translate-y-full" : "translate-y-0"}`}
     >
       {/* row 1: — | quick links | socials. Shown on every device: below xl it's a simple
           links-left / socials-right bar; socials drop below sm, where they can't fit beside the links */}
@@ -271,10 +271,10 @@ const Header = ({ data }: Props) => {
 
       {/* row 2: logo | main nav | search + buttons */}
       {/* relative: the phone menu spans this full-width row */}
-      <div className="relative z-10 bg-cream-background">
+      <div className="relative z-10 bg-cream-background after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-[#5C5C5C33]">
         <div ref={rowRef} className={`container relative h-(--header-main-h) ${columns}`}>
           <Link href="/" aria-label="Gulf Cryo home" className="w-fit">
-            <Image src={data.logo} alt="Gulf Cryo" width={126} height={62} priority className="h-[clamp(40px,3.263vw,62px)] w-auto" />
+            <Image src={data.logo} alt="Gulf Cryo" width={126} height={62} preload className="h-[clamp(40px,3.263vw,62px)] w-auto" />
           </Link>
 
           {/* full row height so the pointer can travel straight down into the panel */}
