@@ -73,7 +73,6 @@ const TabsMenu = ({ menu }: { menu: Extract<MegaMenuData, { type: "tabs" }> }) =
           <li key={item.label}>
             <Link
               href={item.href}
-              aria-current={index === active ? "true" : undefined}
               onMouseEnter={() => setActive(index)}
               onFocus={() => setActive(index)}
               className={`group ${pillClass(index === active)}`}
