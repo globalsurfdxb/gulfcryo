@@ -1,4 +1,4 @@
-import Hero from "./sections/Hero";
+import PageHero from "@/app/components/common/PageHero";
 import Vision from "./sections/Vision";
 import FocusAreas from "./sections/FocusAreas";
 import Impact from "./sections/Impact";
@@ -8,7 +8,7 @@ import { complianceData, focusAreasData, heroData, impactData, visionData } from
 const Index = () => {
   return (
     <>
-      <Hero data={heroData} />
+      <PageHero {...heroData} />
       <Vision data={visionData} />
       <FocusAreas data={focusAreasData} />
       <Impact data={impactData} />
