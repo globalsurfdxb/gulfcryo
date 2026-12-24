@@ -16,6 +16,12 @@ export const productsData: Product[] = [
         { label: "+ More Gases", href: "/products" },
       ],
     },
+    overview: {
+      titleOne: "What Are",
+      titleTwo: "Air Gases?",
+      content:
+        "<p>Industrial air gases, including nitrogen, oxygen, and argon, are essential components in numerous industrial processes. These gases are extracted from the atmosphere through air separation techniques and play critical roles in various applications, from manufacturing and welding to food processing and healthcare. Their unique properties, such as inertness, reactivity, and cryogenic capabilities, make them indispensable for enhancing efficiency, safety, and quality across diverse sectors.</p><p>Gulf Cryo offers a wide range of industrial air gases with varying grades and purity levels to meet specific industry requirements, ensuring optimal performance and compliance with standards. Detailed specifications are provided for each grade, enabling customers to select the most suitable gas for their applications. To accommodate diverse needs, we also offer flexible packaging and delivery options, with products available in cylinders, dewars, and bulk tanks. Backed by an extensive distribution network, Gulf Cryo guarantees safe, reliable, and timely supply solutions for businesses of all sizes.</p>",
+    },
   },
 ];
 
