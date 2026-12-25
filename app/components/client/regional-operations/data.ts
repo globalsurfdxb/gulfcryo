@@ -1,4 +1,4 @@
-import type { HeroData, IntroData, PresenceData, PlantsData, StatsData } from "./types";
+import type { HeroData, IntroData, PresenceData, PlantsData, StatsData, NetworkData } from "./types";
 
 export const heroData: HeroData = {
   titleOne: "Regional Operations",
@@ -71,5 +71,20 @@ export const statsData: StatsData = {
     { value: 20, suffix: "+", label: "Operating Sites" },
     { value: 400, suffix: "K+", label: "Liquid Capacity" },
     { value: 490, suffix: "+", label: "Rolling Assets" },
+  ],
+};
+
+export const networkData: NetworkData = {
+  titleOne: "Extensive Network &",
+  titleTwo: "Robust Infrastructure",
+  description: "Our operations are designed for resilience and efficiency, making us a trusted partner across industries that depend on consistency and reliability.",
+  intro:
+    "Gulf Cryo’s success is anchored in a strong foundation of infrastructure. With strategically located production facilities and distribution centers, we ensure uninterrupted supply to our customers, from large-scale industrial clients to critical healthcare providers.",
+  images: [
+    { src: "/assets/images/regional-operations/network/1.jpg", alt: "Insulated process piping and vessels inside a Gulf Cryo plant" },
+    { src: "/assets/images/regional-operations/network/2.jpg", alt: "Pipeline running through an industrial facility under a clear sky" },
+    { src: "/assets/images/regional-operations/network/3.jpg", alt: "Gulf Cryo cylinder filling station with gas cylinders lined up" },
+    { src: "/assets/images/regional-operations/network/4.jpg", alt: "Workers loading gas cylinders onto a Gulf Cryo delivery truck" },
+    { src: "/assets/images/regional-operations/network/5.jpg", alt: "Gas cylinder valves and regulators with Gulf Cryo labels" },
   ],
 };

@@ -47,3 +47,16 @@ export type PlantsData = {
 export type StatsData = {
   stats: StatCard[];
 };
+
+export type NetworkImage = {
+  src: string;
+  alt: string;
+};
+
+export type NetworkData = {
+  titleOne: string;
+  titleTwo: string;
+  description: string;
+  intro: string;
+  images: NetworkImage[];
+};
