@@ -1,4 +1,4 @@
-import type { CareData, CommitmentData, HeroData, PoliciesData, PolicyDocument, QualityData, CertificationsData, ReportChange, ReportsData } from "./types";
+import type { CareData, CommitmentData, HeroData, PoliciesData, PolicyDocument, QualityData, CertificationsData, ReportChange, ReportsData, ExcellenceData } from "./types";
 
 export const heroData: HeroData = {
   titleOne: "SHEQ – Safety, Health, Environment & Quality",
@@ -172,4 +172,26 @@ export const reportsData: ReportsData = {
     { label: "Km in Million", changes: [up("34%"), up("464%")] },
   ],
   legend: { improvement: "Improvement", regression: "Regression" },
+};
+
+export const excellenceData: ExcellenceData = {
+  titleOne: "Excellence in",
+  titleTwo: "QHSE",
+  items: [
+    {
+      title: "Visible Leadership",
+      description: "9 Monthly Safety KPIs Every Leader Must Drive to Demonstrate Accountability and a True Commitment to Safety Excellence",
+      icon: "/assets/images/hse/excellence/1.svg",
+    },
+    {
+      title: "Safety Campaigns",
+      description: "Continuous safety engagement through toolbox talks, workshops, and year-round campaigns — led by one major annual safety campaign.",
+      icon: "/assets/images/hse/excellence/2.svg",
+    },
+    {
+      title: "Safety Moments",
+      description: "Every meeting with more than five participants opens with a Safety Moment — a habit that keeps safety front of mind.",
+      icon: "/assets/images/hse/excellence/3.svg",
+    },
+  ],
 };

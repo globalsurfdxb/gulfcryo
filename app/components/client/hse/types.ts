@@ -90,3 +90,15 @@ export type ReportsData = {
   metrics: ReportMetric[];
   legend: { improvement: string; regression: string };
 };
+
+export type ExcellenceItem = {
+  title: string;
+  description: string;
+  icon: string;
+};
+
+export type ExcellenceData = {
+  titleOne: string;
+  titleTwo: string;
+  items: ExcellenceItem[];
+};
