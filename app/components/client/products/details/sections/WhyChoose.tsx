@@ -1,0 +1,81 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import SectionTitle from "@/app/components/common/SectionTitle";
+import Reveal from "@/app/components/common/Reveal";
+import ScrollZoomImage from "@/app/components/common/ScrollZoomImage";
+import type { WhyChooseData } from "../types";
+
+const WhyChoose = ({ data }: { data: WhyChooseData }) => {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  return (
+    <section className="overflow-x-clip py-140">
+      <div className="container [container-type:inline-size]">
+        <div className="flex flex-col gap-20 pb-[3px] md:flex-row md:items-end md:justify-between md:gap-60">
+          <SectionTitle lightFirst titleOne={data.titleOne} titleTwo={data.titleTwo} className="md:flex-row md:flex-wrap md:items-baseline md:gap-x-[0.25em] md:text-60" />
+          <Reveal index={1}>
+            <p className="max-w-[608px] text-description text-text-color/60">{data.description}</p>
+          </Reveal>
+        </div>
+
+        <hr className="mt-[45px] mb-50 border-[#1C1C1C4D]" />
+
+        <div className="grid items-center gap-50 lg:grid-cols-[minmax(0,802fr)_minmax(0,680fr)] lg:gap-x-120">
+          <div role="tablist" aria-label={`${data.titleOne} ${data.titleTwo}`} aria-orientation="vertical">
+            {data.items.map((item, i) => {
+              const active = activeIndex === i;
+              return (
+                <Reveal key={item.title} index={i}>
+                  <button
+                    type="button"
+                    role="tab"
+                    id={`why-choose-tab-${i}`}
+                    aria-selected={active}
+                    aria-controls="why-choose-panel"
+                    onPointerEnter={() => setActiveIndex(i)}
+                    onFocus={() => setActiveIndex(i)}
+                    onClick={() => setActiveIndex(i)}
+                    className={`relative isolate flex w-full cursor-pointer items-center gap-x-100 border-b py-30 text-left transition-colors duration-500 calm:transition-none 3xl:py-40 ${active ? "text-text-color" : "text-text-color/70"} ${active || activeIndex === i + 1 ? "border-transparent" : "border-[#1C1C1C4D]"}`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-y-0 right-0 left-[calc(-1*(100vw-100cqw)/2)] -z-1 rounded-r-[20px] bg-cream-background transition-opacity duration-500 calm:transition-none ${active ? "opacity-100" : "opacity-0"}`}
+                    />
+                    <Image src={item.icon} alt="" width={83} height={83} className="size-[48px] shrink-0 md:size-[60px] 3xl:size-[83px]" />
+                    <span className={`text-subtitle-2 ${active ? "" : "font-museo-sans-100"}`}>{item.title}</span>
+                  </button>
+                </Reveal>
+              );
+            })}
+          </div>
+
+          <Reveal>
+            <div
+              id="why-choose-panel"
+              role="tabpanel"
+              aria-labelledby={`why-choose-tab-${activeIndex}`}
+              className="relative aspect-[680/645] overflow-hidden rounded-[10px]"
+            >
+              {data.items.map((item, i) => (
+                <div
+                  key={item.title}
+                  className={`absolute inset-0 transition-opacity duration-700 ease-out calm:transition-none ${activeIndex === i ? "opacity-100" : "opacity-0"}`}
+                >
+                  <ScrollZoomImage
+                    src={item.image}
+                    alt={activeIndex === i ? item.imageAlt : ""}
+                    sizes="(min-width: 1900px) 680px, (min-width: 1024px) 36vw, 100vw"
+                  />
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default WhyChoose;

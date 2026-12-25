@@ -42,7 +42,7 @@ const ContactForm = ({ data }: { data: ContactFormData }) => {
           {data.enquiryTypes.map((type) => (
             <label
               key={plainText(type)}
-              className="group relative shrink-0 cursor-pointer pl-40 pr-30 py-20 font-museo-sans-300 text-24 uppercase leading-[1.3] tracking-[0.015em] text-white has-checked:font-museo-sans-700 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-white after:transition-[scale] after:duration-400 after:ease-[cubic-bezier(0.65,0,0.35,1)] has-checked:after:scale-x-100 has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-white calm:after:transition-none lg:border-b lg:border-white/20 lg:pt-60 lg:pb-20 lg:first:pt-0 lg:after:-bottom-px"
+              className="relative shrink-0 cursor-pointer pl-40 pr-30 py-20 font-museo-sans-300 text-24 uppercase leading-[1.3] tracking-[0.015em] text-white has-checked:font-museo-sans-700 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-white after:transition-[scale] after:duration-400 after:ease-[cubic-bezier(0.65,0,0.35,1)] has-checked:after:scale-x-100 has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-white calm:after:transition-none lg:border-b lg:border-white/20 lg:pt-60 lg:pb-20 lg:first:pt-0 lg:after:-bottom-px"
             >
               <input type="radio" value={plainText(type)} {...register("enquiryType")} className="sr-only" />
               <span className="text-trim block whitespace-nowrap max-lg:[&_br]:hidden lg:whitespace-normal" dangerouslySetInnerHTML={{ __html: type }} />
