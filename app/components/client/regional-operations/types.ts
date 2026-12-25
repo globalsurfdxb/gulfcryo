@@ -3,3 +3,10 @@ export type HeroData = {
   image: string;
   imageAlt: string;
 };
+
+export type IntroData = {
+  titleOne: string;
+  titleTwo: string;
+  description: string;
+  button: { label: string; href: string };
+};

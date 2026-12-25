@@ -1,10 +1,12 @@
 import PageHero from "@/app/components/common/PageHero";
-import { heroData } from "./data";
+import Intro from "./sections/Intro";
+import { heroData, introData } from "./data";
 
 const Index = () => {
   return (
     <>
       <PageHero {...heroData} />
+      <Intro data={introData} />
     </>
   );
 };
