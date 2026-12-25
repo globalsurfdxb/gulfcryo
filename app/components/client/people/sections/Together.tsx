@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useInView } from "motion/react";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import Reveal from "@/app/components/common/Reveal";
-import CountUp from "@/app/components/common/CountUp";
+import StatCards from "@/app/components/common/StatCards";
 import type { TogetherData } from "../types";
 
 const TILES = [
@@ -46,24 +46,7 @@ const Together = ({ data }: { data: TogetherData }) => {
           </div>
         </div>
 
-        <ul className="mt-100 grid grid-cols-2 gap-[2px] lg:grid-cols-4">
-          {data.stats.map((stat, i) => (
-            <li key={stat.label}>
-              <Reveal index={i} className="flex h-[clamp(160px,11.35vw,218px)] min-[1900px]:h-[218px] flex-col justify-between rounded-[10px] bg-primary p-30 text-white transition-colors duration-400 hover:bg-secondary lg:pr-60 min-[1900px]:p-[35px] min-[1900px]:pr-60 calm:transition-none">
-                <p className="font-museo-sans-300 text-90 leading-none">
-                  <CountUp value={stat.value} suffix={stat.suffix} />
-                  <span className="sr-only">
-                    {stat.value}
-                    {stat.suffix} {stat.label}
-                  </span>
-                </p>
-                <p aria-hidden="true" className="self-end text-right font-museo-sans-700 text-15 uppercase leading-[0.97] tracking-[0.02em] text-white/80">
-                  {stat.label}
-                </p>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
+        <StatCards stats={data.stats} className="mt-100" />
 
         <Reveal>
           <p className="mt-50 text-description-3 text-text-color/60">{data.description}</p>
