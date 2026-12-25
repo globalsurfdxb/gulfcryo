@@ -60,3 +60,7 @@ export type NetworkData = {
   intro: string;
   images: NetworkImage[];
 };
+
+export type QuoteData = {
+  quote: string;
+};

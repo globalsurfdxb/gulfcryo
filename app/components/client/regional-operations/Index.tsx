@@ -4,7 +4,8 @@ import Presence from "./sections/Presence";
 import Plants from "./sections/Plants";
 import Stats from "./sections/Stats";
 import Network from "./sections/Network";
-import { heroData, introData, presenceData, plantsData, statsData, networkData } from "./data";
+import QuoteBand from "@/app/components/common/QuoteBand";
+import { heroData, introData, presenceData, plantsData, statsData, networkData, quoteData } from "./data";
 
 const Index = () => {
   return (
@@ -15,6 +16,7 @@ const Index = () => {
       <Plants data={plantsData} />
       <Stats data={statsData} />
       <Network data={networkData} />
+      <QuoteBand quote={quoteData.quote} fullWidth />
     </>
   );
 };

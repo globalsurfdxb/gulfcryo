@@ -1,4 +1,4 @@
-import type { HeroData, IntroData, PresenceData, PlantsData, StatsData, NetworkData } from "./types";
+import type { HeroData, IntroData, PresenceData, PlantsData, StatsData, NetworkData, QuoteData } from "./types";
 
 export const heroData: HeroData = {
   titleOne: "Regional Operations",
@@ -87,4 +87,9 @@ export const networkData: NetworkData = {
     { src: "/assets/images/regional-operations/network/4.jpg", alt: "Workers loading gas cylinders onto a Gulf Cryo delivery truck" },
     { src: "/assets/images/regional-operations/network/5.jpg", alt: "Gas cylinder valves and regulators with Gulf Cryo labels" },
   ],
+};
+
+export const quoteData: QuoteData = {
+  quote:
+    "As Gulf Cryo expands, we remain committed to delivering innovative gas solutions, investing in sustainable growth, and empowering industries for a cleaner tomorrow.",
 };
