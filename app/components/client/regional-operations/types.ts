@@ -1,3 +1,5 @@
+import type { StatCard } from "@/app/components/common/StatCards";
+
 export type HeroData = {
   titleOne: string;
   image: string;
@@ -40,4 +42,8 @@ export type PlantsData = {
   tabsLabel: string;
   defaultIndex?: number;
   items: PlantItem[];
+};
+
+export type StatsData = {
+  stats: StatCard[];
 };

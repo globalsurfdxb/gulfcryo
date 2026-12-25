@@ -1,4 +1,4 @@
-import type { HeroData, IntroData, PresenceData, PlantsData } from "./types";
+import type { HeroData, IntroData, PresenceData, PlantsData, StatsData } from "./types";
 
 export const heroData: HeroData = {
   titleOne: "Regional Operations",
@@ -62,5 +62,14 @@ export const plantsData: PlantsData = {
       description: "A new facility in development to extend our capacity\nand reach across the region.",
       image: "/assets/images/regional-operations/plants/4.jpg",
     },
+  ],
+};
+
+export const statsData: StatsData = {
+  stats: [
+    { value: 1100, suffix: "+", label: "Experts Regionally" },
+    { value: 20, suffix: "+", label: "Operating Sites" },
+    { value: 400, suffix: "K+", label: "Liquid Capacity" },
+    { value: 490, suffix: "+", label: "Rolling Assets" },
   ],
 };
