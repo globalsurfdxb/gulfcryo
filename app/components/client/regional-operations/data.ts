@@ -1,4 +1,4 @@
-import type { HeroData, IntroData, PresenceData } from "./types";
+import type { HeroData, IntroData, PresenceData, PlantsData } from "./types";
 
 export const heroData: HeroData = {
   titleOne: "Regional Operations",
@@ -24,5 +24,43 @@ export const presenceData: PresenceData = {
     { value: 3, label: "State-of-the-Art Plants" },
     { value: 10, suffix: "+", label: "Extensive Distribution Hubs" },
     { value: 10, suffix: "+", label: "Serving Industries in Multiple Countries" },
+  ],
+};
+
+export const plantsData: PlantsData = {
+  titleOne: "Our",
+  titleTwo: "Plants",
+  description: "Gulf Cryo operates some of the region’s most advanced gas plants, with more to come as we expand our footprint.",
+  tabsLabel: "Gulf Cryo plants",
+  defaultIndex: 1,
+  items: [
+    {
+      title: "Petro Rabigh Plant",
+      region: "Saudi Arabia",
+      tabRegion: "Saudi Arabia",
+      description: "A large-scale production site supplying industrial gases\nto the petrochemical sector on the Red Sea coast.",
+      image: "/assets/images/regional-operations/plants/1.jpg",
+    },
+    {
+      title: "Dubai Plant",
+      region: "United Arab Emirates",
+      tabRegion: "UAE",
+      description: "A flagship carbon capture facility, integrating\nsustainability into core operations.",
+      image: "/assets/images/regional-operations/plants/2.jpg",
+    },
+    {
+      title: "Kuwait Plant",
+      region: "Kuwait",
+      tabRegion: "Kuwait",
+      description: "Serving Kuwait’s oil, gas, and healthcare sectors\nwith dependable local production and supply.",
+      image: "/assets/images/regional-operations/plants/3.jpg",
+    },
+    {
+      title: "Upcoming Plant",
+      region: "Location TBD",
+      tabRegion: "Location TBD",
+      description: "A new facility in development to extend our capacity\nand reach across the region.",
+      image: "/assets/images/regional-operations/plants/4.jpg",
+    },
   ],
 };

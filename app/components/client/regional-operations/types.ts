@@ -24,3 +24,20 @@ export type PresenceData = {
   map: string;
   stats: PresenceStat[];
 };
+
+export type PlantItem = {
+  title: string;
+  region: string;
+  tabRegion: string;
+  description: string;
+  image: string;
+};
+
+export type PlantsData = {
+  titleOne: string;
+  titleTwo: string;
+  description: string;
+  tabsLabel: string;
+  defaultIndex?: number;
+  items: PlantItem[];
+};
