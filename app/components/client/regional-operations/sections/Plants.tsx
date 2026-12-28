@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "motion/react";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import Reveal from "@/app/components/common/Reveal";
+import WipeImages from "@/app/components/common/WipeImages";
 import { useReduceMotion } from "@/app/components/common/motionMode";
 import type { PlantsData } from "../types";
 
@@ -14,8 +14,8 @@ const OVERLAY =
 const Plants = ({ data }: { data: PlantsData }) => {
   const [active, setActive] = useState(data.defaultIndex ?? 0);
   const reduce = Boolean(useReduceMotion());
-  const plant = data.items[active];
-  const fade = reduce ? { duration: 0 } : { duration: 0.7, ease: [0.4, 0, 0.2, 1] as const };
+  const [hovered, setHovered] = useState<number | null>(null);
+  const originRef = useRef<HTMLElement | null>(null);
 
   const tabsRef = useRef<HTMLDivElement>(null);
 
@@ -27,13 +27,13 @@ const Plants = ({ data }: { data: PlantsData }) => {
     list.scrollTo({ left: left - 16, behavior: reduce ? "auto" : "smooth" });
   }, [active, reduce]);
 
+  const photos = data.items.map((item) => ({ src: item.image, alt: "" }));
+
   return (
     <section className="relative isolate overflow-hidden bg-text-color py-140 text-white">
-      <AnimatePresence initial={false}>
-        <motion.div key={plant.image} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade} className="absolute inset-0 -z-2">
-          <Image src={plant.image} alt="" aria-hidden="true" fill sizes="100vw" className="object-cover" />
-        </motion.div>
-      </AnimatePresence>
+      <div aria-hidden="true" className="absolute inset-0 -z-2">
+        <WipeImages lazy effect="expand" expandFrom={originRef} next={hovered} images={photos} active={active} sizes="100vw" className="size-full" />
+      </div>
       <div aria-hidden="true" className={`absolute inset-0 -z-1 ${OVERLAY}`} />
 
       <div className="container">
@@ -78,10 +78,15 @@ const Plants = ({ data }: { data: PlantsData }) => {
                     type="button"
                     role="tab"
                     aria-selected={selected}
-                    onClick={() => setActive(i)}
+                    onPointerEnter={() => setHovered(i)}
+                    onFocus={() => setHovered(i)}
+                    onClick={(event) => {
+                      originRef.current = event.currentTarget.querySelector<HTMLElement>("[data-photo]");
+                      setActive(i);
+                    }}
                     className={`group relative flex cursor-pointer items-center gap-20 pb-[calc(var(--space-30)-3px)] text-left transition-opacity duration-300 calm:transition-none ${selected ? "opacity-100" : "opacity-40 hover:opacity-70 focus-visible:opacity-70"}`}
                   >
-                    <span className="relative size-[72px] shrink-0 overflow-hidden rounded-[20px] lg:size-[86px] 3xl:size-[100px]">
+                    <span data-photo="" className="relative size-[72px] shrink-0 overflow-hidden rounded-[20px] lg:size-[86px] 3xl:size-[100px]">
                       <Image src={item.image} alt="" aria-hidden="true" fill sizes="200px" className="object-fill" />
                       <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_30.34%,rgba(0,0,0,0.5)_100%)]" />
                     </span>
