@@ -137,7 +137,8 @@ const SinceYears = ({ data }: Props) => {
             loopPreventsSliding={false}
             speed={800}
             slidesPerView={1}
-            spaceBetween={30}
+            spaceBetween={10}
+            breakpoints={{ 1024: { spaceBetween: 30 } }}
             grabCursor
           >
             {data.milestones.map((milestone) => (
