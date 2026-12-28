@@ -95,7 +95,7 @@ const Plants = ({ data }: { data: PlantsData }) => {
         </div>
         <hr className="mt-30 border-[#FFFFFF99]" />
 
-        <div ref={textRef} className="mt-[calc(var(--space-180)-11px)]">
+        <div ref={textRef} className="mt-80 lg:mt-[calc(var(--space-180)-11px)]">
           <div className="grid">
             {data.items.map((item) => (
               <div key={item.title} aria-hidden="true" className="invisible col-start-1 row-start-1">
