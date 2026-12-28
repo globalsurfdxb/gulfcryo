@@ -50,7 +50,7 @@ const KeyValue = ({ data }: Props) => {
           </Reveal>
         </div>
 
-        <div ref={sliderRef} className="mt-50 lg:mt-70">
+        <div ref={sliderRef} className="mt-30 lg:mt-70">
           <Swiper
             grabCursor
             speed={800}
