@@ -54,9 +54,9 @@ const Compliance = ({ data }: { data: ComplianceData }) => {
             grabCursor
             speed={800}
             slidesPerView="auto"
-            spaceBetween={20}
+            spaceBetween={10}
             breakpoints={{
-              768: { spaceBetween: 40 },
+              768: { spaceBetween: 20 },
               1024: { spaceBetween: 60 },
               1440: { spaceBetween: 70 },
             }}
