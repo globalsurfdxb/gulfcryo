@@ -8,7 +8,7 @@ const Expertise = ({ data }: { data: SolutionExpertise }) => {
   return (
     <section className="pt-page">
       <div className="container">
-        <div className="grid items-center gap-60 lg:grid-cols-[minmax(0,44%)_1fr]">
+        <div className="grid items-center gap-50 lg:gap-60 lg:grid-cols-[minmax(0,44%)_1fr]">
           <ClipReveal className="relative aspect-[704/591] w-full overflow-hidden rounded-[10px]">
             <ScrollZoomImage preload src={data.image} alt={data.imageAlt} sizes="(min-width: 1024px) 44vw, 100vw" />
           </ClipReveal>
