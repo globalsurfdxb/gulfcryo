@@ -30,7 +30,7 @@ const Products = ({ data }: { data: SolutionProducts }) => {
               1024: { slidesPerView: 3.2 },
               1280: { slidesPerView: 4 },
             }}
-            className="isolate max-md:overflow-visible!"
+            className="isolate max-lg:overflow-visible!"
           >
             {data.items.map((item, i) => (
               <SwiperSlide key={item.title}>
