@@ -7,7 +7,7 @@ export const chairmanData = {
   name: "Amer Huneidi",
   role: "Executive Chairman, Gulf Cryo",
   content: `<p>2023 has been a landmark year for Gulf Cryo. Our success stems from the steadfast dedication and expertise of our team, and we take immense pride in the progress we have made. The achievements in this report highlight Gulf Cryo's essential role in helping industries operate more efficiently and sustainably.</p>
-<h3>This year, we recorded our highest revenue and achieved remarkable milestones.</h3>
+<h2>This year, we recorded our highest revenue and achieved remarkable milestones.</h2>
 <p>One standout was the expansion of our production capabilities, marked by the inauguration of the carbon capture plant in Saudi Arabia and the new filling station in Bahrain. We also began construction on our third carbon capture plant, along with other facilities across the region. The launch of our integrated ERP system, connecting all departments in all business units across the ten countries we operate in, has further boosted efficiency and coordination.</p>
 <p>Gulf Cryo has taken significant strides in decarbonization, with advancements in carbon capture, innovative Clean CO2 applications, and low-carbon hydrogen solutions. Our commitment to sustainability is stronger than ever.</p>
 <p>While we lead regionally, we excel at operating as a local entity in each country. This flexibility, combined with adherence to global standards and a deep understanding of local markets, sets us apart from other gas companies. Our focus on teamwork, diligence, and collaboration with our partners and stakeholders has driven us forward.</p>
