@@ -1,6 +1,7 @@
 import Image, { getImageProps } from "next/image";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import Reveal from "@/app/components/common/Reveal";
+import styles from "@/app/components/common/Breathe.module.css";
 import type { CoreValuesData } from "../types";
 
 const CoreValues = ({ data }: { data: CoreValuesData }) => {
@@ -11,7 +12,7 @@ const CoreValues = ({ data }: { data: CoreValuesData }) => {
       <div className="container [container-type:inline-size]">
         <div className="grid items-center gap-60 [--visual:min(685px,35.7vw)] lg:grid-cols-[calc(var(--visual)+100px-(100vw-100cqw)/2)_minmax(0,1fr)] lg:gap-0">
           <Reveal className="relative lg:min-h-[calc(var(--visual)*744/685)]">
-            <div aria-hidden="true" className={`relative aspect-[685/744] w-full max-w-[685px] lg:absolute lg:top-1/2 lg:left-[calc(-1*(100vw-100cqw)/2)] lg:w-(--visual) lg:-translate-y-1/2 origin-left`}>
+            <div aria-hidden="true" className={`${styles.breathe} relative aspect-[685/744] w-full max-w-[685px] lg:absolute lg:top-1/2 lg:left-[calc(-1*(100vw-100cqw)/2)] lg:w-(--visual) lg:-translate-y-1/2 origin-left`}>
               <div
                 style={{ maskImage: mask, WebkitMaskImage: mask }}
                 className="absolute inset-x-0 top-[5.376%] aspect-[686/679] bg-[linear-gradient(360deg,#F3F3F3_0%,#7A98C2_51.76%,#FFFFFF_100%)] [mask-repeat:no-repeat] [mask-size:100%_100%]"
