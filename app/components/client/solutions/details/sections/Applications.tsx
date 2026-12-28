@@ -203,14 +203,14 @@ const Applications = ({ data }: { data: SolutionApplications }) => {
                   </motion.h4>
                   <ul className="mt-3.75 grid gap-[10px]">
                     {item.benefits.map((benefit) => (
-                      <motion.li key={benefit} variants={LINE} className="flex items-start gap-20">
+                      <motion.li key={benefit} variants={LINE} className="flex items-start gap-2.5 lg:gap-20">
                         <Image
                           src={data.bullet}
                           alt=""
                           aria-hidden="true"
                           width={26}
                           height={25}
-                          className="mt-[0.15em] h-6 w-auto shrink-0"
+                          className="mt-px h-4 md:mt-[0.15em] w-auto shrink-0 lg:h-6"
                         />
                         <span className="text-description text-white/60">
                           {benefit}
