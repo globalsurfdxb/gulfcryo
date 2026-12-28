@@ -1,21 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import Reveal from "@/app/components/common/Reveal";
+import WipeImages from "@/app/components/common/WipeImages";
+import { LINE, LINES } from "@/app/components/common/lineReveal";
 import { useReduceMotion } from "@/app/components/common/motionMode";
 import type { ImpactData } from "../types";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
 const BLEED = "calc((100vw - 100cqw) / 2)";
 
 const Impact = ({ data }: { data: ImpactData }) => {
   const { items } = data;
   const [index, setIndex] = useState(0);
+  const [hovered, setHovered] = useState<number | null>(null);
   const reduceMotion = useReduceMotion();
   const item = items[index];
+  const photos = useMemo(() => items.map(({ image, imageAlt }) => ({ src: image, alt: imageAlt })), [items]);
+  const swap = reduceMotion ? {} : { variants: LINES, initial: "hidden", animate: "shown", exit: "gone" };
 
   return (
     <section className="relative isolate overflow-hidden text-white">
@@ -27,19 +31,19 @@ const Impact = ({ data }: { data: ImpactData }) => {
             <div aria-hidden="true" style={{ left: `calc(-1 * ${BLEED})` }} className="absolute inset-y-0 right-0 -z-1 bg-[#1C1C1CCC] lg:border-r lg:border-white/30 max-lg:right-[calc(-1*(100vw-100cqw)/2)]" />
             <SectionTitle light lightFirst titleOne={data.titleOne} titleTwo={data.titleTwo} className="md:flex-row md:flex-wrap md:items-baseline md:gap-x-2" />
 
-            <Reveal index={1}>
-              <div role="tablist" aria-label={`${data.titleOne} ${data.titleTwo}`} className="grid justify-items-start gap-[36px]">
-                {items.map((tab, i) => {
-                  const active = i === index;
-                  return (
+            <div role="tablist" aria-label={`${data.titleOne} ${data.titleTwo}`} className="grid justify-items-start gap-[36px]">
+              {items.map((tab, i) => {
+                const active = i === index;
+                return (
+                  <Reveal key={tab.label} index={i + 1}>
                     <button
-                      key={tab.label}
                       type="button"
                       role="tab"
                       id={`impact-tab-${i}`}
                       aria-selected={active}
                       aria-controls="impact-panel"
                       onClick={() => setIndex(i)}
+                      onPointerEnter={() => setHovered(i)}
                       className={`group flex cursor-pointer items-center gap-[15px] text-left transition-colors duration-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white calm:transition-none ${active ? "text-white" : "text-white/50 hover:text-white"}`}
                     >
                       <Image src={tab.icon} alt="" aria-hidden="true" width={34} height={34} className={`size-[34px] shrink-0 transition-opacity duration-400 calm:transition-none ${active ? "opacity-100" : "opacity-60 group-hover:opacity-100"}`} />
@@ -53,36 +57,27 @@ const Impact = ({ data }: { data: ImpactData }) => {
                         className={`ml-[calc(var(--space-80)-15px)] size-6 shrink-0 brightness-0 invert min-[1900px]:ml-[72px] transition-[opacity,translate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] calm:transition-none ${active ? "translate-x-0 opacity-100" : "-translate-x-[16px] opacity-0"}`}
                       />
                     </button>
-                  );
-                })}
-              </div>
-            </Reveal>
+                  </Reveal>
+                );
+              })}
+            </div>
           </div>
 
           <div id="impact-panel" role="tabpanel" aria-labelledby={`impact-tab-${index}`} className="relative flex flex-col justify-end py-140 lg:pl-[40px]">
             <div aria-hidden="true" style={{ right: `calc(-1 * ${BLEED})` }} className="absolute inset-y-0 -z-1 overflow-hidden max-lg:left-[calc(-1*(100vw-100cqw)/2)] lg:left-0">
-              <AnimatePresence initial={false}>
-                <motion.div
-                  key={item.image}
-                  className="absolute inset-0"
-                  {...(reduceMotion ? {} : { initial: { opacity: 0, scale: 1.08 }, animate: { opacity: 1, scale: 1 }, exit: { opacity: 0 }, transition: { duration: 1.1, ease: EASE } })}
-                >
-                  <Image src={item.image} alt={item.imageAlt} fill sizes="(min-width: 1024px) 56vw, 100vw" className="object-cover" />
-                </motion.div>
-              </AnimatePresence>
+              <WipeImages directional lazy next={hovered} images={photos} active={index} sizes="(min-width: 1024px) 56vw, 100vw" className="size-full" />
               <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_50.06%,#000000_111.47%)]" />
             </div>
 
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={item.label}
-                {...(reduceMotion ? {} : { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -12 }, transition: { duration: 0.5, ease: EASE } })}
-              >
-                <p className="font-museo-sans-300 text-90 leading-none">{item.value}</p>
-                <p className="mt-[5px] font-museo-sans-300 text-30 leading-[130%] tracking-[0.012em]">{item.unit}</p>
-                <p className="mt-40 max-w-[745px] text-description text-white/80">{item.description}</p>
-              </motion.div>
-            </AnimatePresence>
+            <Reveal index={1}>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div key={item.label} {...swap}>
+                  <motion.p variants={LINE} className="font-museo-sans-300 text-90 leading-none">{item.value}</motion.p>
+                  <motion.p variants={LINE} className="mt-[5px] font-museo-sans-300 text-30 leading-[130%] tracking-[0.012em]">{item.unit}</motion.p>
+                  <motion.p variants={LINE} className="mt-40 max-w-[745px] text-description text-white/80">{item.description}</motion.p>
+                </motion.div>
+              </AnimatePresence>
+            </Reveal>
           </div>
         </div>
       </div>
