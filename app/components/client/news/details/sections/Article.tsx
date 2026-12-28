@@ -13,7 +13,7 @@ type Props = {
 
 const Article = ({ news, others }: Props) => {
   return (
-    <section className="pt-page pb-140">
+    <section className="overflow-x-clip pt-page pb-140">
       <div className="container">
         <div className="flex flex-col gap-30 border-b border-[#1C1C1C4D] pb-30 md:flex-row md:items-end md:justify-between md:gap-60">
           <SectionTitle as="h1" titleOne={news.title} />
