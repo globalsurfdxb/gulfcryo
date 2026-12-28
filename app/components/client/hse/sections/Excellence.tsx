@@ -27,7 +27,7 @@ const Excellence = ({ data }: { data: ExcellenceData }) => {
           </Reveal>
         </div>
 
-        <Reveal index={2} className="mt-70">
+        <Reveal index={2} className="mt-50 lg:mt-70">
           <Swiper
             onSwiper={(s) => {
               setSwiper(s);
