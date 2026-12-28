@@ -16,10 +16,17 @@ const Certifications = ({ data }: { data: CertificationsData }) => {
 
   const updateEdges = (s: SwiperType) => setEdges({ start: s.isBeginning, end: s.isEnd });
 
+  const buttons = (
+    <div className="flex gap-2 sm:gap-2.5">
+      <NavButton direction="prev" onClick={() => swiper?.slidePrev()} disabled={edges.start} />
+      <NavButton direction="next" onClick={() => swiper?.slideNext()} disabled={edges.end} />
+    </div>
+  );
+
   return (
     <section className="overflow-x-clip bg-cream-background py-140">
       <div className="container">
-        <SplitHeader titleOne={data.title} description={data.description} align="center" lineColor="border-[#1C1C1C33]" />
+        <SplitHeader titleOne={data.title} description={data.description} align="center" lineColor="border-[#1C1C1C33]" actions={buttons} />
 
         <Reveal index={2}>
           <Swiper
@@ -48,9 +55,8 @@ const Certifications = ({ data }: { data: CertificationsData }) => {
           </Swiper>
         </Reveal>
 
-        <Reveal index={3} className="mt-50 flex justify-end gap-2 sm:gap-2.5">
-          <NavButton direction="prev" onClick={() => swiper?.slidePrev()} disabled={edges.start} />
-          <NavButton direction="next" onClick={() => swiper?.slideNext()} disabled={edges.end} />
+        <Reveal index={3} className="mt-50 flex justify-end max-lg:hidden">
+          {buttons}
         </Reveal>
       </div>
     </section>
