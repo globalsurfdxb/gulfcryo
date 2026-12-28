@@ -38,8 +38,9 @@ const Purpose = ({ data }: Props) => {
                     aria-controls="purpose-panel"
                     onPointerEnter={() => setActiveIndex(i)}
                     onFocus={() => setActiveIndex(i)}
+                    onMouseDown={(event) => event.preventDefault()}
                     onClick={() => setActiveIndex(i)}
-                    className={`relative isolate flex w-full cursor-pointer items-center max-h-[168px] py-40 pr-60 text-left uppercase transition-colors calm:transition-none ${active ? "text-white delay-220 duration-250" : "text-text-color/60 duration-400"}`}
+                    className={`relative isolate flex w-full cursor-default items-center max-h-[168px] py-40 pr-60 text-left uppercase transition-colors calm:transition-none ${active ? "text-white delay-220 duration-250" : "text-text-color/60 duration-400"}`}
                   >
                     <span
                       aria-hidden="true"
