@@ -11,7 +11,7 @@ const CoreValues = ({ data }: { data: CoreValuesData }) => {
   return (
     <section className="overflow-x-clip pt-(--header-h)">
       <div className="container [container-type:inline-size]">
-        <div className="grid items-center gap-60 [--visual:min(685px,35.7vw)] lg:grid-cols-[calc(var(--visual)+100px-(100vw-100cqw)/2)_minmax(0,1fr)] lg:gap-0">
+        <div className="grid items-center gap-50 [--visual:min(685px,35.7vw)] lg:grid-cols-[calc(var(--visual)+100px-(100vw-100cqw)/2)_minmax(0,1fr)] lg:gap-0">
           <div className={`${intro.logo} relative lg:min-h-[calc(var(--visual)*744/685)]`}>
             <div aria-hidden="true" className={`${styles.breathe} relative aspect-[685/744] w-9/10 max-w-[560px] lg:absolute lg:max-w-[685px] lg:top-1/2 lg:left-[calc(-1*(100vw-100cqw)/2)] lg:w-(--visual) lg:-translate-y-1/2 origin-left`}>
               <div
