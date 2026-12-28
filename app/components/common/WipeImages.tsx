@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type RefObject } from "react";
 import Image from "next/image";
 import ScrollZoomImage from "@/app/components/common/ScrollZoomImage";
 import { useReduceMotion } from "@/app/components/common/motionMode";
@@ -13,7 +13,8 @@ type Props = {
   directional?: boolean;
   lazy?: boolean;
   next?: number | null;
-  effect?: "wipe" | "dissolve";
+  effect?: "wipe" | "dissolve" | "expand";
+  expandFrom?: RefObject<HTMLElement | null>;
   scrollZoom?: boolean;
 };
 
@@ -27,7 +28,17 @@ const TIMING: KeyframeAnimationOptions = { duration: 750, easing: "cubic-bezier(
 const DISSOLVE: Keyframe[] = [{ opacity: 0 }, { opacity: 1 }];
 const SETTLE: Keyframe[] = [{ scale: 1.12 }, { scale: 1 }];
 
-const WipeImages = ({ images, active, sizes, className = "", directional = false, lazy = false, next = null, effect = "wipe", scrollZoom = false }: Props) => {
+const EXPAND_TIMING: KeyframeAnimationOptions = { duration: 1100, easing: "cubic-bezier(0.77,0,0.175,1)" };
+const expand = (layer: HTMLElement, from?: HTMLElement | null): Keyframe[] => {
+  const box = layer.getBoundingClientRect();
+  const start = from?.getBoundingClientRect();
+  const inset = start
+    ? [start.top - box.top, box.right - start.right, box.bottom - start.bottom, start.left - box.left].map((n) => `${Math.max(0, n)}px`).join(" ")
+    : "50% 50% 50% 50%";
+  return [{ clipPath: `inset(${inset} round 20px)` }, { clipPath: "inset(0px 0px 0px 0px round 0px)" }];
+};
+
+const WipeImages = ({ images, active, sizes, className = "", directional = false, lazy = false, next = null, effect = "wipe", expandFrom, scrollZoom = false }: Props) => {
   const [order, setOrder] = useState(() => [...images.map((_, i) => i).filter((i) => i !== active), active]);
   const [loaded, setLoaded] = useState<number[]>([active]);
   const layers = useRef<(HTMLDivElement | null)[]>([]);
@@ -55,6 +66,11 @@ const WipeImages = ({ images, active, sizes, className = "", directional = false
         image?.animate(SETTLE, { duration: 1600, easing: "cubic-bezier(0.16,1,0.3,1)" });
         return;
       }
+      if (effect === "expand") {
+        layer.animate(expand(layer, expandFrom?.current), EXPAND_TIMING);
+        image?.animate([{ scale: 1.25 }, { scale: 1 }], { duration: 1700, easing: "cubic-bezier(0.16,1,0.3,1)" });
+        return;
+      }
       layer.animate(wipe(back), TIMING);
       image?.animate(slide(back), TIMING);
     };
@@ -72,7 +88,7 @@ const WipeImages = ({ images, active, sizes, className = "", directional = false
       current = false;
       layer.style.visibility = "";
     };
-  }, [active, directional, effect, reduceMotion]);
+  }, [active, directional, effect, expandFrom, reduceMotion]);
 
   return (
     <div className={`relative isolate overflow-hidden ${className}`}>
