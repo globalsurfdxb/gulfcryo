@@ -27,7 +27,7 @@ const Legacy = ({ data }: Props) => {
 
           <Reveal index={2} className="relative">
             <div className="relative aspect-[4/3] overflow-hidden rounded-l-[10px] md:aspect-video lg:ml-auto lg:aspect-auto lg:h-full lg:max-w-[795px]">
-              <ScrollZoomImage src={data.image} alt={data.imageAlt} sizes="(min-width: 1024px) 50vw, 100vw" />
+              <ScrollZoomImage preload src={data.image} alt={data.imageAlt} sizes="(min-width: 1024px) 50vw, 100vw" />
             </div>
           </Reveal>
         </div>

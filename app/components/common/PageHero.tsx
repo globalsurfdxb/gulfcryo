@@ -17,7 +17,7 @@ const PageHero = ({ titleOne, titleTwo, image, imageAlt, titleClassName = "" }: 
         <Reveal>
           <div className="relative isolate flex aspect-[1600/653] min-h-[320px] items-end overflow-hidden rounded-[20px] p-30 md:p-70">
             <div className="absolute inset-0 -z-2">
-              <ScrollZoomImage src={image} alt={imageAlt} sizes="(min-width: 1900px) 1600px, 100vw" />
+              <ScrollZoomImage preload src={image} alt={imageAlt} sizes="(min-width: 1900px) 1600px, 100vw" />
             </div>
             <div aria-hidden="true" className="absolute inset-0 -z-1 bg-[linear-gradient(180deg,rgba(0,0,0,0)_23.2%,#000000_120.37%)]" />
             <SectionTitle as="h1" light titleOne={titleOne} titleTwo={titleTwo} className={titleClassName} />

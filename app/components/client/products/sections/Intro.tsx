@@ -11,7 +11,7 @@ const Intro = ({ data }: { data: IntroData }) => {
         <div className="grid items-center gap-60 [--gap:100px] [--visual:min(714px,37.19vw)] lg:grid-cols-[calc(var(--visual)+var(--gap)-(100vw-100cqw)/2)_minmax(0,1fr)] lg:gap-0 min-[1900px]:[--gap:105px]">
           <Reveal className="relative lg:aspect-auto lg:h-(--visual)">
             <div className="relative aspect-square w-full overflow-hidden rounded-[10px] lg:absolute lg:inset-y-0 lg:left-[calc(-1*(100vw-100cqw)/2)] lg:w-(--visual) lg:rounded-l-none">
-              <ScrollZoomImage src={data.image} alt={data.imageAlt} amount={0.12} sizes="(min-width: 1024px) 714px, 100vw" />
+              <ScrollZoomImage preload src={data.image} alt={data.imageAlt} amount={0.12} sizes="(min-width: 1024px) 714px, 100vw" />
             </div>
           </Reveal>
 

@@ -10,7 +10,7 @@ const Expertise = ({ data }: { data: SolutionExpertise }) => {
         <div className="grid items-center gap-60 lg:grid-cols-[minmax(0,44%)_1fr]">
           <Reveal>
             <div className="relative aspect-[704/591] overflow-hidden rounded-[10px]">
-              <ScrollZoomImage src={data.image} alt={data.imageAlt} sizes="(min-width: 1024px) 44vw, 100vw" />
+              <ScrollZoomImage preload src={data.image} alt={data.imageAlt} sizes="(min-width: 1024px) 44vw, 100vw" />
             </div>
           </Reveal>
 
