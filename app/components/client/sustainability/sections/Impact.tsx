@@ -15,7 +15,6 @@ const BLEED = "calc((100vw - 100cqw) / 2)";
 const Impact = ({ data }: { data: ImpactData }) => {
   const { items } = data;
   const [index, setIndex] = useState(0);
-  const [hovered, setHovered] = useState<number | null>(null);
   const reduceMotion = useReduceMotion();
   const item = items[index];
   const photos = useMemo(() => items.map(({ image, imageAlt }) => ({ src: image, alt: imageAlt })), [items]);
@@ -42,9 +41,11 @@ const Impact = ({ data }: { data: ImpactData }) => {
                       id={`impact-tab-${i}`}
                       aria-selected={active}
                       aria-controls="impact-panel"
+                      onPointerEnter={() => setIndex(i)}
+                      onFocus={() => setIndex(i)}
+                      onMouseDown={(event) => event.preventDefault()}
                       onClick={() => setIndex(i)}
-                      onPointerEnter={() => setHovered(i)}
-                      className={`group flex cursor-pointer items-center gap-[15px] text-left transition-colors duration-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white calm:transition-none ${active ? "text-white" : "text-white/50 hover:text-white"}`}
+                      className={`group flex cursor-default items-center gap-[15px] text-left transition-colors duration-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white calm:transition-none ${active ? "text-white" : "text-white/50 hover:text-white"}`}
                     >
                       <Image src={tab.icon} alt="" aria-hidden="true" width={34} height={34} className={`size-[34px] shrink-0 transition-opacity duration-400 calm:transition-none ${active ? "opacity-100" : "opacity-60 group-hover:opacity-100"}`} />
                       <span className="font-museo-sans-300 text-30 leading-[130%] tracking-[0.012em]">{tab.label}</span>
@@ -65,7 +66,7 @@ const Impact = ({ data }: { data: ImpactData }) => {
 
           <div id="impact-panel" role="tabpanel" aria-labelledby={`impact-tab-${index}`} className="relative flex flex-col justify-end py-140 lg:pl-[40px]">
             <div aria-hidden="true" style={{ right: `calc(-1 * ${BLEED})` }} className="absolute inset-y-0 -z-1 overflow-hidden max-lg:left-[calc(-1*(100vw-100cqw)/2)] lg:left-0">
-              <WipeImages directional lazy next={hovered} images={photos} active={index} sizes="(min-width: 1024px) 56vw, 100vw" className="size-full" />
+              <WipeImages directional lazy images={photos} active={index} sizes="(min-width: 1024px) 56vw, 100vw" className="size-full" />
               <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_50.06%,#000000_111.47%)]" />
             </div>
 
