@@ -29,9 +29,9 @@ const BeforeAfter = ({ before, after, initial = 37.8, className = "" }: Props) =
   useEffect(() => {
     if (!inView) return;
     // one overshoot, then settles exactly on `initial`, no further swings
-    intro.current = animate(INTRO_FROM, reduce ? [initial] : [INTRO_FROM, 24, initial], reduce
+    intro.current = animate(INTRO_FROM, reduce ? [initial] : [INTRO_FROM, 25, initial], reduce
       ? { duration: 0, onUpdate: setPosition }
-      : { duration: 1.4, times: [0, 0.55, 1], ease: [[0.6, 0, 0.35, 1], [0.25, 0.8, 0.3, 1]], onUpdate: setPosition });
+      : { duration: 1.65, times: [0, 0.45, 1], ease: [[0.6, 0, 0.35, 1], [0.35, 0, 0.15, 1]], onUpdate: setPosition });
     return () => intro.current?.stop();
   }, [inView, reduce, initial]);
 
