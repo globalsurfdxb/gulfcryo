@@ -72,6 +72,7 @@ const Journey = ({ data }: Props) => {
             slidesPerView="auto"
             spaceBetween={10}
             breakpoints={{ 1024: { spaceBetween: 30 } }}
+            className="max-lg:overflow-visible!"
           >
             {data.slides.map((slide, i) => (
               <SwiperSlide key={i} className="w-[82vw]! md:w-[62vw]! lg:w-[min(50.68vw,973px)]!">
