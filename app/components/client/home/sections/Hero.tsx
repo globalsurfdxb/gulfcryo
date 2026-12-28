@@ -32,7 +32,7 @@ const Hero = ({ data }: Props) => {
 
       <div className="container relative flex h-full flex-col justify-end pb-140">
         <h1 className="hero-title text-white uppercase mb-50 flex flex-col gap-[7px]">
-          <span data-intro="hero-line" className="inline-flex w-fit">{data.titleLineOne}</span>
+          <span data-intro="hero-line" className="inline-flex w-fit">{data.titleLineOne}</span>{" "}
           <span data-intro="hero-line" className="inline-flex">{data.titleLineTwo}</span>
         </h1>
         <div data-intro="hero-actions" className="flex flex-wrap gap-2.5">
