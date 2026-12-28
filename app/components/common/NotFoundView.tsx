@@ -18,7 +18,7 @@ const NotFoundView = () => (
       </Reveal>
       <SectionTitle as="h1" lightFirst titleOne="Page" titleTwo="Not Found" className="mt-30" />
       <Reveal index={1}>
-        <p className="mt-50 max-w-[640px] text-description text-text-color/60">
+        <p className="mt-30 lg:mt-50 max-w-[640px] text-description text-text-color/60">
           The page you requested has moved or no longer exists. Use the links below to return to the homepage or continue
           to our company overview.
         </p>
