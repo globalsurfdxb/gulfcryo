@@ -1,5 +1,6 @@
 import Reveal from "@/app/components/common/Reveal";
 import CountUp from "@/app/components/common/CountUp";
+import styles from "./StatCards.module.css";
 
 export type StatCard = {
   value: number;
@@ -11,7 +12,7 @@ const StatCards = ({ stats, className = "" }: { stats: StatCard[]; className?: s
   <ul className={`grid grid-cols-2 gap-[2px] lg:grid-cols-4 ${className}`}>
     {stats.map((stat, i) => (
       <li key={stat.label}>
-        <Reveal index={i} className="flex h-[clamp(160px,11.35vw,218px)] min-[1900px]:h-[218px] flex-col justify-between rounded-[10px] bg-primary p-30 text-white transition-colors duration-400 hover:bg-secondary lg:pr-60 min-[1900px]:p-[35px] min-[1900px]:pr-60 calm:transition-none">
+        <Reveal index={i} className={`${styles.card} flex h-[clamp(160px,11.35vw,218px)] min-[1900px]:h-[218px] flex-col justify-between rounded-[10px] bg-primary p-30 text-white lg:pr-60 min-[1900px]:p-[35px] min-[1900px]:pr-60`}>
           <p className="font-museo-sans-300 text-90 leading-none">
             <CountUp value={stat.value} suffix={stat.suffix} />
             <span className="sr-only">
