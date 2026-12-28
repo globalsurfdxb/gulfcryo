@@ -58,7 +58,7 @@ const Delivery = ({ data }: Props) => {
               768: { slidesPerView: 2 },
               1280: { slidesPerView: 3 },
             }}
-            className="mt-50 max-lg:!overflow-visible"
+            className="mt-30 lg:mt-50 max-lg:!overflow-visible"
           >
             {data.partners.map((partner, i) => (
               <SwiperSlide key={`${partner.name}-${i}`} className="flex! h-auto! flex-col">
