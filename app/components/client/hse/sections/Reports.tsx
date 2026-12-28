@@ -11,7 +11,7 @@ const Reports = ({ data }: { data: ReportsData }) => {
   return (
     <section className="py-140">
       <div className="container">
-        <SplitHeader titleOne={data.titleOne} titleTwo={data.titleTwo} lineSpacing="mt-[18px] mb-60" />
+        <SplitHeader titleOne={data.titleOne} titleTwo={data.titleTwo} lineSpacing="my-30 lg:mt-[18px] lg:mb-60" />
 
         <Reveal index={1}>
           <div className="relative overflow-hidden rounded-[20px] bg-white bg-[linear-gradient(250.44deg,rgba(150,179,221,0.1)_24.76%,rgba(54,88,136,0.1)_89.35%)] before:pointer-events-none before:absolute before:inset-0 before:z-1 before:rounded-[inherit] before:p-[3px] before:bg-[linear-gradient(180deg,rgba(54,88,136,0.1)_0%,rgba(197,221,255,0.1)_100%)] before:[mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)]">
