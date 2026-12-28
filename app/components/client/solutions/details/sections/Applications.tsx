@@ -188,9 +188,9 @@ const Applications = ({ data }: { data: SolutionApplications }) => {
                     {item.gases.map((gas) => (
                       <li
                         key={gas}
-                        className="flex items-center rounded-full bg-white/15 px-20 py-[6px] text-24 leading-[1.3] tracking-[0.015em] text-white/80 min-[1900px]:h-[44px] min-[1900px]:py-0"
+                        className="flex h-[calc(1lh+12px)] items-center rounded-full bg-white/15 px-20 text-24 leading-[1.3] tracking-[0.015em] text-white/80 min-[1900px]:h-[44px]"
                       >
-                        {gas}
+                        <span className="text-trim">{gas}</span>
                       </li>
                     ))}
                   </motion.ul>
