@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { SITE_NAME, SITE_URL, robots } from "@/app/lib/seo";
 import LenisProvider from "@/app/components/providers/LenisProvider";
 import Header from "@/app/components/common/Header";
 import Footer from "@/app/components/common/Footer";
@@ -9,10 +10,10 @@ import { headerData, footerData } from "@/app/components/common/data";
 
 // shared by the / and /v2 root layouts
 export const siteMetadata: Metadata = {
-  title: "Gulf Cryo",
-  description: "Gulf Cryo",
-  // staging only: noindex (+ header in next.config.ts), remove at launch
-  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
+  description: "Gulf Cryo supplies industrial, medical and specialty gases across the Middle East.",
+  robots,
 };
 
 export const siteViewport: Viewport = {
