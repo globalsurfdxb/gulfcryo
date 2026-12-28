@@ -15,13 +15,14 @@ const BLEED = "calc((100vw - 100cqw) / 2)";
 const Impact = ({ data }: { data: ImpactData }) => {
   const { items } = data;
   const [index, setIndex] = useState(0);
+  const [armed, setArmed] = useState(false);
   const reduceMotion = useReduceMotion();
   const item = items[index];
   const photos = useMemo(() => items.map(({ image, imageAlt }) => ({ src: image, alt: imageAlt })), [items]);
   const swap = reduceMotion ? {} : { variants: LINES, initial: "hidden", animate: "shown", exit: "gone" };
 
   return (
-    <section className="relative isolate overflow-hidden text-white">
+    <section onPointerEnter={() => setArmed(true)} className="relative isolate overflow-hidden text-white">
       <Image src={data.background} alt="" aria-hidden="true" fill sizes="100vw" className="-z-3 object-cover" />
 
       <div className="container [container-type:inline-size]">
@@ -66,7 +67,7 @@ const Impact = ({ data }: { data: ImpactData }) => {
 
           <div id="impact-panel" role="tabpanel" aria-labelledby={`impact-tab-${index}`} className="relative flex flex-col justify-end py-140 lg:pl-[40px]">
             <div aria-hidden="true" style={{ right: `calc(-1 * ${BLEED})` }} className="absolute inset-y-0 -z-1 overflow-hidden max-lg:left-[calc(-1*(100vw-100cqw)/2)] lg:left-0">
-              <WipeImages directional lazy images={photos} active={index} sizes="(min-width: 1024px) 56vw, 100vw" className="size-full" />
+              <WipeImages directional lazy={!armed} images={photos} active={index} sizes="(min-width: 1024px) 56vw, 100vw" className="size-full" />
               <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_50.06%,#000000_111.47%)]" />
             </div>
 
