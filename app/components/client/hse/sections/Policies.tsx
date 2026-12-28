@@ -34,8 +34,21 @@ const Policies = ({ data }: { data: PoliciesData }) => {
   return (
     <section className="pt-140">
       <div className="container">
-        <div className="grid gap-60 lg:grid-cols-[minmax(0,753fr)_minmax(0,802fr)] lg:items-start lg:gap-x-40 min-[1900px]:gap-x-[48px]">
-          <Reveal>
+        <div className="grid gap-50 lg:grid-cols-[minmax(0,753fr)_minmax(0,802fr)] lg:items-start lg:gap-x-40 min-[1900px]:gap-x-[48px]">
+          <div className="lg:pt-50 min-[1900px]:pt-[52px]">
+            <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
+            <Reveal index={1}>
+              <div className="mt-30 flex flex-col gap-30">
+                {data.paragraphs.map((text) => (
+                  <p key={text} className="text-description text-text-color/60">
+                    {text}
+                  </p>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+
+          <Reveal className="lg:order-first">
             <div className="rounded-[20px] bg-cream-background p-20 md:p-30">
               <div className="flex items-center justify-between gap-20">
                 <h3 className="font-museo-sans-500 text-30 leading-[1.3] tracking-[0.012em] text-text-color uppercase">{data.listTitle}</h3>
@@ -115,7 +128,7 @@ const Policies = ({ data }: { data: PoliciesData }) => {
                                   dir={doc.lang === "ar" ? "rtl" : undefined}
                                   className={`${doc.lang === "ar" ? "font-['Geeza_Pro','Noto_Sans_Arabic','Segoe_UI',Tahoma,sans-serif]" : ""} inline-flex h-[40px] items-center rounded-full bg-[#7DAEF21C] px-20 text-24 leading-none text-white transition-colors duration-300 hover:bg-secondary hover:text-white/60 focus-visible:bg-secondary focus-visible:text-white/60 calm:transition-none 3xl:h-[49px]`}
                                 >
-                                  {doc.label}
+                                  <span className={doc.lang === "ar" ? "" : "text-trim"}>{doc.label}</span>
                                 </a>
                               ))}
                             </div>
@@ -128,19 +141,6 @@ const Policies = ({ data }: { data: PoliciesData }) => {
               </div>
             </div>
           </Reveal>
-
-          <div className="lg:pt-50 min-[1900px]:pt-[52px]">
-            <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
-            <Reveal index={1}>
-              <div className="mt-30 flex flex-col gap-30">
-                {data.paragraphs.map((text) => (
-                  <p key={text} className="text-description text-text-color/60">
-                    {text}
-                  </p>
-                ))}
-              </div>
-            </Reveal>
-          </div>
         </div>
       </div>
     </section>

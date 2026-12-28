@@ -27,19 +27,21 @@ const Family = ({ data }: { data: FamilyData }) => {
 
   return (
     <section className="overflow-x-clip py-140">
-      <div className="container flex flex-col gap-60 lg:flex-row lg:items-center lg:justify-between lg:gap-30">
-        <div className="lg:shrink-0">
-          <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
-          <Reveal index={1}>
-            <p className="mt-30 whitespace-pre-line text-description-3 text-text-color/60">{data.description}</p>
-          </Reveal>
-          <Reveal index={2}>
+      <div className="container flex flex-col gap-50 lg:flex-row lg:items-center lg:justify-between lg:gap-30">
+        <div className="max-lg:contents lg:shrink-0">
+          <div>
+            <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
+            <Reveal index={1}>
+              <p className="mt-30 whitespace-pre-line text-description-3 text-text-color/60">{data.description}</p>
+            </Reveal>
+          </div>
+          <Reveal index={2} className="max-lg:order-1">
             <a
               href={data.video || undefined}
               target={data.video ? "_blank" : undefined}
               rel={data.video ? "noopener noreferrer" : undefined}
               aria-disabled={!data.video}
-              className="group mt-40 inline-flex cursor-pointer items-center gap-20 font-museo-sans-500 text-18 uppercase leading-none text-text-color"
+              className="group inline-flex lg:mt-40 cursor-pointer items-center gap-20 font-museo-sans-500 text-18 uppercase leading-none text-text-color"
             >
               {data.videoLabel}
               <span className="relative flex size-[60px] items-center justify-center">

@@ -21,13 +21,13 @@ const Row = ({ members, start, activeIndex, onActivate }: RowProps) => {
   const revealed = useInView(ref, { once: true, margin: REVEAL_MARGIN });
 
   return (
-    <div ref={ref} className="grid gap-x-[9px] xl:grid-cols-4 max-xl:snap-x max-xl:snap-mandatory max-xl:auto-cols-[83%] max-xl:grid-flow-col max-xl:overflow-x-auto max-xl:scrollbar-hide max-sm:-mx-[16px] max-sm:scroll-px-[16px] max-sm:px-[16px] sm:max-xl:auto-cols-[45%] lg:max-xl:auto-cols-[30%]">
+    <div ref={ref} className="grid grid-cols-4 gap-x-[9px]">
       {members.map((member, j) => {
         const i = start + j;
         return (
           <motion.div
             key={`${member.name}-${i}`}
-            className="origin-bottom max-xl:snap-start pt-[11.98%]"
+            className="origin-bottom pt-[11.98%]"
             initial={TEAM_HIDDEN}
             animate={revealed ? TEAM_SHOWN : undefined}
             transition={revealTransition(j)}
@@ -45,7 +45,7 @@ const TeamGrid = ({ members }: { members: TeamMember[] }) => {
   const rows = Array.from({ length: Math.ceil(members.length / PER_ROW) }, (_, r) => members.slice(r * PER_ROW, (r + 1) * PER_ROW));
 
   return (
-    <div className="mt-40">
+    <div className="mt-40 max-xl:hidden">
       {rows.map((row, r) => (
         <Fragment key={r}>
           {r > 0 && <hr className="my-70 border-[#1C1C1C1A]" />}

@@ -53,7 +53,7 @@ const Journey = ({ data }: Props) => {
           </Reveal>
         </div>
 
-        <div ref={sliderRef} className="mt-70 mr-[calc(50%-50vw)]">
+        <div ref={sliderRef} className="mt-50 lg:mt-70 mr-[calc(50%-50vw)]">
           <Swiper
             onSwiper={(s) => {
               setSwiper(s);
@@ -70,7 +70,9 @@ const Journey = ({ data }: Props) => {
             grabCursor
             speed={800}
             slidesPerView="auto"
-            spaceBetween={30}
+            spaceBetween={10}
+            breakpoints={{ 1024: { spaceBetween: 30 } }}
+            className="max-lg:overflow-visible!"
           >
             {data.slides.map((slide, i) => (
               <SwiperSlide key={i} className="w-[82vw]! md:w-[62vw]! lg:w-[min(50.68vw,973px)]!">

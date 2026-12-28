@@ -27,7 +27,7 @@ const Excellence = ({ data }: { data: ExcellenceData }) => {
           </Reveal>
         </div>
 
-        <Reveal index={2} className="mt-70">
+        <Reveal index={2} className="mt-50 lg:mt-70">
           <Swiper
             onSwiper={(s) => {
               setSwiper(s);
@@ -40,9 +40,9 @@ const Excellence = ({ data }: { data: ExcellenceData }) => {
             grabCursor
             speed={800}
             slidesPerView={1.15}
-            spaceBetween={20}
+            spaceBetween={10}
             breakpoints={{
-              768: { slidesPerView: 1.6, spaceBetween: 40 },
+              768: { slidesPerView: 1.6, spaceBetween: 20 },
               1024: { slidesPerView: 2.1, spaceBetween: 60 },
               1440: { slidesPerView: 2.35, spaceBetween: 70 },
             }}

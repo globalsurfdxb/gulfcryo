@@ -9,14 +9,14 @@ import { TEAM_HIDDEN, TEAM_SHOWN } from "./reveal";
 import TeamCard from "./TeamCard";
 import type { TeamMember } from "./types";
 
-const TeamSlider = ({ members }: { members: TeamMember[] }) => {
+const TeamSlider = ({ members, className = "" }: { members: TeamMember[]; className?: string }) => {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const ref = useRef<HTMLDivElement>(null);
   const revealed = useInView(ref, { once: true, margin: REVEAL_MARGIN });
 
   return (
-    <div ref={ref} className="mt-40">
+    <div ref={ref} className={`mt-40 ${className}`}>
       <Swiper
         grabCursor
         speed={800}
@@ -28,7 +28,7 @@ const TeamSlider = ({ members }: { members: TeamMember[] }) => {
           1024: { slidesPerView: 3.3 },
           1280: { slidesPerView: 4 },
         }}
-        className="overflow-x-clip! overflow-y-visible! max-md:overflow-visible!"
+        className="overflow-x-clip! overflow-y-visible! max-lg:overflow-visible!"
       >
         {members.map((member, i) => (
           <SwiperSlide key={`${member.name}-${i}`}>

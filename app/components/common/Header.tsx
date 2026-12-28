@@ -371,14 +371,14 @@ const Header = ({ data }: Props) => {
               {...pressHandlers}
               className={`relative hidden h-10 3xl:h-12.5 items-center rounded-full border border-primary bg-primary px-20 min-[1900px]:px-5.5 text-16 font-museo-sans-500 leading-[110.00000000000001%] uppercase text-white before:bg-cream-background hover:text-primary focus-visible:text-primary md:flex ${BUTTON_FX}`}
             >
-              {data.buttons.quote.label}
+              <span className="text-trim">{data.buttons.quote.label}</span>
             </Link>
             <Link
               href={data.buttons.profile.href}
               {...pressHandlers}
               className={`relative hidden h-10 3xl:h-12.5 items-center rounded-full border border-secondary px-20 min-[1900px]:px-5.5 text-16 font-museo-sans-500 leading-[110.00000000000001%] uppercase text-[#5C5C5C] before:bg-secondary hover:text-white focus-visible:text-white md:flex ${BUTTON_FX}`}
             >
-              {data.buttons.profile.label}
+              <span className="text-trim">{data.buttons.profile.label}</span>
             </Link>
 
             {/* below 2xl the hamburger replaces the main nav; bars fold into an X when open */}
@@ -544,7 +544,7 @@ const Header = ({ data }: Props) => {
                             {...pressHandlers}
                             className={`relative flex h-10 items-center rounded-full border border-primary bg-primary px-20 text-14 font-museo-sans-500 uppercase text-white before:bg-cream-background hover:text-primary focus-visible:text-primary ${BUTTON_FX}`}
                           >
-                            {data.buttons.quote.label}
+                            <span className="text-trim">{data.buttons.quote.label}</span>
                           </Link>
                           <Link
                             href={data.buttons.profile.href}
@@ -552,7 +552,7 @@ const Header = ({ data }: Props) => {
                             {...pressHandlers}
                             className={`relative flex h-10 items-center rounded-full border border-secondary px-20 text-14 font-museo-sans-500 uppercase text-[#5C5C5C] before:bg-secondary hover:text-white focus-visible:text-white ${BUTTON_FX}`}
                           >
-                            {data.buttons.profile.label}
+                            <span className="text-trim">{data.buttons.profile.label}</span>
                           </Link>
                         </motion.div>
 

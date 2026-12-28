@@ -24,7 +24,7 @@ const NetworkStrip = ({ images }: { images: NetworkData["images"] }) => {
   const run = [...images, ...images];
 
   return (
-    <div ref={ref} className="mt-60">
+    <div ref={ref} className="mt-50 lg:mt-60">
       <motion.div
         initial="hidden"
         animate={inView || reduceMotion ? "shown" : "hidden"}
@@ -33,7 +33,7 @@ const NetworkStrip = ({ images }: { images: NetworkData["images"] }) => {
         {[0, 1].map((copy) => (
           <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0">
             {run.map((image, i) => (
-              <li key={`${image.src}-${i}`} className={`shrink-0 pr-30 min-[1900px]:pr-[28px] ${i % 2 === 1 ? "pt-50 min-[1900px]:pt-[54px]" : "pb-50 min-[1900px]:pb-[54px]"}`}>
+              <li key={`${image.src}-${i}`} className={`shrink-0 pr-2.5 lg:pr-30 min-[1900px]:pr-[28px] ${i % 2 === 1 ? "pt-50 min-[1900px]:pt-[54px]" : "pb-50 min-[1900px]:pb-[54px]"}`}>
                 <motion.div variants={PHOTO} custom={copy === 0 ? i : LAST_STEP} className="relative aspect-[413/441] w-[clamp(220px,21.75vw,413px)] overflow-hidden rounded-[20px]">
                   <Image src={image.src} alt={copy === 0 && i < images.length ? image.alt : ""} fill sizes="(min-width: 1900px) 413px, 22vw" className="object-cover" />
                 </motion.div>

@@ -82,7 +82,7 @@ const SinceYears = ({ data }: Props) => {
           </Reveal>
         </div>
 
-        <Reveal index={2} className="mt-80">
+        <Reveal index={2} className="mt-50 lg:mt-80">
           <div className="relative mr-[calc(50%-50vw)] [clip-path:inset(-20px_0_-20px_-6px)]">
             <span aria-hidden="true" className="absolute right-0 bottom-4 left-0 h-px bg-white" />
             {/* fixed height so the line never moves while labels resize */}
@@ -128,7 +128,7 @@ const SinceYears = ({ data }: Props) => {
           </div>
         </Reveal>
 
-        <Reveal index={3} className="mt-60">
+        <Reveal index={3} className="mt-50 lg:mt-60">
           <Swiper
             onSwiper={setSwiper}
             onSlideChange={onSlideChange}
@@ -137,13 +137,14 @@ const SinceYears = ({ data }: Props) => {
             loopPreventsSliding={false}
             speed={800}
             slidesPerView={1}
-            spaceBetween={30}
+            spaceBetween={10}
+            breakpoints={{ 1024: { spaceBetween: 30 } }}
             grabCursor
           >
             {data.milestones.map((milestone) => (
               <SwiperSlide key={milestone.year}>
                 <div className="grid gap-30 lg:grid-cols-[minmax(0,922fr)_minmax(0,648fr)] lg:items-center">
-                  <div className="relative aspect-922/476 overflow-hidden rounded-[10px]">
+                  <div className="relative aspect-3/2 overflow-hidden md:aspect-922/476 rounded-[10px]">
                     <Image src={milestone.image} alt={milestone.imageAlt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
                   </div>
                   <div className="rounded-[10px] border border-white/20 bg-[linear-gradient(90deg,rgba(255,255,255,0.1)_0%,rgba(255,255,255,0.02)_100%)] px-40 py-40 lg:max-w-[588px]">

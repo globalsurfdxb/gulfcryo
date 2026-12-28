@@ -21,7 +21,8 @@ const TeamSection = ({ data, layout = "slider", className = "py-140" }: Props) =
             <Reveal>
               <h3 className="text-subtitle uppercase text-text-color">{group.title}</h3>
             </Reveal>
-            {layout === "grid" ? <TeamGrid members={group.members} /> : <TeamSlider members={group.members} />}
+            <TeamSlider members={group.members} className={layout === "grid" ? "xl:hidden" : ""} />
+            {layout === "grid" && <TeamGrid members={group.members} />}
           </div>
         ))}
       </div>

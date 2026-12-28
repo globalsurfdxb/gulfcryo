@@ -13,7 +13,7 @@ const Legacy = ({ data }: Props) => {
   return (
     <section className="pt-page">
       <div className="container">
-        <div className="grid gap-60 lg:mr-[calc(50%-50vw)] lg:grid-cols-[minmax(0,0.95fr)_1fr] lg:gap-x-140 3xl::gap-x-200">
+        <div className="grid gap-50 lg:mr-[calc(50%-50vw)] lg:grid-cols-[minmax(0,0.95fr)_1fr] lg:gap-x-140 3xl::gap-x-200">
           <div>
             <SectionTitle as="h1" titleOne={data.titleOne} titleTwo={data.titleTwo} />
             <Reveal index={1}>
@@ -28,7 +28,7 @@ const Legacy = ({ data }: Props) => {
 
           <div className="relative 2xl:mt-[7px]">
             <ClipReveal to="left" round="10px 0px 0px 10px" delay={0.1} className="relative aspect-[4/3] overflow-hidden rounded-l-[10px] md:aspect-video lg:ml-auto lg:aspect-auto lg:h-full lg:max-w-[795px]">
-              <ScrollZoomImage preload src={data.image} alt={data.imageAlt} sizes="(min-width: 1024px) 50vw, 100vw" />
+              <ScrollZoomImage preload src={data.image} alt={data.imageAlt} sizes="(min-width: 1024px) 50vw, 100vw" className="max-lg:[&_img]:object-top max-lg:[&>div]:origin-top" />
             </ClipReveal>
           </div>
         </div>

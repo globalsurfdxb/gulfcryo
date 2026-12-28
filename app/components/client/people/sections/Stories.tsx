@@ -79,7 +79,9 @@ const Stories = ({ data }: { data: StoriesData }) => {
             grabCursor
             speed={800}
             slidesPerView="auto"
-            spaceBetween={20}
+            spaceBetween={10}
+            breakpoints={{ 1024: { spaceBetween: 20 } }}
+            className="max-lg:overflow-visible!"
           >
             {data.items.map(({ shade = [31.78, 114.45], ...item }, i) => (
               <SwiperSlide key={item.name} className="w-[85vw]! md:w-[46vw]! xl:w-[min(28.28vw,543px)]!">

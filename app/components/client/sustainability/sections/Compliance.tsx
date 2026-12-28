@@ -39,7 +39,7 @@ const Compliance = ({ data }: { data: ComplianceData }) => {
           </Reveal>
         </div>
 
-        <Reveal index={2} className="mt-60 mr-[calc(50%-50vw)]">
+        <Reveal index={2} className="mt-50 lg:mt-60 mr-[calc(50%-50vw)]">
           <Swiper
             onSwiper={(s) => {
               setSwiper(s);
@@ -54,12 +54,13 @@ const Compliance = ({ data }: { data: ComplianceData }) => {
             grabCursor
             speed={800}
             slidesPerView="auto"
-            spaceBetween={20}
+            spaceBetween={10}
             breakpoints={{
-              768: { spaceBetween: 40 },
+              768: { spaceBetween: 20 },
               1024: { spaceBetween: 60 },
               1440: { spaceBetween: 70 },
             }}
+            className="max-lg:overflow-visible!"
           >
             {data.items.map((item) => (
               <SwiperSlide key={item.title} className="w-[80vw]! md:w-[44vw]! lg:w-[min(30.2vw,580px)]!">

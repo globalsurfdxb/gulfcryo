@@ -30,10 +30,10 @@ const ShareArticle = ({ title }: Props) => {
     <button
       type="button"
       onClick={share}
-      className="group inline-flex cursor-pointer items-center gap-6 outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+      className="group inline-flex cursor-pointer items-center gap-3 lg:gap-6 outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
     >
-      <Image src="/assets/icons/share.svg" alt="" width={40} height={45} className="h-[45px] w-10 transition-transform duration-500 group-hover:scale-110 calm:transition-none" />
-      <span className="text-subtitle text-text-color/70 transition-colors duration-500 group-hover:text-primary group-focus-visible:text-primary calm:transition-none" aria-live="polite">
+      <Image src="/assets/icons/share.svg" alt="" width={40} height={45} className="h-[27px] w-6 lg:h-[45px] lg:w-10 transition-transform duration-500 group-hover:scale-110 calm:transition-none" />
+      <span className="text-subtitle max-lg:text-[18px] text-text-color/70 transition-colors duration-500 group-hover:text-primary group-focus-visible:text-primary calm:transition-none" aria-live="polite">
         {copied ? "Link Copied" : "Share Article"}
       </span>
     </button>

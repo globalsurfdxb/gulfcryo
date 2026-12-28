@@ -15,7 +15,7 @@ const Presence = ({ data }: { data: PresenceData }) => (
       <dl className="mt-100 flex flex-col gap-40 sm:flex-row sm:justify-between sm:gap-30">
         {data.stats.map((stat, i) => (
           <Reveal key={stat.label} index={i + 2} className="flex flex-col-reverse">
-            <dt className="mt-20 text-subtitle text-white">{stat.label}</dt>
+            <dt className="mt-1 lg:mt-20 text-subtitle text-white">{stat.label}</dt>
             <dd className="font-museo-sans-300 text-90 leading-[1.2] text-white">
               <CountUp value={stat.value} suffix={stat.suffix} />
               <span className="sr-only">

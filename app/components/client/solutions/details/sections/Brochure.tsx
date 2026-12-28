@@ -9,7 +9,7 @@ const Brochure = ({ data }: { data: SolutionBrochure }) => {
   return (
     <section className="bg-cream-background py-140">
       <div className="container">
-        <div className="grid items-center gap-60 lg:grid-cols-[minmax(0,642fr)_minmax(0,847fr)] lg:gap-x-[110px] min-[1900px]:gap-x-[111px]">
+        <div className="grid items-center gap-50 lg:grid-cols-[minmax(0,642fr)_minmax(0,847fr)] lg:gap-x-[110px] min-[1900px]:gap-x-[111px]">
           <ClipReveal className="relative aspect-[642/384] w-full overflow-hidden rounded-[10px]">
             <Image src={data.image} alt={data.imageAlt} fill sizes="(min-width: 1900px) 642px, (min-width: 1024px) 40vw, 100vw" className="object-cover" />
           </ClipReveal>

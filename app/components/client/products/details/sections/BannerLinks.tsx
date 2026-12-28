@@ -35,7 +35,7 @@ const BannerLinks = ({ links }: Pick<BannerData, "links">) => {
               href={link.href}
               className="flex h-[44px] items-center rounded-full bg-[#FFFFFF1C] px-20 text-description-3 leading-none text-white backdrop-blur-sm transition-colors duration-300 hover:bg-white/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              {link.label}
+              <span className="text-trim">{link.label}</span>
             </Link>
           </motion.li>
         ))}
