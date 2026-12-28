@@ -168,6 +168,7 @@ export const whyUsData = {
     {
       title: "Pioneering Effect",
       icon: `${whyUsPath}/icons/1.svg`,
+      iconActive: `${whyUsPath}/icons/1-active.svg`,
       image: `${whyUsPath}/1.jpg`,
       imageAlt: "Industrial plant towers rising above the trees",
       text: "The region’s first industrial gas business, setting the pace for the industry since 1953.",
@@ -175,6 +176,7 @@ export const whyUsData = {
     {
       title: "Organizational Excellence",
       icon: `${whyUsPath}/icons/2.svg`,
+      iconActive: `${whyUsPath}/icons/2-active.svg`,
       image: `${whyUsPath}/2.jpg`,
       imageAlt: "Engineer working at a laboratory workstation",
       text: "Clear processes and accountable teams that keep every operation running to the highest standard.",
@@ -182,6 +184,7 @@ export const whyUsData = {
     {
       title: "Fact Sheet",
       icon: `${whyUsPath}/icons/3.svg`,
+      iconActive: `${whyUsPath}/icons/3-active.svg`,
       image: `${whyUsPath}/3.jpg`,
       imageAlt: "Industrial storage silos under a blue sky",
       text: "Production, storage, and distribution capacity built to serve customers across the region.",
@@ -189,6 +192,7 @@ export const whyUsData = {
     {
       title: "Actionable to Deliverable",
       icon: `${whyUsPath}/icons/4.svg`,
+      iconActive: `${whyUsPath}/icons/4-active.svg`,
       image: `${whyUsPath}/4.jpg`,
       imageAlt: "Stacked red pipeline sections",
       text: "With the largest merchant air separation capacity and a robust pipeline network, our regional reach is unmatched.",
@@ -196,6 +200,7 @@ export const whyUsData = {
     {
       title: "Network Capabilities",
       icon: `${whyUsPath}/icons/5.svg`,
+      iconActive: `${whyUsPath}/icons/5-active.svg`,
       image: `${whyUsPath}/5.jpg`,
       imageAlt: "City skyline beyond a green park",
       text: "A connected network of plants, depots, and fleets delivering reliably across every market we serve.",
@@ -203,6 +208,7 @@ export const whyUsData = {
     {
       title: "Product Perfection",
       icon: `${whyUsPath}/icons/6.svg`,
+      iconActive: `${whyUsPath}/icons/6-active.svg`,
       image: `${whyUsPath}/6.jpg`,
       imageAlt: "Stainless steel process equipment",
       text: "Gases produced and tested to exacting purity standards for industrial and medical use.",
@@ -210,6 +216,7 @@ export const whyUsData = {
     {
       title: "Workforce Excellence",
       icon: `${whyUsPath}/icons/7.svg`,
+      iconActive: `${whyUsPath}/icons/7-active.svg`,
       image: `${whyUsPath}/7.jpg`,
       imageAlt: "Scientist wearing safety glasses",
       text: "Skilled, safety-first people who bring expertise and care to every customer.",
@@ -217,6 +224,7 @@ export const whyUsData = {
     {
       title: "Growth Potential & Goals",
       icon: `${whyUsPath}/icons/8.svg`,
+      iconActive: `${whyUsPath}/icons/8-active.svg`,
       image: `${whyUsPath}/8.jpg`,
       imageAlt: "Wind turbines on a green hillside",
       text: "Investing in hydrogen, CO₂, and cleaner technologies to lead the region’s energy transition.",
