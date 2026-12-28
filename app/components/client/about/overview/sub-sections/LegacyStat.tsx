@@ -23,7 +23,7 @@ const LegacyStat = ({ stat, index }: Props) => {
         </p>
         <div>
           <h2 className="text-subtitle text-text-color">{stat.title}</h2>
-          <p className="mt-20 font-museo-sans-100 text-24 leading-[130%] text-text-color/60 max-w-[23ch]">{stat.text}</p>
+          <p className="mt-1.5 lg:mt-20 font-museo-sans-100 text-24 leading-[130%] text-text-color/60 max-w-[23ch]">{stat.text}</p>
         </div>
       </Reveal>
     </li>
