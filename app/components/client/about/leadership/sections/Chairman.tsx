@@ -78,13 +78,17 @@ const Chairman = ({ data }: Props) => {
               sizes="(min-width: 1920px) 763px, (min-width: 1024px) 40vw, 100vw"
               className="object-cover object-left-top"
             />
-            <div className="absolute inset-x-0 top-[85.44%] bottom-0 backdrop-blur-[15px] [mask-image:linear-gradient(180deg,transparent,#000_57.28%)]" />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(243,243,243,0)_48%,#F3F3F3_100%)]" />
-            <div className="absolute inset-x-20 bottom-0 md:right-auto md:left-[54%]">
-              <p className="font-museo-sans-700 text-32 leading-[1.1875] uppercase text-text-color">{data.name}</p>
-              <p className="mt-1 text-description-3 md:whitespace-nowrap text-text-color">{data.role}</p>
-            </div>
           </Reveal>
+          <div className="absolute inset-x-0 top-[85.44%] bottom-0 backdrop-blur-[15px] [mask-image:linear-gradient(180deg,transparent,#000_57.28%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(243,243,243,0)_48%,#F3F3F3_100%)]" />
+          <div className="absolute inset-x-20 bottom-0 md:right-auto md:left-[54%]">
+            <Reveal show>
+              <p className="font-museo-sans-700 text-32 leading-[1.1875] uppercase text-text-color">{data.name}</p>
+            </Reveal>
+            <Reveal show index={1}>
+              <p className="mt-1 text-description-3 md:whitespace-nowrap text-text-color">{data.role}</p>
+            </Reveal>
+          </div>
         </div>
 
         <SectionTitle as="h1" lightFirst titleOne={data.titleOne} titleTwo={data.titleTwo} />
