@@ -26,7 +26,7 @@ const Impact = ({ data }: { data: ImpactData }) => {
       <Image src={data.background} alt="" aria-hidden="true" fill sizes="100vw" className="-z-3 object-cover" />
 
       <div className="container [container-type:inline-size]">
-        <div className="grid lg:min-h-[885px] lg:grid-cols-[minmax(0,684fr)_minmax(0,916fr)]">
+        <div className="grid lg:min-h-[calc(318px+29.84vw)] min-[1900px]:min-h-[885px] lg:grid-cols-[minmax(0,684fr)_minmax(0,916fr)]">
           <div className="relative flex flex-col justify-between gap-80 py-140 lg:pr-60">
             <div aria-hidden="true" style={{ left: `calc(-1 * ${BLEED})` }} className="absolute inset-y-0 right-0 -z-1 bg-[#1C1C1CCC] lg:border-r lg:border-white/30 max-lg:right-[calc(-1*(100vw-100cqw)/2)]" />
             <SectionTitle light lightFirst titleOne={data.titleOne} titleTwo={data.titleTwo} className="md:flex-row md:flex-wrap md:items-baseline md:gap-x-2" />
