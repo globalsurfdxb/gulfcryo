@@ -27,10 +27,11 @@ const Services = ({ data }: { data: SolutionServices }) => {
                       <button
                         type="button"
                         aria-pressed={active}
+                        onMouseDown={(event) => event.preventDefault()}
                         onClick={() => setIndex(i)}
                         onMouseEnter={() => setIndex(i)}
                         onFocus={() => setIndex(i)}
-                        className="group flex w-full cursor-pointer items-center justify-between gap-20 pt-30 pb-[26px] text-left group-first/item:pt-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                        className="group flex w-full cursor-default items-center justify-between gap-20 pt-30 pb-[26px] text-left group-first/item:pt-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                       >
                         <span className="font-museo-sans-300 text-30 leading-[130%] tracking-[0.012em] text-text-color">{service.title}</span>
                         <Image
