@@ -13,6 +13,31 @@ import type { PlantsData } from "../types";
 const OVERLAY =
   "bg-[linear-gradient(0deg,rgba(0,0,0,0)_59.4%,rgba(0,0,0,0.8)_112.62%),linear-gradient(180deg,rgba(0,0,0,0)_63.1%,#000000_100%),linear-gradient(0deg,rgba(28,28,28,0.8),rgba(28,28,28,0.8))]";
 
+const OUT = [0.16, 1, 0.3, 1] as const;
+const IN_OUT = [0.77, 0, 0.175, 1] as const;
+const tabDelay = (i: number) => 0.1 + i * 0.16;
+const TAB_RULE = {
+  hidden: { scaleX: 0 },
+  shown: { scaleX: 1, transition: { duration: 1.4, ease: IN_OUT } },
+};
+const TAB_PHOTO = {
+  hidden: { clipPath: "inset(100% 0% 0% 0% round 20px)", y: 24 },
+  shown: (i: number) => ({
+    clipPath: "inset(0% 0% 0% 0% round 20px)",
+    y: 0,
+    transition: { duration: 0.9, ease: IN_OUT, delay: tabDelay(i) },
+    transitionEnd: { clipPath: "none" },
+  }),
+};
+const TAB_ZOOM = {
+  hidden: { scale: 1.5 },
+  shown: (i: number) => ({ scale: 1, transition: { duration: 1.4, ease: OUT, delay: tabDelay(i) + 0.1 } }),
+};
+const TAB_LINE = {
+  hidden: { y: "110%", opacity: 0 },
+  shown: (delay: number) => ({ y: "0%", opacity: 1, transition: { duration: 0.9, ease: OUT, delay } }),
+};
+
 const PlantText = ({ item, as: Title = "h3" }: { item: PlantsData["items"][number]; as?: "h3" | "div" }) => (
   <>
     <Title className="font-museo-sans-500 text-50 leading-[1.1]">
@@ -42,6 +67,7 @@ const Plants = ({ data }: { data: PlantsData }) => {
   const textIn = useInView(textRef, { once: true, margin: "0px 0px -12% 0px" });
 
   const tabsRef = useRef<HTMLDivElement>(null);
+  const tabsIn = useInView(tabsRef, { once: true, margin: "0px 0px -8% 0px" });
 
   useEffect(() => {
     const list = tabsRef.current;
@@ -86,9 +112,10 @@ const Plants = ({ data }: { data: PlantsData }) => {
           </div>
         </div>
 
-        <Reveal index={2} className="mt-140 min-[1900px]:mt-[150px]">
+        <div className="mt-140 min-[1900px]:mt-[150px]">
           <div ref={tabsRef} role="tablist" aria-label={data.tabsLabel} className="-mx-[16px] overflow-x-auto px-[16px] [scrollbar-width:none] xl:mx-0 xl:overflow-visible xl:px-0">
-            <div className="grid w-max min-w-full grid-cols-[repeat(4,auto)] justify-between gap-x-40 border-b border-white/40">
+            <motion.div initial="hidden" animate={tabsIn ? "shown" : "hidden"} className="relative grid w-max min-w-full grid-cols-[repeat(4,auto)] justify-between gap-x-40 border-b border-transparent">
+              <motion.span aria-hidden="true" variants={TAB_RULE} className="absolute inset-x-0 -bottom-px h-px origin-left bg-white/40" />
               {data.items.map((item, i) => {
                 const selected = i === active;
                 return (
@@ -105,25 +132,31 @@ const Plants = ({ data }: { data: PlantsData }) => {
                     }}
                     className={`group relative flex cursor-pointer items-center gap-20 pb-[calc(var(--space-30)-3px)] text-left transition-opacity duration-300 calm:transition-none ${selected ? "opacity-100" : "opacity-40 hover:opacity-70 focus-visible:opacity-70"}`}
                   >
-                    <span data-photo="" className="relative size-[72px] shrink-0 overflow-hidden rounded-[20px] lg:size-[86px] 3xl:size-[100px]">
-                      <Image src={item.image} alt="" aria-hidden="true" fill sizes="200px" className="object-fill" />
+                    <motion.span data-photo="" custom={i} variants={TAB_PHOTO} className="relative size-[72px] shrink-0 overflow-hidden rounded-[20px] lg:size-[86px] 3xl:size-[100px]">
+                      <motion.span custom={i} variants={TAB_ZOOM} className="absolute inset-0">
+                        <Image src={item.image} alt="" aria-hidden="true" fill sizes="200px" className="object-fill" />
+                      </motion.span>
                       <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_30.34%,rgba(0,0,0,0.5)_100%)]" />
-                    </span>
+                    </motion.span>
                     <span className="whitespace-nowrap text-subtitle text-white">
-                      {item.title}
-                      <br />
-                      {item.tabRegion}
+                      {[item.title, item.tabRegion].map((line, l) => (
+                        <span key={l} className="block overflow-hidden">
+                          <motion.span custom={tabDelay(i) + 0.35 + l * 0.1} variants={TAB_LINE} className="block">
+                            {line}{" "}
+                          </motion.span>
+                        </span>
+                      ))}
                     </span>
                     <span
                       aria-hidden="true"
-                      className={`absolute inset-x-0 -bottom-px z-1 h-[4px] min-[1900px]:-right-[32.65px] origin-left bg-secondary transition-transform duration-500 calm:transition-none ${selected ? "scale-x-100" : "scale-x-0"}`}
+                      className={`absolute inset-x-0 -bottom-px z-1 h-[4px] min-[1900px]:-right-[32.65px] origin-left bg-secondary transition-transform duration-500 calm:transition-none ${selected && tabsIn ? "scale-x-100" : "scale-x-0"}`}
                     />
                   </button>
                 );
               })}
-            </div>
+            </motion.div>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
