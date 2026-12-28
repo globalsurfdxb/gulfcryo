@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useInView } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
@@ -13,12 +13,18 @@ import CommonButton from "@/app/components/common/CommonButton";
 import ArrowIcon from "@/app/components/common/ArrowIcon";
 import FadeImages from "@/app/components/common/FadeImages";
 import Reveal from "@/app/components/common/Reveal";
+import { LINE, LINES } from "@/app/components/common/lineReveal";
 import {
   CARD_HIDDEN,
   CARD_SHOWN,
   REVEAL_MARGIN,
   revealTransition,
 } from "@/app/components/common/cardReveal";
+
+const RULE = {
+  hidden: { scaleX: 0 },
+  shown: { scaleX: 1, transition: { duration: 0.9, ease: [0.65, 0, 0.35, 1] as const } },
+};
 
 type Props = {
   data: typeof sectorsData;
@@ -299,35 +305,33 @@ const SectorsDesktop = ({ data }: Props) => {
             </div>
           </Reveal>
 
-          {/* key remount replays fade */}
-          <motion.div
-            key={active.name}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            aria-live="polite"
-          >
-            <h3 className="text-subtitle-2">{active.name}</h3>
-            {active.tags.length > 0 && (
-              <ul className="mt-50 flex flex-wrap gap-x-[7px] gap-y-[6px] 3xl:mr-[36px]">
-                {active.tags.map((tag) => (
-                  <li key={tag.label}>
-                    <Link
-                      href={tag.href}
-                      className="block cursor-pointer rounded-[10px] border border-transparent bg-[#E9E9E933] px-[9px] py-[3px] text-description-4 max-h-[32px] transform-gpu will-change-transform [transition:transform_700ms_cubic-bezier(0.16,1,0.3,1),background-color_400ms_ease-out,border-color_400ms_ease-out] hover:-translate-y-[2px] hover:border-white/70 hover:bg-white/25 active:translate-y-0 active:[transition-duration:200ms] focus-visible:outline focus-visible:outline-1 focus-visible:outline-white/60"
-                    >
-                      {tag.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-            {active.gases && (
-              <p className="mt-40 border-t border-white/20 pt-40 3xl:mr-[36px] text-subtitle tracking-[-1%]">
-                {active.gases}
-              </p>
-            )}
-          </motion.div>
+          <div aria-live="polite">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div key={active.name} custom={0.05} variants={LINES} initial="hidden" animate="shown" exit="gone">
+                <motion.h3 variants={LINE} className="-mb-[0.15em] pb-[0.15em] text-subtitle-2">{active.name}</motion.h3>
+                {active.tags.length > 0 && (
+                  <ul className="mt-50 flex flex-wrap gap-x-[7px] gap-y-[6px] 3xl:mr-[36px]">
+                    {active.tags.map((tag) => (
+                      <motion.li key={tag.label} variants={LINE}>
+                        <Link
+                          href={tag.href}
+                          className="block cursor-pointer rounded-[10px] border border-transparent bg-[#E9E9E933] px-[9px] py-[3px] text-description-4 max-h-[32px] transform-gpu will-change-transform [transition:transform_700ms_cubic-bezier(0.16,1,0.3,1),background-color_400ms_ease-out,border-color_400ms_ease-out] hover:-translate-y-[2px] hover:border-white/70 hover:bg-white/25 active:translate-y-0 active:[transition-duration:200ms] focus-visible:outline focus-visible:outline-1 focus-visible:outline-white/60"
+                        >
+                          {tag.label}
+                        </Link>
+                      </motion.li>
+                    ))}
+                  </ul>
+                )}
+                {active.gases && (
+                  <div className="relative mt-40 border-t border-transparent pt-40 3xl:mr-[36px]">
+                    <motion.span aria-hidden="true" variants={RULE} className="absolute inset-x-0 -top-px h-px origin-left bg-white/20" />
+                    <motion.p variants={LINE} className="text-subtitle tracking-[-1%]">{active.gases}</motion.p>
+                  </div>
+                )}
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
     </section>
