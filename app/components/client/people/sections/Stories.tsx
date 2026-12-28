@@ -80,7 +80,7 @@ const Stories = ({ data }: { data: StoriesData }) => {
             spaceBetween={20}
           >
             {data.items.map(({ shade = [31.78, 114.45], ...item }, i) => (
-              <SwiperSlide key={item.name} className="w-[85vw]! md:w-[46vw]! lg:w-[min(28.28vw,543px)]!">
+              <SwiperSlide key={item.name} className="w-[85vw]! md:w-[46vw]! xl:w-[min(28.28vw,543px)]!">
                 <motion.div
                   className="origin-bottom"
                   initial={CARD_HIDDEN}
@@ -94,7 +94,7 @@ const Stories = ({ data }: { data: StoriesData }) => {
                       src={item.image}
                       alt={item.name}
                       fill
-                      sizes="(min-width: 1024px) 543px, (min-width: 768px) 46vw, 85vw"
+                      sizes="(min-width: 1280px) 543px, (min-width: 768px) 46vw, 85vw"
                       className="-z-20 object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 calm:transition-none"
                     />
                     <div
@@ -107,7 +107,7 @@ const Stories = ({ data }: { data: StoriesData }) => {
                     <h3 className="font-museo-sans-500 text-30 leading-[1.3] tracking-[0.012em]">{item.name}</h3>
                     <p className="mt-[9px] font-museo-sans-500 text-15 leading-none tracking-[0.02em]">{item.role}</p>
                     <blockquote
-                      className={`relative mt-20 flex min-h-[146px] min-[1900px]:mt-[23px] items-center rounded-[8px] bg-[#EBF4FF30] px-20 py-20 min-[1900px]:h-[146px] min-[1900px]:py-[15px] backdrop-blur-[30px]`}
+                      className={`relative mt-20 flex min-h-[clamp(96px,7.69vw,146px)] min-[1900px]:mt-[23px] items-center rounded-[8px] bg-[#EBF4FF30] px-20 py-20 min-[1900px]:h-[146px] min-[1900px]:py-[15px] backdrop-blur-[30px]`}
                     >
                       <Image src="/assets/images/people/impact/card-border.svg" alt="" aria-hidden="true" fill unoptimized className="pointer-events-none" />
                       <p className="relative text-description tracking-[0.019em] text-white">&quot; {item.quote}&quot;</p>
