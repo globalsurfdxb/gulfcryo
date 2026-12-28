@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, type RefObject } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { chairmanData } from "../data";
@@ -63,8 +63,39 @@ const useFullWidthGap = () => {
   return { figureRef, contentRef };
 };
 
+const STORY_REVEAL = [
+  "[&>*]:translate-y-30 [&>*]:opacity-0 [&>*]:transition-[translate,opacity] [&>*]:delay-(--d,0ms) [&>*]:duration-1000 [&>*]:ease-[cubic-bezier(0.16,1,0.3,1)]",
+  "[&>[data-shown]]:translate-y-0 [&>[data-shown]]:opacity-100",
+  "calm:[&>*]:translate-y-0 calm:[&>*]:opacity-100 calm:[&>*]:transition-none",
+].join(" ");
+
+const useStoryReveal = (contentRef: RefObject<HTMLDivElement | null>) => {
+  useEffect(() => {
+    const items = [...(contentRef.current?.firstElementChild?.children ?? [])] as HTMLElement[];
+    let opening = true;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const start = opening ? 350 : 0;
+        opening = false;
+        entries
+          .filter((entry) => entry.isIntersecting)
+          .forEach(({ target }, i) => {
+            const el = target as HTMLElement;
+            el.style.setProperty("--d", `${start + i * 140}ms`);
+            el.dataset.shown = "";
+            observer.unobserve(el);
+          });
+      },
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    items.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [contentRef]);
+};
+
 const Chairman = ({ data }: Props) => {
   const { figureRef, contentRef } = useFullWidthGap();
+  useStoryReveal(contentRef);
 
   return (
     <section className="overflow-x-clip bg-cream-background pt-page pb-140">
@@ -101,11 +132,9 @@ const Chairman = ({ data }: Props) => {
         </div>
 
         <SectionTitle as="h1" lightFirst titleOne={data.titleOne} titleTwo={data.titleTwo} />
-        <Reveal index={1}>
-          <div ref={contentRef}>
-            <RichText html={data.content} className="mt-50 lg:[&>*]:flow-root" />
-          </div>
-        </Reveal>
+        <div ref={contentRef}>
+          <RichText html={data.content} className={`mt-50 lg:[&>*]:flow-root ${STORY_REVEAL}`} />
+        </div>
       </div>
     </section>
   );
