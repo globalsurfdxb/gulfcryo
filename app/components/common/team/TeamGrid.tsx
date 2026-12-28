@@ -21,13 +21,13 @@ const Row = ({ members, start, activeIndex, onActivate }: RowProps) => {
   const revealed = useInView(ref, { once: true, margin: REVEAL_MARGIN });
 
   return (
-    <div ref={ref} className="grid gap-x-[9px] gap-y-30 sm:grid-cols-2 lg:grid-cols-4">
+    <div ref={ref} className="grid gap-x-[9px] xl:grid-cols-4 max-xl:snap-x max-xl:snap-mandatory max-xl:auto-cols-[83%] max-xl:grid-flow-col max-xl:overflow-x-auto max-xl:scrollbar-hide max-sm:-mx-[16px] max-sm:scroll-px-[16px] max-sm:px-[16px] sm:max-xl:auto-cols-[45%] lg:max-xl:auto-cols-[30%]">
       {members.map((member, j) => {
         const i = start + j;
         return (
           <motion.div
             key={`${member.name}-${i}`}
-            className="origin-bottom pt-[11.98%]"
+            className="origin-bottom max-xl:snap-start pt-[11.98%]"
             initial={TEAM_HIDDEN}
             animate={revealed ? TEAM_SHOWN : undefined}
             transition={revealTransition(j)}
