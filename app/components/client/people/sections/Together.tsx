@@ -52,10 +52,10 @@ const Together = ({ data }: { data: TogetherData }) => {
             );
           })}
 
-          <div className="flex flex-col items-center text-center lg:col-span-5 lg:col-start-3 lg:row-start-3 lg:justify-end">
-            <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} className="items-center" />
+          <div className="flex flex-col lg:col-span-5 lg:col-start-3 lg:row-start-3 lg:items-center lg:justify-end lg:text-center">
+            <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} className="lg:items-center" />
             <Reveal index={1}>
-              <p className="mt-20 max-w-[620px] whitespace-pre-line text-description text-text-color/60">{data.intro}</p>
+              <p className="mt-20 max-w-[620px] text-description lg:whitespace-pre-line text-text-color/60">{data.intro}</p>
             </Reveal>
           </div>
         </div>
