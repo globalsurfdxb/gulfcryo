@@ -53,8 +53,9 @@ const WhyUs = ({ data }: Props) => {
                     aria-selected={active}
                     onPointerEnter={() => setActiveIndex(i)}
                     onFocus={() => setActiveIndex(i)}
+                    onMouseDown={(event) => event.preventDefault()}
                     onClick={() => setActiveIndex(i)}
-                    className={`flex w-full cursor-pointer items-center justify-between gap-30 border-b border-[#1C1C1C4D] ${i === 0 ? "pb-30 3xl:pb-[35px]" : "py-30 3xl:py-[35px]"} text-left transition-colors duration-500 ${active ? "text-text-color" : "text-text-color/60"}`}
+                    className={`flex w-full cursor-default items-center justify-between gap-30 border-b border-[#1C1C1C4D] ${i === 0 ? "pb-30 3xl:pb-[35px]" : "py-30 3xl:py-[35px]"} text-left transition-colors duration-500 ${active ? "text-text-color" : "text-text-color/60"}`}
                   >
                     <span className="text-50 text-trim -tracking-[0.01em] font-museo-sans-100">{item.title}</span>
                     <span aria-hidden="true" className="grid shrink-0 [--h:40px] md:[--h:44px] 3xl:[--h:50px]">
