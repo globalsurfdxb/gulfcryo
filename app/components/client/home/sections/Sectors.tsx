@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useInView } from "motion/react";
@@ -11,6 +11,7 @@ import { sectorsData } from "../data";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import CommonButton from "@/app/components/common/CommonButton";
 import ArrowIcon from "@/app/components/common/ArrowIcon";
+import FadeImages from "@/app/components/common/FadeImages";
 import Reveal from "@/app/components/common/Reveal";
 import {
   CARD_HIDDEN,
@@ -207,20 +208,11 @@ const Sectors = ({ data }: Props) => (
 const SectorsDesktop = ({ data }: Props) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const active = data.sectors[activeIndex];
+  const photos = useMemo(() => data.sectors.map((sector) => sector.image), [data.sectors]);
 
   return (
     <section className="relative isolate hidden overflow-hidden bg-[#132942] xl:block xl:min-h-svh">
-      {data.sectors.map((sector, i) => (
-        <Image
-          key={sector.name}
-          src={sector.image}
-          alt=""
-          fill
-          sizes="100vw"
-          loading={i === 0 ? "eager" : "lazy"}
-          className={`-z-20 object-cover transition-opacity duration-700 ease-out ${i === activeIndex ? "opacity-100" : "opacity-0"}`}
-        />
-      ))}
+      <FadeImages images={photos} active={activeIndex} sizes="100vw" className="absolute inset-0 -z-20" />
 
       <div
         aria-hidden="true"
