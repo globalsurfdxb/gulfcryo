@@ -9,7 +9,7 @@ const Vision = ({ data }: { data: VisionData }) => {
   return (
     <section className="pt-50 lg:pt-140">
       <div className="container">
-        <div className="grid gap-50 lg:grid-cols-[auto_minmax(0,1fr)] lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-60 lg:gap-y-0 lg:pt-30 min-[1900px]:pt-[31px]">
+        <div className="grid gap-50 max-lg:border-b max-lg:border-[#1C1C1C4D] max-lg:pb-140 lg:grid-cols-[auto_minmax(0,1fr)] lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-60 lg:gap-y-0 lg:pt-30 min-[1900px]:pt-[31px]">
           <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} className="lg:col-start-2 lg:row-start-2" />
 
           <Reveal className="flex items-start gap-50 lg:col-start-1 lg:row-span-full lg:self-center">
