@@ -17,7 +17,7 @@ const LegacyStat = ({ stat, index }: Props) => {
 
   return (
     <li ref={ref} className="border-b border-border-color pt-40 pb-50 first:pt-0 last:border-b-0 last:pb-0">
-      <Reveal index={index} className="grid gap-20 md:grid-cols-[minmax(0,0.898fr)_minmax(0,1fr)] md:gap-30">
+      <Reveal index={index} className="grid gap-20 lg:grid-cols-[minmax(0,0.898fr)_minmax(0,1fr)] lg:gap-30">
         <p className="hero-title leading-[100%] text-primary min-[1900px]:leading-[108px]">
           <Figure value={stat.value} play={inView} />
         </p>

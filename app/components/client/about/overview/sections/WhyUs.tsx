@@ -69,7 +69,7 @@ const WhyUs = ({ data }: Props) => {
                     </span>
                   </button>
 
-                  <StackedPanel prefix="why-us" index={i} active={active} image={item.image} imageAlt={item.imageAlt} photoClassName="aspect-4/3 md:aspect-3/2">
+                  <StackedPanel prefix="why-us" index={i} active={active} image={item.image} imageAlt={item.imageAlt} photoClassName="aspect-4/3 md:aspect-video">
                     <p className="mt-20 pb-30 text-description-3 text-text-color/70">{item.text}</p>
                   </StackedPanel>
                 </Reveal>
