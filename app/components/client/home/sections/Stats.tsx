@@ -43,7 +43,7 @@ const Stats = ({ data }: Props) => {
         </Reveal>
 
         <Reveal index={1}>
-          <div className="mt-60 flex justify-center">
+          <div className="mt-30 lg:mt-60 flex justify-center">
             <CommonButton label={data.button.label} href={data.button.href} variant="outline-dark" />
           </div>
         </Reveal>
