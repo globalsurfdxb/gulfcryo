@@ -35,7 +35,7 @@ const expand = (layer: HTMLElement, from?: HTMLElement | null): Keyframe[] => {
   const inset = start
     ? [start.top - box.top, box.right - start.right, box.bottom - start.bottom, start.left - box.left].map((n) => `${Math.max(0, n)}px`).join(" ")
     : "50% 50% 50% 50%";
-  return [{ clipPath: `inset(${inset} round 20px)` }, { clipPath: "inset(0px 0px 0px 0px round 0px)" }];
+  return [{ clipPath: `inset(${inset} round ${from ? getComputedStyle(from).borderRadius : "20px"})` }, { clipPath: "inset(0px 0px 0px 0px round 0px)" }];
 };
 
 const WipeImages = ({ images, active, sizes, className = "", directional = false, lazy = false, next = null, effect = "wipe", expandFrom, scrollZoom = false }: Props) => {

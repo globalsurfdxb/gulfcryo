@@ -132,7 +132,7 @@ const Plants = ({ data }: { data: PlantsData }) => {
                     }}
                     className={`group relative flex cursor-pointer items-center gap-20 pb-[calc(var(--space-30)-3px)] text-left transition-opacity duration-300 calm:transition-none ${selected ? "opacity-100" : "opacity-40 hover:opacity-70 focus-visible:opacity-70"}`}
                   >
-                    <motion.span data-photo="" custom={i} variants={TAB_PHOTO} className="relative size-[72px] shrink-0 overflow-hidden rounded-[20px] lg:size-[86px] 3xl:size-[100px]">
+                    <motion.span data-photo="" custom={i} variants={TAB_PHOTO} className="relative size-[72px] shrink-0 overflow-hidden rounded-[10px] lg:size-[86px] lg:rounded-[20px] 3xl:size-[100px]">
                       <motion.span custom={i} variants={TAB_ZOOM} className="absolute inset-0">
                         <Image src={item.image} alt="" aria-hidden="true" fill sizes="200px" className="object-fill" />
                       </motion.span>
