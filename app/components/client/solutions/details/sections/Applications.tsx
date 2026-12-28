@@ -92,7 +92,7 @@ const Applications = ({ data }: { data: SolutionApplications }) => {
           </Reveal>
         </div>
 
-        <Reveal index={1} className="mt-50">
+        <Reveal index={1} className="mt-30 lg:mt-50">
           <div className="relative flex items-center">
             <div
               role="tablist"
