@@ -67,7 +67,7 @@ const Purpose = ({ data }: Props) => {
                     />
                   </button>
 
-                  <StackedPanel prefix="purpose" index={i} active={active} image={tab.image} imageAlt={tab.imageAlt} photoClassName="mt-20 aspect-1032/680">
+                  <StackedPanel prefix="purpose" index={i} active={active} image={tab.image} imageAlt={tab.imageAlt} photoClassName="mt-20 aspect-1032/680 md:aspect-video">
                     <p className="mt-20 pb-40 text-description-3 text-text-color/70">{tab.text}</p>
                   </StackedPanel>
                 </Reveal>
