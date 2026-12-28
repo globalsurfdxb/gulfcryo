@@ -12,9 +12,11 @@ const QuoteBand = ({ quote, fullWidth = false }: { quote: string; fullWidth?: bo
               <Image src="/assets/icons/quote-white.svg" alt="" width={30} height={28} className="h-auto w-[22px] 3xl:w-[30px]" />
             </span>
           </Reveal>
-          <blockquote className={fullWidth ? "min-w-0 flex-1" : "max-w-[1120px]"}>
-            <ScrollFillText text={quote} className="font-museo-sans-100 text-50 leading-[1.1] tracking-[-0.01em]" />
-          </blockquote>
+          <Reveal index={1} className={fullWidth ? "min-w-0 flex-1" : "max-w-[1120px]"}>
+            <blockquote>
+              <ScrollFillText text={quote} className="font-museo-sans-100 text-50 leading-[1.1] tracking-[-0.01em]" />
+            </blockquote>
+          </Reveal>
         </figure>
       </div>
     </section>
