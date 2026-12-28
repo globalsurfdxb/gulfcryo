@@ -9,6 +9,7 @@ import "swiper/css";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import NavButton from "@/app/components/common/NavButton";
 import Reveal from "@/app/components/common/Reveal";
+import styles from "@/app/components/common/Breathe.module.css";
 import { CARD_HIDDEN, CARD_SHOWN, REVEAL_MARGIN, revealTransition } from "@/app/components/common/cardReveal";
 import type { StoriesData } from "../types";
 
@@ -37,14 +38,15 @@ const Stories = ({ data }: { data: StoriesData }) => {
     <section className="relative isolate overflow-x-clip py-140 text-white">
       <Image src={data.background} alt="" fill sizes="100vw" className="-z-30 object-cover" />
       <div aria-hidden="true" className="absolute inset-0 -z-20 bg-[#1C1C1CCC]" />
-      <Image
-        src="/assets/images/people/impact/bg.svg"
-        alt=""
-        aria-hidden="true"
-        width={1033}
-        height={1142}
-        className="pointer-events-none absolute top-0 right-0 -z-10 h-full w-auto max-w-none"
-      />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <Image
+          src="/assets/images/people/impact/bg.svg"
+          alt=""
+          width={1033}
+          height={1142}
+          className={`${styles.breathe} ${styles.more} absolute top-0 right-0 h-full w-auto max-w-none origin-right`}
+        />
+      </div>
 
       <div className="container">
         <div ref={rowRef} className="flex flex-col gap-30 md:flex-row md:items-center md:justify-between">
