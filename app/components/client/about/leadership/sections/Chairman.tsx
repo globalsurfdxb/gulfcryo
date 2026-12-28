@@ -100,7 +100,7 @@ const Chairman = ({ data }: Props) => {
   return (
     <section className="overflow-x-clip bg-cream-background pt-page pb-140">
       <div className="relative container flow-root">
-        <div ref={figureRef} className="relative mb-50 aspect-763/755 lg:float-left lg:mb-0 lg:-mt-[calc(var(--space-140)*55/140)] lg:mr-[calc(50vw-5%-min(763px,39.74vw))] lg:ml-[calc(50%-50vw)] lg:w-[min(763px,39.74vw)]">
+        <div ref={figureRef} className="relative mb-50 aspect-763/755 md:max-lg:mx-auto md:max-lg:w-[85%] lg:float-left lg:mb-0 lg:-mt-[calc(var(--space-140)*55/140)] lg:mr-[calc(50vw-5%-min(763px,39.74vw))] lg:ml-[calc(50%-50vw)] lg:w-[min(763px,39.74vw)]">
           <div className="absolute inset-0 overflow-hidden">
             <motion.div
               className="absolute inset-0 origin-bottom"
@@ -114,7 +114,7 @@ const Chairman = ({ data }: Props) => {
                 alt={data.name}
                 fill
                 preload
-                sizes="(min-width: 1920px) 763px, (min-width: 1024px) 40vw, 100vw"
+                sizes="(min-width: 1920px) 763px, (min-width: 1024px) 40vw, (min-width: 768px) 80vw, 100vw"
                 className="object-cover object-left-top"
               />
             </motion.div>
