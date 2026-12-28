@@ -115,7 +115,7 @@ const Policies = ({ data }: { data: PoliciesData }) => {
                                   dir={doc.lang === "ar" ? "rtl" : undefined}
                                   className={`${doc.lang === "ar" ? "font-['Geeza_Pro','Noto_Sans_Arabic','Segoe_UI',Tahoma,sans-serif]" : ""} inline-flex h-[40px] items-center rounded-full bg-[#7DAEF21C] px-20 text-24 leading-none text-white transition-colors duration-300 hover:bg-secondary hover:text-white/60 focus-visible:bg-secondary focus-visible:text-white/60 calm:transition-none 3xl:h-[49px]`}
                                 >
-                                  {doc.label}
+                                  <span className={doc.lang === "ar" ? "" : "text-trim"}>{doc.label}</span>
                                 </a>
                               ))}
                             </div>
