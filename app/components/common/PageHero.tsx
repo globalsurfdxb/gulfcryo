@@ -15,7 +15,7 @@ const PageHero = ({ titleOne, titleTwo, image, imageAlt, titleClassName = "" }: 
     <section className="pt-page">
       <div className="container">
         <Reveal>
-          <div className="relative isolate flex aspect-[1600/653] min-h-[320px] items-end overflow-hidden rounded-[20px] p-30 md:p-70">
+          <div className="relative isolate flex aspect-[1600/653] min-h-[320px] w-full items-end overflow-hidden rounded-[20px] p-30 md:p-70">
             <div className="absolute inset-0 -z-2">
               <ScrollZoomImage preload src={image} alt={imageAlt} sizes="(min-width: 1900px) 1600px, 100vw" />
             </div>
