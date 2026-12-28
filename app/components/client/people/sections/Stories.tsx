@@ -64,7 +64,7 @@ const Stories = ({ data }: { data: StoriesData }) => {
           </Reveal>
         </div>
 
-        <div ref={sliderRef} className="mt-50 mr-[calc(50%-50vw)]">
+        <div ref={sliderRef} className="mt-30 lg:mt-50 mr-[calc(50%-50vw)]">
           <Swiper
             onSwiper={(s) => {
               setSwiper(s);
