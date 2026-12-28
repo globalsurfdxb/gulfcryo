@@ -1,16 +1,17 @@
 <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>.a{animation:glow 3s ease-in-out calc(var(--i) * 0.2s) infinite}@keyframes glow{0%,45%,100%{opacity:1}22%{opacity:0.2}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <g clip-path="url(#clip0_4009_4870)">
 <path d="M7.49414 27.2753V4.72288C7.49414 4.21793 7.97675 3.80859 8.57208 3.80859H24.3818C24.9772 3.80859 25.4597 4.21793 25.4597 4.72288V27.2753C25.4597 27.7803 24.9772 28.1896 24.3818 28.1896H8.57208C7.97675 28.1896 7.49414 27.7803 7.49414 27.2753Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#365888"/>
-<path d="M20.0703 28.1914V32.0009" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#365888"/>
-<path d="M12.8828 28.1914V32.0009" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#365888"/>
-<path d="M20.0703 3.80952V0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#365888"/>
-<path d="M12.8828 3.80952V0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#365888"/>
-<path d="M7.4914 16H3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#365888"/>
-<path d="M29.9484 16H25.457" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#365888"/>
-<path d="M7.4914 7.61914H3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#365888"/>
-<path d="M29.9484 7.61914H25.457" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#365888"/>
-<path d="M7.4914 24.3809H3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#365888"/>
-<path d="M29.9484 24.3809H25.457" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#365888"/>
+<path d="M20.0703 28.1914V32.0009" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#365888" class="a" style="--i:5"/>
+<path d="M12.8828 28.1914V32.0009" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#365888" class="a" style="--i:6"/>
+<path d="M20.0703 3.80952V0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#365888" class="a" style="--i:1"/>
+<path d="M12.8828 3.80952V0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#365888" class="a" style="--i:0"/>
+<path d="M7.4914 16H3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#365888" class="a" style="--i:8"/>
+<path d="M29.9484 16H25.457" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#365888" class="a" style="--i:3"/>
+<path d="M7.4914 7.61914H3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#365888" class="a" style="--i:9"/>
+<path d="M29.9484 7.61914H25.457" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#365888" class="a" style="--i:2"/>
+<path d="M7.4914 24.3809H3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#365888" class="a" style="--i:7"/>
+<path d="M29.9484 24.3809H25.457" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#365888" class="a" style="--i:4"/>
 </g>
 <defs>
 <clipPath id="clip0_4009_4870">
