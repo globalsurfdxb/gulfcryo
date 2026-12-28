@@ -4,7 +4,7 @@ import CommonButton from "@/app/components/common/CommonButton";
 import type { IntroData } from "../types";
 
 const Intro = ({ data }: { data: IntroData }) => (
-  <section className="py-140">
+  <section className="pt-50 pb-140 lg:pt-140">
     <div className="container">
       <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
       <Reveal index={1}>

@@ -10,7 +10,7 @@ const Care = ({ data }: { data: CareData }) => {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <section className="py-140">
+    <section className="pt-50 pb-140 lg:pt-140">
       <div className="container">
         <SplitHeader titleOne={data.titleOne} titleTwo={data.titleTwo} description={data.description} />
 
