@@ -1,5 +1,6 @@
 import SectionTitle from "@/app/components/common/SectionTitle";
 import Reveal from "@/app/components/common/Reveal";
+import ClipReveal from "@/app/components/common/ClipReveal";
 import ScrollZoomImage from "@/app/components/common/ScrollZoomImage";
 import CountUp from "@/app/components/common/CountUp";
 import type { IntroData } from "../types";
@@ -9,11 +10,11 @@ const Intro = ({ data }: { data: IntroData }) => {
     <section className="overflow-x-clip pt-page pb-140">
       <div className="container [container-type:inline-size]">
         <div className="grid items-center gap-60 [--gap:100px] [--visual:min(714px,37.19vw)] lg:grid-cols-[calc(var(--visual)+var(--gap)-(100vw-100cqw)/2)_minmax(0,1fr)] lg:gap-0 min-[1900px]:[--gap:105px]">
-          <Reveal className="relative lg:aspect-auto lg:h-(--visual)">
-            <div className="relative aspect-square w-full overflow-hidden rounded-[10px] lg:absolute lg:inset-y-0 lg:left-[calc(-1*(100vw-100cqw)/2)] lg:w-(--visual) lg:rounded-l-none">
+          <div className="relative lg:aspect-auto lg:h-(--visual)">
+            <ClipReveal round="0px 10px 10px 0px" className="relative aspect-square w-full overflow-hidden rounded-[10px] lg:absolute lg:inset-y-0 lg:left-[calc(-1*(100vw-100cqw)/2)] lg:w-(--visual) lg:rounded-l-none">
               <ScrollZoomImage preload src={data.image} alt={data.imageAlt} amount={0.12} sizes="(min-width: 1024px) 714px, 100vw" />
-            </div>
-          </Reveal>
+            </ClipReveal>
+          </div>
 
           <div>
             <SectionTitle as="h1" titleOne={data.titleOne} titleTwo={data.titleTwo} />
