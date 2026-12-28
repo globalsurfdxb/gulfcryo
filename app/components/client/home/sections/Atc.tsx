@@ -12,7 +12,7 @@ type Props = {
 const Atc = ({ data }: Props) => {
   return (
     <section className="bg-cream-background py-130">
-      <div className="container grid items-center lg:grid-cols-[minmax(0,1fr)_51.06%] min-[1900px]:grid-cols-[minmax(0,1fr)_817px] gap-50 md:gap-80">
+      <div className="container grid items-center lg:grid-cols-[minmax(0,1fr)_51.06%] min-[1900px]:grid-cols-[minmax(0,1fr)_817px] gap-50 lg:gap-80">
         <div>
           <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
           <Reveal index={1}>
