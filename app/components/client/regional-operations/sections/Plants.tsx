@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import SectionTitle from "@/app/components/common/SectionTitle";
@@ -17,6 +17,16 @@ const Plants = ({ data }: { data: PlantsData }) => {
   const plant = data.items[active];
   const fade = reduce ? { duration: 0 } : { duration: 0.7, ease: [0.4, 0, 0.2, 1] as const };
 
+  const tabsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const list = tabsRef.current;
+    const tab = list?.querySelectorAll<HTMLElement>("[role=tab]")[active];
+    if (!list || !tab || list.scrollWidth <= list.clientWidth) return;
+    const left = tab.getBoundingClientRect().left - list.getBoundingClientRect().left + list.scrollLeft;
+    list.scrollTo({ left: left - 16, behavior: reduce ? "auto" : "smooth" });
+  }, [active, reduce]);
+
   return (
     <section className="relative isolate overflow-hidden bg-text-color py-140 text-white">
       <AnimatePresence initial={false}>
@@ -27,7 +37,7 @@ const Plants = ({ data }: { data: PlantsData }) => {
       <div aria-hidden="true" className={`absolute inset-0 -z-1 ${OVERLAY}`} />
 
       <div className="container">
-        <div className="flex flex-col gap-20 md:flex-row md:items-end md:justify-between md:gap-60">
+        <div className="flex flex-col gap-30 lg:flex-row lg:items-end lg:justify-between lg:gap-50">
           <SectionTitle light lightFirst titleOne={data.titleOne} titleTwo={data.titleTwo} className="md:flex-row md:flex-wrap md:items-baseline md:gap-x-[0.25em] md:text-60" />
           <Reveal index={1}>
             <p className="max-w-[500px] text-description text-white">{data.description}</p>
@@ -35,28 +45,30 @@ const Plants = ({ data }: { data: PlantsData }) => {
         </div>
         <hr className="mt-30 border-[#FFFFFF99]" />
 
-        <div className="mt-[calc(var(--space-180)-11px)] grid" aria-live="polite">
-          {data.items.map((item, i) => {
-            const shown = i === active;
-            return (
-              <div
-                key={item.title}
-                aria-hidden={!shown}
-                className={`col-start-1 row-start-1 transition-[opacity,translate] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] calm:transition-none ${shown ? "translate-y-0 opacity-100 delay-200" : "pointer-events-none translate-y-4 opacity-0"}`}
-              >
-                <h3 className="font-museo-sans-500 text-50 leading-[1.1] whitespace-pre-line">
-                  {item.title}
-                  <br />
-                  {item.region}
-                </h3>
-                <p className="mt-30 text-description whitespace-pre-line text-white">{item.description}</p>
-              </div>
-            );
-          })}
-        </div>
+        <Reveal index={1} className="mt-[calc(var(--space-180)-11px)]">
+          <div className="grid" aria-live="polite">
+            {data.items.map((item, i) => {
+              const shown = i === active;
+              return (
+                <div
+                  key={item.title}
+                  aria-hidden={!shown}
+                  className={`col-start-1 row-start-1 transition-[opacity,translate] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] calm:transition-none ${shown ? "translate-y-0 opacity-100 delay-200" : "pointer-events-none translate-y-4 opacity-0"}`}
+                >
+                  <h3 className="font-museo-sans-500 text-50 leading-[1.1] whitespace-pre-line">
+                    {item.title}
+                    <br />
+                    {item.region}
+                  </h3>
+                  <p className="mt-30 text-description whitespace-pre-line text-white">{item.description}</p>
+                </div>
+              );
+            })}
+          </div>
+        </Reveal>
 
         <Reveal index={2} className="mt-140 min-[1900px]:mt-[150px]">
-          <div role="tablist" aria-label={data.tabsLabel} className="-mx-[16px] overflow-x-auto px-[16px] [scrollbar-width:none] xl:mx-0 xl:overflow-visible xl:px-0">
+          <div ref={tabsRef} role="tablist" aria-label={data.tabsLabel} className="-mx-[16px] overflow-x-auto px-[16px] [scrollbar-width:none] xl:mx-0 xl:overflow-visible xl:px-0">
             <div className="grid w-max min-w-full grid-cols-[repeat(4,auto)] justify-between gap-x-40 border-b border-white/40">
               {data.items.map((item, i) => {
                 const selected = i === active;
