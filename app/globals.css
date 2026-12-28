@@ -138,8 +138,8 @@ input:-webkit-autofill:active {
 /* fluid: 32px → 20px */
 --text-32: clamp(20px, 20px + (100vw - 420px) * 12 / 1480, 32px);
 
-/* fluid: 30px → 22px */
---text-30: clamp(22px, 22px + (100vw - 420px) * 8 / 1480, 30px);
+/* fluid: 30px → 20px */
+--text-30: clamp(20px, 20px + (100vw - 420px) * 10 / 1480, 30px);
 
 /* fluid: 24px → 16px */
 --text-24: clamp(16px, 24px - (1900px - 100vw) / 115, 24px);
