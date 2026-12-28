@@ -40,7 +40,7 @@ const NewsCard = ({ slug, category, date, title, excerpt, image, as: Heading = "
           className={`absolute right-30 bottom-40 flex items-center gap-20 font-museo-sans-300 text-18 uppercase text-white opacity-0 transition-[opacity,translate] translate-y-2 group-hover:translate-y-0 group-focus-visible:translate-y-0 ${ON} ${EASE}`}
         >
           Read more
-          <Image src="/assets/icons/btn-arrow-right-primary.svg" alt="" width={24} height={24} className="size-6 brightness-0 invert" />
+          <Image src="/assets/icons/btn-arrow-right-primary.svg" alt="" width={24} height={24} className={`size-6 -translate-x-2 brightness-0 invert transition-[translate] delay-100 group-hover:translate-x-0 group-focus-visible:translate-x-0 calm:translate-x-0 ${EASE}`} />
         </span>
       </div>
     </Link>
