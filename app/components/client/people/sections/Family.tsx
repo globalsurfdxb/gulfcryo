@@ -27,7 +27,7 @@ const Family = ({ data }: { data: FamilyData }) => {
 
   return (
     <section className="overflow-x-clip py-140">
-      <div className="container flex flex-col gap-60 lg:flex-row lg:items-center lg:justify-between lg:gap-30">
+      <div className="container flex flex-col gap-50 lg:flex-row lg:items-center lg:justify-between lg:gap-30">
         <div className="max-lg:contents lg:shrink-0">
           <div>
             <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
