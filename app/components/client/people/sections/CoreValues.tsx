@@ -17,7 +17,7 @@ const CoreValues = ({ data }: { data: CoreValuesData }) => {
                 style={{ maskImage: mask, WebkitMaskImage: mask }}
                 className="absolute inset-x-0 top-[5.376%] aspect-[686/679] bg-[linear-gradient(360deg,#F3F3F3_0%,#7A98C2_51.76%,#FFFFFF_100%)] [mask-repeat:no-repeat] [mask-size:100%_100%]"
               >
-                <Image src={data.image} alt="" fill sizes="(min-width: 1920px) 685px, (min-width: 1024px) 36vw, (min-width: 768px) 685px, 100vw" className="object-cover opacity-60" />
+                <Image preload src={data.image} alt="" fill sizes="(min-width: 1920px) 685px, (min-width: 1024px) 36vw, (min-width: 768px) 685px, 100vw" className="object-cover opacity-60" />
               </div>
               <div className="absolute top-0 left-0 h-[43.01%] w-[93.84%] bg-[linear-gradient(180deg,#FFFFFF_0%,rgba(255,255,255,0)_100%)]" />
               <div className="absolute bottom-[2.823%] left-0 h-[33.737%] w-[93.84%] bg-[linear-gradient(0deg,#FFFFFF_0%,rgba(255,255,255,0)_100%)]" />
