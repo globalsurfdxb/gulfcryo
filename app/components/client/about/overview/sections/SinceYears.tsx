@@ -144,7 +144,7 @@ const SinceYears = ({ data }: Props) => {
             {data.milestones.map((milestone) => (
               <SwiperSlide key={milestone.year}>
                 <div className="grid gap-30 lg:grid-cols-[minmax(0,922fr)_minmax(0,648fr)] lg:items-center">
-                  <div className="relative aspect-922/476 overflow-hidden rounded-[10px]">
+                  <div className="relative aspect-3/2 overflow-hidden md:aspect-922/476 rounded-[10px]">
                     <Image src={milestone.image} alt={milestone.imageAlt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
                   </div>
                   <div className="rounded-[10px] border border-white/20 bg-[linear-gradient(90deg,rgba(255,255,255,0.1)_0%,rgba(255,255,255,0.02)_100%)] px-40 py-40 lg:max-w-[588px]">
