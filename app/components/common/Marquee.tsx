@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Reveal from "@/app/components/common/Reveal";
 import styles from "./Marquee.module.css";
 
 type Props = {
@@ -28,13 +29,15 @@ const Marquee = ({ words, secondsPerWord = 9, className = "" }: Props) => {
 
   return (
     <section className={`overflow-hidden ${className}`}>
-      <div
-        style={{ "--duration": `${row.length * secondsPerWord}s` } as CSSProperties}
-        className={`${styles.track} flex w-max font-museo-sans-100 text-200 leading-[1.2] text-[#F3F3F3] select-none`}
-      >
-        <Row words={row} />
-        <Row words={row} hidden />
-      </div>
+      <Reveal>
+        <div
+          style={{ "--duration": `${row.length * secondsPerWord}s` } as CSSProperties}
+          className={`${styles.track} flex w-max font-museo-sans-100 text-200 leading-[1.2] text-[#F3F3F3] select-none`}
+        >
+          <Row words={row} />
+          <Row words={row} hidden />
+        </div>
+      </Reveal>
     </section>
   );
 };
