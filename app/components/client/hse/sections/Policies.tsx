@@ -1,11 +1,31 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "motion/react";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import Reveal from "@/app/components/common/Reveal";
 import type { PoliciesData } from "../types";
 
 const EASE = "duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] calm:transition-none";
+
+const OUT = [0.16, 1, 0.3, 1] as const;
+const rowDelay = (i: number) => 0.15 + Math.min(i, 5) * 0.1;
+const ROW = {
+  hidden: { opacity: 0, y: 50, scale: 0.96 },
+  shown: (i: number) => ({ opacity: 1, y: 0, scale: 1, transition: { duration: 0.9, ease: OUT, delay: rowDelay(i) } }),
+};
+const ROW_TITLE = {
+  hidden: { opacity: 0, x: -24 },
+  shown: (i: number) => ({ opacity: 1, x: 0, transition: { duration: 0.8, ease: OUT, delay: rowDelay(i) + 0.15 } }),
+};
+const ROW_ICON = {
+  hidden: { scale: 0, rotate: -180 },
+  shown: (i: number) => ({ scale: 1, rotate: 0, transition: { duration: 0.9, ease: OUT, delay: rowDelay(i) + 0.25 } }),
+};
+const ROW_BODY = {
+  hidden: { opacity: 0, y: 16 },
+  shown: (i: number) => ({ opacity: 1, y: 0, transition: { duration: 0.8, ease: OUT, delay: rowDelay(i) + 0.35 } }),
+};
 
 const Policies = ({ data }: { data: PoliciesData }) => {
   const [listOpen, setListOpen] = useState(true);
@@ -41,7 +61,15 @@ const Policies = ({ data }: { data: PoliciesData }) => {
                   {data.items.map((item, i) => {
                     const active = open === i;
                     return (
-                      <li key={item.title} className={`rounded-[20px] bg-primary px-20 py-20 text-white ${i === 0 ? "mt-30" : ""}`}>
+                      <motion.li
+                        key={item.title}
+                        custom={i}
+                        variants={ROW}
+                        initial="hidden"
+                        whileInView="shown"
+                        viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+                        className={`rounded-[20px] bg-primary px-20 py-20 text-white ${i === 0 ? "mt-30" : ""}`}
+                      >
                         <h4>
                           <button
                             type="button"
@@ -51,8 +79,10 @@ const Policies = ({ data }: { data: PoliciesData }) => {
                             onClick={() => setOpen(active ? null : i)}
                             className="flex w-full cursor-pointer items-center justify-between gap-20 text-left"
                           >
-                            <span className={`text-30 leading-[1.3] tracking-[0.012em] ${active ? "font-museo-sans-700" : "font-museo-sans-300"}`}>{item.title}</span>
-                            <span aria-hidden="true" className="grid size-[40px] shrink-0 place-items-center rounded-full bg-white text-primary 3xl:size-[47px]">
+                            <motion.span custom={i} variants={ROW_TITLE} className={`text-30 leading-[1.3] tracking-[0.012em] ${active ? "font-museo-sans-700" : "font-museo-sans-300"}`}>
+                              {item.title}
+                            </motion.span>
+                            <motion.span custom={i} variants={ROW_ICON} aria-hidden="true" className="grid size-[40px] shrink-0 place-items-center rounded-full bg-white text-primary 3xl:size-[47px]">
                               <svg viewBox="0 0 24 24" fill="none" className="size-[20px] 3xl:size-[24px]">
                                 <path d="M6 12H18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                                 <path
@@ -64,7 +94,7 @@ const Policies = ({ data }: { data: PoliciesData }) => {
                                   className={`origin-center transition-[scale] [transform-box:fill-box] ${EASE} ${active ? "scale-y-0" : "scale-y-100"}`}
                                 />
                               </svg>
-                            </span>
+                            </motion.span>
                           </button>
                         </h4>
 
@@ -74,7 +104,7 @@ const Policies = ({ data }: { data: PoliciesData }) => {
                           aria-labelledby={`hse-policy-${i}`}
                           className={`grid transition-[grid-template-rows,opacity] ${EASE} ${active ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
                         >
-                          <div inert={!active} className="min-h-0 overflow-hidden">
+                          <motion.div custom={i} variants={ROW_BODY} inert={!active} className="min-h-0 overflow-hidden">
                             <p className="pt-2.5 text-description-3 font-museo-sans-100 text-white tracking-normal">{item.description}</p>
                             <div className="mt-2.5 flex flex-wrap gap-3.5">
                               {item.documents.map((doc) => (
@@ -89,9 +119,9 @@ const Policies = ({ data }: { data: PoliciesData }) => {
                                 </a>
                               ))}
                             </div>
-                          </div>
+                          </motion.div>
                         </div>
-                      </li>
+                      </motion.li>
                     );
                   })}
                 </ul>
