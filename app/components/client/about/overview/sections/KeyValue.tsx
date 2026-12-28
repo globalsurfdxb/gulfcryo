@@ -25,7 +25,7 @@ const KeyValue = ({ data }: Props) => {
   return (
     <section className="overflow-x-clip py-140">
       <div className="container">
-        <div className="grid gap-60 lg:grid-cols-[minmax(0,0.9fr)_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-100 lg:gap-y-0 min-[1900px]:gap-x-[104px]">
+        <div className="grid gap-50 lg:grid-cols-[minmax(0,0.9fr)_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-100 lg:gap-y-0 min-[1900px]:gap-x-[104px]">
           <div className="lg:col-start-2 lg:pt-60">
             <Reveal>
               <p className="border-b border-border-color pb-30 font-museo-sans-500 text-15 leading-[1.26666667] uppercase text-text-color">
@@ -50,7 +50,7 @@ const KeyValue = ({ data }: Props) => {
           </Reveal>
         </div>
 
-        <div ref={sliderRef} className="mt-70">
+        <div ref={sliderRef} className="mt-50 lg:mt-70">
           <Swiper
             grabCursor
             speed={800}
