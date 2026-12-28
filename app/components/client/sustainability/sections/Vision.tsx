@@ -10,7 +10,14 @@ const Vision = ({ data }: { data: VisionData }) => {
     <section className="pt-50 lg:pt-140">
       <div className="container">
         <div className="grid gap-50 lg:gap-60 lg:pt-30 min-[1900px]:pt-[31px] lg:flex lg:items-center">
-          <Reveal className="flex shrink-0 items-start gap-50">
+          <div className="min-w-0 flex-1">
+            <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
+            <Reveal index={1}>
+              <p className="mt-30 text-description text-text-color/60">{data.description}</p>
+            </Reveal>
+          </div>
+
+          <Reveal className="flex shrink-0 items-start gap-50 lg:order-first">
             <Image src={data.quote} alt="" aria-hidden="true" width={70} height={62} className="h-auto w-[50px] shrink-0 lg:-mt-[31px] lg:w-[70px]" />
             <div className="relative aspect-[327/328] w-[min(327px,60vw)] shrink-0 overflow-hidden">
               <ScrollZoomImage src={data.image} alt={data.imageAlt} amount={0.15} sizes="327px" />
@@ -21,13 +28,6 @@ const Vision = ({ data }: { data: VisionData }) => {
               />
             </div>
           </Reveal>
-
-          <div className="min-w-0 flex-1">
-            <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
-            <Reveal index={1}>
-              <p className="mt-30 text-description text-text-color/60">{data.description}</p>
-            </Reveal>
-          </div>
         </div>
       </div>
     </section>
