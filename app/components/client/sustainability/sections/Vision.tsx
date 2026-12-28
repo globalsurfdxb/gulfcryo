@@ -9,7 +9,7 @@ const Vision = ({ data }: { data: VisionData }) => {
   return (
     <section className="pt-140">
       <div className="container">
-        <div className="grid gap-60 pt-30 min-[1900px]:pt-[31px] lg:flex lg:items-center">
+        <div className="grid gap-50 lg:gap-60 pt-30 min-[1900px]:pt-[31px] lg:flex lg:items-center">
           <Reveal className="flex shrink-0 items-start gap-50">
             <Image src={data.quote} alt="" aria-hidden="true" width={70} height={62} className="-mt-[31px] h-auto w-[50px] shrink-0 lg:w-[70px]" />
             <div className="relative aspect-[327/328] w-[min(327px,60vw)] shrink-0 overflow-hidden">
