@@ -12,9 +12,9 @@ const Network = ({ data }: { data: NetworkData }) => (
           <p className="max-w-[510px] lg:max-xl:max-w-[420px] text-description text-text-color/60 3xl:pb-[8px]">{data.description}</p>
         </Reveal>
       </div>
-      <hr className="mt-[22px] border-[#1C1C1C4D]" />
+      <hr className="mt-30 lg:mt-[22px] border-[#1C1C1C4D]" />
       <Reveal index={2}>
-        <p className="mt-60 max-w-[1160px] font-museo-sans-300 text-24 leading-[1.3] tracking-[0.36px] text-[#1C1C1C99]">{data.intro}</p>
+        <p className="mt-30 lg:mt-60 max-w-[1160px] font-museo-sans-300 text-24 leading-[1.3] tracking-[0.36px] text-[#1C1C1C99]">{data.intro}</p>
       </Reveal>
     </div>
 
