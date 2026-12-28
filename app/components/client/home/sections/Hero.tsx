@@ -2,7 +2,7 @@ import Image from "next/image";
 import { heroData } from "../data";
 import CommonButton from "@/app/components/common/CommonButton";
 import HeroReady from "@/app/components/common/HeroReady";
-import styles from "./Hero.module.css";
+import styles from "@/app/components/common/Drift.module.css";
 
 type Props = {
   data: typeof heroData;
