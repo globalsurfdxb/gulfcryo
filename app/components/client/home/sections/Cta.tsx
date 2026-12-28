@@ -34,7 +34,7 @@ const Cta = ({ data }: Props) => {
       <div className="container">
         <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} light />
         <Reveal index={1}>
-          <p className="mt-40 text-description text-white/80">{data.description}</p>
+          <p className="mt-30 lg:mt-40 text-description text-white/80">{data.description}</p>
         </Reveal>
         <Reveal index={2}>
           <div className="mt-50 flex flex-wrap gap-2.5">
