@@ -39,7 +39,7 @@ const KeyValue = ({ data }: Props) => {
           </div>
 
           <div className="lg:col-start-1 lg:row-span-2 lg:row-start-1">
-            <ClipReveal className="relative aspect-707/878 w-full max-w-[707px] overflow-hidden rounded-[10px]">
+            <ClipReveal className="relative aspect-707/878 w-full max-w-[707px] lg:min-h-full overflow-hidden rounded-[10px]">
               <ScrollZoomImage src={data.image} alt={data.imageAlt} sizes="(min-width: 1024px) 45vw, 100vw" />
             </ClipReveal>
           </div>
