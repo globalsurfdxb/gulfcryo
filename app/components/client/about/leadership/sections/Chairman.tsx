@@ -133,7 +133,7 @@ const Chairman = ({ data }: Props) => {
 
         <SectionTitle as="h1" lightFirst titleOne={data.titleOne} titleTwo={data.titleTwo} />
         <div ref={contentRef}>
-          <RichText html={data.content} className={`mt-50 lg:[&>*]:flow-root ${STORY_REVEAL}`} />
+          <RichText html={data.content} className={`mt-30 lg:mt-50 lg:[&>*]:flow-root ${STORY_REVEAL}`} />
         </div>
       </div>
     </section>
