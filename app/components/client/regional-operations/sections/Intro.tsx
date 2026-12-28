@@ -10,7 +10,7 @@ const Intro = ({ data }: { data: IntroData }) => (
       <Reveal index={1}>
         <p className="mt-30 max-w-[1400px] text-description text-text-color/60">{data.description}</p>
       </Reveal>
-      <Reveal index={2} className="mt-50">
+      <Reveal index={2} className="mt-30 lg:mt-50">
         <CommonButton label={data.button.label} href={data.button.href} variant="outline-dark" />
       </Reveal>
     </div>
