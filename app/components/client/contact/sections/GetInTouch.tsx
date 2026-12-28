@@ -18,9 +18,9 @@ const GetInTouch = ({ data }: { data: ContactData }) => {
           </p>
         </Reveal>
 
-        <Reveal index={2} className="mt-30">
+        <div className="mt-30">
           <ContactForm data={data.form} />
-        </Reveal>
+        </div>
       </div>
     </section>
   );
