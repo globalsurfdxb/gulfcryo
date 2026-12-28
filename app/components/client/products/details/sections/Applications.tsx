@@ -9,7 +9,7 @@ const Applications = ({ data }: { data: ApplicationsData }) => {
       <div className="container">
         <SectionTitle titleOne={data.title} />
 
-        <div className="mt-50 grid auto-rows-fr gap-x-2.5 sm:gap-x-[26px] gap-y-40 sm:grid-cols-2 lg:grid-cols-3 max-sm:-mx-[16px] max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-[16px] max-sm:auto-cols-[83%] max-sm:grid-flow-col max-sm:overflow-x-auto max-sm:px-[16px] max-sm:scrollbar-hide">
+        <div className="mt-30 lg:mt-50 grid auto-rows-fr gap-x-2.5 sm:gap-x-[26px] gap-y-40 sm:grid-cols-2 lg:grid-cols-3 max-sm:-mx-[16px] max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-[16px] max-sm:auto-cols-[83%] max-sm:grid-flow-col max-sm:overflow-x-auto max-sm:px-[16px] max-sm:scrollbar-hide">
           {data.items.map((item, i) => (
             <Reveal key={item.title} index={i % 3} className="h-full max-sm:snap-start">
               <article className="group flex h-full flex-col overflow-hidden rounded-[10px] bg-cream-background transition-colors duration-500 hover:bg-primary calm:transition-none">
