@@ -1,19 +1,12 @@
-import Image from "next/image";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import Reveal from "@/app/components/common/Reveal";
 import CountUp from "@/app/components/common/CountUp";
+import PresenceMap from "../sub-sections/PresenceMap";
 import type { PresenceData } from "../types";
 
 const Presence = ({ data }: { data: PresenceData }) => (
   <section className="relative isolate overflow-hidden bg-[linear-gradient(90deg,#365888_0%,#173250_100%)] py-140">
-    <Image
-      src={data.map}
-      alt=""
-      aria-hidden="true"
-      width={1005}
-      height={837}
-      className="pointer-events-none absolute inset-y-0 right-0 -z-1 h-full w-auto max-w-[1005px] object-cover object-left opacity-28"
-    />
+    <PresenceMap src={data.map} />
     <div className="container">
       <SectionTitle light titleOne={data.titleOne} titleTwo={data.titleTwo} />
       <Reveal index={1}>
