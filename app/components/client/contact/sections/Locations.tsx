@@ -10,6 +10,7 @@ import "swiper/css";
 import "swiper/css/free-mode";
 import { LINE, LINES } from "@/app/components/common/lineReveal";
 import WipeImages from "@/app/components/common/WipeImages";
+import styles from "@/app/components/common/Breathe.module.css";
 import RichText from "@/app/components/common/RichText";
 import { useReduceMotion } from "@/app/components/common/motionMode";
 import type { LocationsData, Office } from "../types";
@@ -204,7 +205,7 @@ const Locations =({ data }: { data: LocationsData }) => {
                 </motion.div>
                 <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(343.5deg,rgba(74,98,150,0)_67.25%,#0A2956_91.38%)]" />
                 <motion.div variants={RING} aria-hidden="true" className="absolute left-0 top-0 w-[29%] min-w-[160px] origin-left">
-                  <Image src={ring} alt="" width={473} height={475} className="h-auto w-full" />
+                  <Image src={ring} alt="" width={473} height={475} className={`${styles.breathe} ${styles.more} h-auto w-full origin-left`} />
                 </motion.div>
                 <h2 className="absolute left-40 top-40 grid overflow-hidden font-museo-sans-700 text-30 uppercase leading-[1.3] tracking-[0.012em] text-white">
                   <motion.span variants={TITLE} className="grid">
