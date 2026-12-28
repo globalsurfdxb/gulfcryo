@@ -6,6 +6,7 @@ import { useInView } from "motion/react";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import Reveal from "@/app/components/common/Reveal";
 import StatCards from "@/app/components/common/StatCards";
+import TogetherStrip from "../sub-sections/TogetherStrip";
 import type { TogetherData } from "../types";
 
 const FROM = {
@@ -16,12 +17,12 @@ const FROM = {
 };
 
 const TILES = [
-  { cls: "lg:col-start-1 lg:row-start-1 aspect-[359/282]", from: FROM.right, order: 2 },
-  { cls: "lg:col-start-3 lg:row-start-1 aspect-[223/282]", from: FROM.right, order: 1 },
-  { cls: "lg:col-start-5 lg:row-start-1 aspect-[246/282]", from: FROM.middle, order: 0 },
-  { cls: "lg:col-start-7 lg:row-start-1 aspect-[326/282]", from: FROM.left, order: 1 },
-  { cls: "lg:col-start-9 lg:row-span-3 lg:row-start-1 aspect-[359/548] lg:aspect-auto", from: FROM.left, order: 2 },
-  { cls: "lg:col-start-1 lg:row-start-3 aspect-[359/242]", from: FROM.top, order: 3 },
+  { cls: "lg:col-start-1 lg:row-start-1 lg:aspect-[359/282]", ratio: "359/282", from: FROM.right, order: 2 },
+  { cls: "lg:col-start-3 lg:row-start-1 lg:aspect-[223/282]", ratio: "223/282", from: FROM.right, order: 1 },
+  { cls: "lg:col-start-5 lg:row-start-1 lg:aspect-[246/282]", ratio: "246/282", from: FROM.middle, order: 0 },
+  { cls: "lg:col-start-7 lg:row-start-1 lg:aspect-[326/282]", ratio: "326/282", from: FROM.left, order: 1 },
+  { cls: "lg:col-start-9 lg:row-span-3 lg:row-start-1", ratio: "359/548", from: FROM.left, order: 2 },
+  { cls: "lg:col-start-1 lg:row-start-3 lg:aspect-[359/242]", ratio: "359/242", from: FROM.top, order: 3 },
 ];
 
 const Together = ({ data }: { data: TogetherData }) => {
@@ -29,29 +30,29 @@ const Together = ({ data }: { data: TogetherData }) => {
   const shown = useInView(gridRef, { once: true, amount: 0.3 });
 
   return (
-    <section className="pt-50 pb-140 min-[1900px]:pt-[52px]">
+    <section className="overflow-x-clip pt-50 pb-140 min-[1900px]:pt-[52px]">
       <div className="container [container-type:inline-size]">
-        <div ref={gridRef} data-shown={shown} className="group grid grid-cols-2 gap-[12px] md:grid-cols-3 lg:grid-cols-[359fr_24fr_223fr_20fr_246fr_20fr_326fr_24fr_359fr] lg:grid-rows-[auto_1.5cqw_minmax(15.125cqw,auto)] lg:gap-0 min-[1900px]:grid-rows-[auto_1.5cqw_15.125cqw]">
+        <div ref={gridRef} data-shown={shown} className="group lg:grid lg:grid-cols-[359fr_24fr_223fr_20fr_246fr_20fr_326fr_24fr_359fr] lg:grid-rows-[auto_1.5cqw_minmax(15.125cqw,auto)] min-[1900px]:grid-rows-[auto_1.5cqw_15.125cqw]">
           {data.images.map((image, i) => {
             const tile = TILES[i];
             return (
               <div
                 key={image.src}
                 style={{ "--dx": tile.from.dx, "--dy": tile.from.dy, "--clip": tile.from.clip, "--d": `${tile.order * 165}ms` } as CSSProperties}
-                className={`relative translate-x-(--dx) translate-y-(--dy) overflow-hidden rounded-[10px] [clip-path:var(--clip)] transition-[translate,clip-path] delay-(--d) duration-1000 ease-[cubic-bezier(0.77,0,0.175,1)] group-data-[shown=true]:translate-0 group-data-[shown=true]:[clip-path:inset(0%_0%_0%_0%_round_10px)] calm:translate-0! calm:[clip-path:none]! calm:transition-none ${tile.cls}`}
+                className={`relative max-lg:hidden translate-x-(--dx) translate-y-(--dy) overflow-hidden rounded-[10px] [clip-path:var(--clip)] transition-[translate,clip-path] delay-(--d) duration-1000 ease-[cubic-bezier(0.77,0,0.175,1)] group-data-[shown=true]:translate-0 group-data-[shown=true]:[clip-path:inset(0%_0%_0%_0%_round_10px)] calm:translate-0! calm:[clip-path:none]! calm:transition-none ${tile.cls}`}
               >
                 <Image
                   src={image.src}
                   alt={image.alt}
                   fill
-                  sizes="(min-width: 1024px) 22vw, 50vw"
+                  sizes="22vw"
                   className="scale-[1.35] object-cover transition-[scale] delay-(--d) duration-1700 ease-[cubic-bezier(0.16,1,0.3,1)] group-data-[shown=true]:scale-100 calm:scale-100! calm:transition-none"
                 />
               </div>
             );
           })}
 
-          <div className="col-span-full row-start-1 flex flex-col items-center pb-30 text-center lg:col-span-5 lg:col-start-3 lg:row-start-3 lg:justify-end lg:pb-0">
+          <div className="flex flex-col items-center text-center lg:col-span-5 lg:col-start-3 lg:row-start-3 lg:justify-end">
             <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} className="items-center" />
             <Reveal index={1}>
               <p className="mt-20 max-w-[620px] whitespace-pre-line text-description text-text-color/60">{data.intro}</p>
@@ -59,7 +60,9 @@ const Together = ({ data }: { data: TogetherData }) => {
           </div>
         </div>
 
-        <StatCards stats={data.stats} className="mt-100" />
+        <TogetherStrip images={data.images} ratios={TILES.map((tile) => tile.ratio)} className="mt-50 lg:hidden" />
+
+        <StatCards stats={data.stats} className="mt-50 lg:mt-100" />
 
         <Reveal>
           <p className="mt-50 text-description-3 text-text-color/60">{data.description}</p>
