@@ -95,7 +95,7 @@ const Plants = ({ data }: { data: PlantsData }) => {
         </div>
         <hr className="mt-30 border-[#FFFFFF99]" />
 
-        <div ref={textRef} className="mt-[calc(var(--space-180)-11px)]">
+        <div ref={textRef} className="mt-80 lg:mt-[calc(var(--space-180)-11px)]">
           <div className="grid">
             {data.items.map((item) => (
               <div key={item.title} aria-hidden="true" className="invisible col-start-1 row-start-1">
@@ -112,8 +112,8 @@ const Plants = ({ data }: { data: PlantsData }) => {
           </div>
         </div>
 
-        <div className="mt-140 min-[1900px]:mt-[150px]">
-          <div ref={tabsRef} role="tablist" aria-label={data.tabsLabel} className="-mx-[16px] overflow-x-auto px-[16px] [scrollbar-width:none] xl:mx-0 xl:overflow-visible xl:px-0">
+        <div className="mt-50 lg:mt-140 min-[1900px]:mt-[150px]">
+          <div ref={tabsRef} role="tablist" aria-label={data.tabsLabel} className="-mx-[16px] overflow-x-auto overflow-y-hidden px-[16px] [scrollbar-width:none] xl:mx-0 xl:overflow-visible xl:px-0">
             <motion.div initial="hidden" animate={tabsIn ? "shown" : "hidden"} className="relative grid w-max min-w-full grid-cols-[repeat(4,auto)] justify-between gap-x-40 border-b border-transparent">
               <motion.span aria-hidden="true" variants={TAB_RULE} className="absolute inset-x-0 -bottom-px h-px origin-left bg-white/40" />
               {data.items.map((item, i) => {

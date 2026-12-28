@@ -25,7 +25,7 @@ const Purpose = ({ data }: Props) => {
           </Reveal>
         </div>
 
-        <div className="mt-40 grid gap-60 lg:mt-100 lg:grid-cols-[minmax(0,819fr)_minmax(0,686fr)] lg:gap-x-90">
+        <div className="mt-30 grid gap-60 lg:mt-100 lg:grid-cols-[minmax(0,819fr)_minmax(0,686fr)] lg:gap-x-90">
           <div role="tablist" aria-label={data.title} className="[overflow-anchor:none]">
             {data.tabs.map((tab, i) => {
               const active = activeIndex === i;

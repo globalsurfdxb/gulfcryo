@@ -22,7 +22,7 @@ const WhyUs = ({ data }: Props) => {
       <div className="container">
         <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
 
-        <div className="mt-50 grid lg:mt-80 lg:grid-cols-[minmax(0,409px)_1fr] lg:gap-x-130">
+        <div className="mt-30 grid lg:mt-80 lg:grid-cols-[minmax(0,409px)_1fr] lg:gap-x-130">
           <Reveal className="max-lg:hidden lg:self-center">
             <div id="why-us-panel" role="tabpanel" aria-labelledby={`why-us-tab-${activeIndex}`}>
               <WipeImages

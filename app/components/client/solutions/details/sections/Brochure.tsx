@@ -20,7 +20,7 @@ const Brochure = ({ data }: { data: SolutionBrochure }) => {
               <p className="mt-30 text-description text-text-color/60">{data.description}</p>
             </Reveal>
             <Reveal index={2}>
-              <CommonButton label={data.cta.label} href={data.cta.href} variant="outline-dark" direction="down" className="mt-50" />
+              <CommonButton label={data.cta.label} href={data.cta.href} variant="outline-dark" direction="down" className="mt-30 lg:mt-50" />
             </Reveal>
           </div>
         </div>

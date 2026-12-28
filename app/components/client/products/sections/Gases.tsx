@@ -53,7 +53,7 @@ const Gases = ({ data }: { data: GasesData }) => {
         <ul
           onPointerEnter={arm}
           onFocus={arm}
-          className="mt-100 grid gap-y-40 lg:mt-180 min-[1900px]:mt-[182px] sm:grid-cols-[auto_auto] sm:grid-rows-4 sm:justify-start sm:gap-x-[min(230px,11.98vw)] lg:gap-y-60"
+          className="mt-50 grid gap-y-40 lg:mt-180 min-[1900px]:mt-[182px] sm:grid-cols-[auto_auto] sm:grid-rows-4 sm:justify-start sm:gap-x-[min(230px,11.98vw)] lg:gap-y-60"
         >
           {data.items.map((item, i) => {
             const isActive = active === i;

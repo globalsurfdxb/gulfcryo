@@ -11,11 +11,11 @@ const Reports = ({ data }: { data: ReportsData }) => {
   return (
     <section className="py-140">
       <div className="container">
-        <SplitHeader titleOne={data.titleOne} titleTwo={data.titleTwo} lineSpacing="mt-[18px] mb-60" />
+        <SplitHeader titleOne={data.titleOne} titleTwo={data.titleTwo} lineSpacing="my-30 lg:mt-[18px] lg:mb-60" />
 
         <Reveal index={1}>
           <div className="relative overflow-hidden rounded-[20px] bg-white bg-[linear-gradient(250.44deg,rgba(150,179,221,0.1)_24.76%,rgba(54,88,136,0.1)_89.35%)] before:pointer-events-none before:absolute before:inset-0 before:z-1 before:rounded-[inherit] before:p-[3px] before:bg-[linear-gradient(180deg,rgba(54,88,136,0.1)_0%,rgba(197,221,255,0.1)_100%)] before:[mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)]">
-            <div className="flex flex-col gap-30 border-b border-[#1C1C1C4D] px-30 pt-30 pb-60 md:flex-row md:items-end md:justify-between 3xl:px-40 3xl:pt-40">
+            <div className="flex flex-col gap-30 border-b border-[#1C1C1C4D] px-30 pt-30 pb-30 lg:pb-60 md:flex-row md:items-end md:justify-between 3xl:px-40 3xl:pt-40">
               <div>
                 <h3 className="font-museo-sans-500 text-30 leading-[1.3] tracking-[0.36px] text-text-color uppercase">{data.panelTitle}</h3>
                 <p className="mt-20 text-description tracking-[0.36px] text-text-color/60">{data.panelDescription}</p>
@@ -28,7 +28,7 @@ const Reports = ({ data }: { data: ReportsData }) => {
               </a>
             </div>
 
-            <div className="px-20 pt-50 pb-50 md:px-40 min-[1900px]:px-[42px] min-[1900px]:pb-[54px]">
+            <div className="px-20 py-30 md:px-40 lg:py-50 min-[1900px]:px-[42px] min-[1900px]:pb-[54px]">
               <table className="block w-full text-left">
                 <thead className="block">
                   <tr className={COLS}>

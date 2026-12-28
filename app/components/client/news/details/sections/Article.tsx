@@ -38,7 +38,7 @@ const Article = ({ news, others }: Props) => {
             </Reveal>
 
             <Reveal index={1}>
-              <div className="mt-40 text-description text-text-color/60" dangerouslySetInnerHTML={{ __html: news.content }} />
+              <div className="mt-50 lg:mt-40 text-description text-text-color/60" dangerouslySetInnerHTML={{ __html: news.content }} />
             </Reveal>
 
             <Reveal index={2} className="mt-50 lg:mt-80">

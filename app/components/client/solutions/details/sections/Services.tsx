@@ -20,7 +20,7 @@ const Services = ({ data }: { data: SolutionServices }) => {
         <div className="grid items-end gap-50 lg:grid-cols-[minmax(0,1fr)_58%] lg:gap-x-100 min-[1900px]:grid-cols-[minmax(0,1fr)_929px]">
           <div>
             <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
-            <ul className="mt-50 [overflow-anchor:none]">
+            <ul className="mt-30 lg:mt-50 [overflow-anchor:none]">
               {items.map((service, i) => {
                 const active = i === index;
                 return (

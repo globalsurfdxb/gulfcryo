@@ -72,7 +72,7 @@ const SectorsMobile = ({ data }: Props) => {
                 768: { slidesPerView: 1.4 },
                 1024: { slidesPerView: 2 },
               }}
-              className="mt-40 max-xl:!overflow-visible"
+              className="mt-30 lg:mt-40 max-xl:!overflow-visible"
             >
               {/* card 1: sector grid over a fixed background photo */}
               <SwiperSlide className="h-auto!">

@@ -18,7 +18,7 @@ const FocusAreas = ({ data }: { data: FocusAreasData }) => {
       <div className="container">
         <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} className="md:flex-row md:flex-wrap md:items-baseline md:gap-x-2" />
 
-        <ul className="mt-50">
+        <ul className="mt-30 lg:mt-50">
           {data.items.map((item, i) => {
             const active = i === open;
             return (
@@ -41,9 +41,10 @@ const FocusAreas = ({ data }: { data: FocusAreasData }) => {
                         sizes="(min-width: 1900px) 1600px, 100vw"
                         className={`object-cover transition-[translate,scale] will-change-transform calm:transition-none ${active ? "translate-x-0 scale-100 duration-1400 ease-[cubic-bezier(0.16,1,0.3,1)]" : "-translate-x-[8%] scale-110 delay-400 duration-0"}`}
                       />
-                      <div className="absolute inset-0 bg-[#1C1C1C91]" />
+                      <div className="absolute inset-0 bg-[#1C1C1CAB] lg:bg-[#1C1C1C91]" />
                     </div>
                   </div>
+                  {i === 0 && <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-px bg-[#1C1C1C4D] transition-opacity lg:hidden ${EASE} ${active ? "opacity-0" : "opacity-100"}`} />}
                   <span aria-hidden="true" className={`absolute inset-x-0 bottom-0 h-px bg-[#1C1C1C4D] transition-opacity ${EASE} ${active || i + 1 === open ? "opacity-0" : "opacity-100"}`} />
   
                   <h3 className="col-span-2 grid grid-cols-subgrid">

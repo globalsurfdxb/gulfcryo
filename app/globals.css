@@ -129,17 +129,17 @@ input:-webkit-autofill:active {
 /* fluid: 60px at 1900px → 24px at 410px (linear) */
 --text-60: clamp(24px, 24px + (100vw - 410px) * 36 / 1490, 60px);
 
-/* fluid: 50px → 28px */
---text-50: clamp(28px, 50px - (1900px - 100vw) / 48, 50px);
+/* fluid: 50px → 24px */
+--text-50: clamp(24px, 50px - (1900px - 100vw) / 48, 50px);
 
-/* fluid: 40px at 1900px → 24px at 410px (linear) */
---text-40: clamp(24px, 24px + (100vw - 410px) * 16 / 1490, 40px);
+/* fluid: 40px at 1900px → 22px at 410px (linear) */
+--text-40: clamp(22px, 22px + (100vw - 410px) * 18 / 1490, 40px);
 
-/* fluid: 32px → 22px */
---text-32: clamp(22px, 22px + (100vw - 420px) * 10 / 1480, 32px);
+/* fluid: 32px → 20px */
+--text-32: clamp(20px, 20px + (100vw - 420px) * 12 / 1480, 32px);
 
-/* fluid: 30px → 22px */
---text-30: clamp(22px, 22px + (100vw - 420px) * 8 / 1480, 30px);
+/* fluid: 30px → 20px */
+--text-30: clamp(20px, 20px + (100vw - 420px) * 10 / 1480, 30px);
 
 /* fluid: 24px → 16px */
 --text-24: clamp(16px, 24px - (1900px - 100vw) / 115, 24px);

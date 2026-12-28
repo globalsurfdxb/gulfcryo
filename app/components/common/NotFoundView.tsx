@@ -18,12 +18,12 @@ const NotFoundView = () => (
       </Reveal>
       <SectionTitle as="h1" lightFirst titleOne="Page" titleTwo="Not Found" className="mt-30" />
       <Reveal index={1}>
-        <p className="mt-50 max-w-[640px] text-description text-text-color/60">
+        <p className="mt-30 lg:mt-50 max-w-[640px] text-description text-text-color/60">
           The page you requested has moved or no longer exists. Use the links below to return to the homepage or continue
           to our company overview.
         </p>
       </Reveal>
-      <Reveal index={2} className="mt-60 flex flex-wrap gap-20">
+      <Reveal index={2} className="mt-30 lg:mt-60 flex flex-wrap gap-20">
         <CommonButton label="Back to home" href="/" />
         <CommonButton label="Company overview" href="/about/overview" variant="outline-dark" />
       </Reveal>

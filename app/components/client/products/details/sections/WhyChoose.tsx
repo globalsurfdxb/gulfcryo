@@ -17,21 +17,21 @@ const WhyChoose = ({ data }: { data: WhyChooseData }) => {
   return (
     <section className="overflow-x-clip py-140">
       <div className="container [container-type:inline-size]">
-        <div className="flex flex-col gap-30 pb-[3px] lg:flex-row lg:items-end lg:justify-between lg:gap-50">
+        <div className="flex flex-col gap-30 lg:pb-[3px] lg:flex-row lg:items-end lg:justify-between lg:gap-50">
           <SectionTitle lightFirst titleOne={data.titleOne} titleTwo={data.titleTwo} className="md:flex-row md:flex-wrap md:items-baseline md:gap-x-[0.25em] md:text-60" />
           <Reveal index={1}>
             <p className="max-w-[608px] lg:max-xl:max-w-[460px] text-description text-text-color/60">{data.description}</p>
           </Reveal>
         </div>
 
-        <hr className="mt-30 lg:mb-50 min-[1900px]:mt-[45px] border-[#1C1C1C4D]" />
+        <hr className={`mt-30 lg:mb-50 min-[1900px]:mt-[45px] border-[#1C1C1C4D] transition-colors duration-500 calm:transition-none ${activeIndex === 0 ? "max-lg:border-transparent" : ""}`} />
 
         <div className="grid items-center gap-50 lg:grid-cols-[minmax(0,802fr)_minmax(0,680fr)] lg:gap-x-120">
           <div role="tablist" aria-label={`${data.titleOne} ${data.titleTwo}`} aria-orientation="vertical" className="[overflow-anchor:none]">
             {data.items.map((item, i) => {
               const active = activeIndex === i;
               return (
-                <Reveal key={item.title} index={i} className="max-lg:border-b max-lg:border-[#1C1C1C4D]">
+                <Reveal key={item.title} index={i} className={`max-lg:border-b transition-colors duration-500 calm:transition-none ${active || activeIndex === i + 1 ? "max-lg:border-transparent" : "max-lg:border-[#1C1C1C4D]"}`}>
                   <button
                     type="button"
                     role="tab"

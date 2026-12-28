@@ -17,7 +17,7 @@ const Downloads = ({ data }: { data: DownloadsData }) => {
           <p className="mt-30 text-subtitle leading-[1.3667] text-text-color/60">{data.description}</p>
         </Reveal>
 
-        <div className="mt-50 grid gap-20 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-30 lg:mt-50 grid gap-20 md:grid-cols-2 lg:grid-cols-3">
           {data.items.map((item, i) => {
             const active = activeIndex === i;
             return (

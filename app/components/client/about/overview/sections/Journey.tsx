@@ -53,7 +53,7 @@ const Journey = ({ data }: Props) => {
           </Reveal>
         </div>
 
-        <div ref={sliderRef} className="mt-50 lg:mt-70 mr-[calc(50%-50vw)]">
+        <div ref={sliderRef} className="mt-30 lg:mt-70 mr-[calc(50%-50vw)]">
           <Swiper
             onSwiper={(s) => {
               setSwiper(s);
