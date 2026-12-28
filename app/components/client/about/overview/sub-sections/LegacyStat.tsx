@@ -22,7 +22,7 @@ const LegacyStat = ({ stat, index }: Props) => {
           <Figure value={stat.value} play={inView} />
         </p>
         <div>
-          <h3 className="text-subtitle text-text-color">{stat.title}</h3>
+          <h2 className="text-subtitle text-text-color">{stat.title}</h2>
           <p className="mt-20 font-museo-sans-100 text-24 leading-[130%] text-text-color/60 max-w-[23ch]">{stat.text}</p>
         </div>
       </Reveal>
