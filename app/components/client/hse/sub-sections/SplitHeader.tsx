@@ -12,10 +12,10 @@ type Props = {
   actions?: ReactNode;
 };
 
-const SplitHeader = ({ titleOne, titleTwo, description, align = "start", lineColor = "border-[#1C1C1C4D]", lineSpacing = "mt-30 mb-50", actions }: Props) => (
+const SplitHeader = ({ titleOne, titleTwo, description, align = "start", lineColor = "border-[#1C1C1C4D]", lineSpacing = "my-30 lg:mb-50", actions }: Props) => (
   <>
     <div className="flex flex-col gap-30 md:flex-row md:items-end md:justify-between lg:block">
-      <div className={`flex flex-col gap-30 pb-[3px] lg:flex-row lg:justify-between lg:gap-50 ${align === "center" ? "lg:items-center" : "lg:items-start"}`}>
+      <div className={`flex flex-col gap-30 lg:pb-[3px] lg:flex-row lg:justify-between lg:gap-50 ${align === "center" ? "lg:items-center" : "lg:items-start"}`}>
         <SectionTitle lightFirst={Boolean(titleTwo)} titleOne={titleOne} titleTwo={titleTwo} className="md:flex-row md:flex-wrap md:items-baseline md:gap-x-[0.25em] md:text-60" />
         {description && (
           <Reveal index={1}>
