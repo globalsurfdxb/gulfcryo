@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import FloatingInput from "@/app/components/common/form/FloatingInput";
 import FloatingTextarea from "@/app/components/common/form/FloatingTextarea";
+import ScrollTabs from "@/app/components/common/ScrollTabs";
 import CommonButton from "@/app/components/common/CommonButton";
 import { contactSchema, type ContactValues } from "../schema";
 import type { ContactFormData } from "../types";
@@ -75,7 +76,7 @@ const ContactForm = ({ data }: { data: ContactFormData }) => {
       >
         <fieldset className="min-w-0 border-b border-white/20 lg:border-r lg:border-b-0 lg:py-120 min-[1900px]:py-[125px]">
           <legend className="sr-only">Enquiry type</legend>
-          <div className="flex overflow-x-auto scrollbar-hide lg:flex-col lg:overflow-visible">
+          <ScrollTabs label="enquiry type" className="lg:flex-col lg:overflow-visible">
             {data.enquiryTypes.map((type, i) => (
               <motion.label
                 custom={i}
@@ -87,7 +88,7 @@ const ContactForm = ({ data }: { data: ContactFormData }) => {
                 <span className="text-trim block whitespace-nowrap max-lg:[&_br]:hidden lg:whitespace-normal" dangerouslySetInnerHTML={{ __html: type }} />
               </motion.label>
             ))}
-          </div>
+          </ScrollTabs>
         </fieldset>
 
         <div className="px-[16px] py-40 lg:pl-70 lg:pr-50 lg:pt-120 lg:pb-100 min-[1900px]:pl-[73px] min-[1900px]:pt-[125px]">
