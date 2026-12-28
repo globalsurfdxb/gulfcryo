@@ -9,7 +9,7 @@ const Specifications = ({ data }: { data: SpecificationsData }) => {
   return (
     <section className="bg-cream-background py-140">
       <div className="container">
-        <div className="grid items-center gap-60 lg:grid-cols-[minmax(0,753fr)_minmax(0,717fr)] lg:gap-x-130">
+        <div className="grid items-center gap-50 lg:grid-cols-[minmax(0,753fr)_minmax(0,717fr)] lg:gap-x-130">
           <div>
             <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
             <Reveal index={1}>
