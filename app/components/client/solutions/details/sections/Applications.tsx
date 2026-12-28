@@ -162,13 +162,13 @@ const Applications = ({ data }: { data: SolutionApplications }) => {
           </div>
         </Reveal>
 
-        <Reveal index={2} className="mt-80">
+        <Reveal index={2} className="mt-50 lg:mt-80">
           <div
             role="tabpanel"
             id="application-panel"
             aria-labelledby={`application-tab-${index}`}
           >
-            <div className="grid gap-60 lg:grid-cols-[minmax(0,600px)_1fr] lg:gap-x-100 min-[1900px]:gap-x-[102px]">
+            <div className="grid gap-50 lg:grid-cols-[minmax(0,600px)_1fr] lg:gap-x-100 min-[1900px]:gap-x-[102px]">
               <div className="relative isolate aspect-[600/771] overflow-hidden rounded-[10px] md:max-lg:aspect-4/3 lg:aspect-auto">
                 <div className="absolute inset-0">
                   <WipeImages directional lazy next={hovered} images={photos} active={index} sizes="(min-width: 1024px) 600px, 100vw" className="size-full" />
