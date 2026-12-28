@@ -28,7 +28,7 @@ const TeamSlider = ({ members }: { members: TeamMember[] }) => {
           1024: { slidesPerView: 3.3 },
           1280: { slidesPerView: 4 },
         }}
-        className="overflow-x-clip! overflow-y-visible! max-md:overflow-visible!"
+        className="overflow-x-clip! overflow-y-visible! max-lg:overflow-visible!"
       >
         {members.map((member, i) => (
           <SwiperSlide key={`${member.name}-${i}`}>
