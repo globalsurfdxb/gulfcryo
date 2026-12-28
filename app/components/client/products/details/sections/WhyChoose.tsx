@@ -24,14 +24,14 @@ const WhyChoose = ({ data }: { data: WhyChooseData }) => {
           </Reveal>
         </div>
 
-        <hr className="mt-30 lg:mb-50 min-[1900px]:mt-[45px] border-[#1C1C1C4D]" />
+        <hr className={`mt-30 lg:mb-50 min-[1900px]:mt-[45px] border-[#1C1C1C4D] transition-colors duration-500 calm:transition-none ${activeIndex === 0 ? "max-lg:border-transparent" : ""}`} />
 
         <div className="grid items-center gap-50 lg:grid-cols-[minmax(0,802fr)_minmax(0,680fr)] lg:gap-x-120">
           <div role="tablist" aria-label={`${data.titleOne} ${data.titleTwo}`} aria-orientation="vertical" className="[overflow-anchor:none]">
             {data.items.map((item, i) => {
               const active = activeIndex === i;
               return (
-                <Reveal key={item.title} index={i} className="max-lg:border-b max-lg:border-[#1C1C1C4D]">
+                <Reveal key={item.title} index={i} className={`max-lg:border-b transition-colors duration-500 calm:transition-none ${active || activeIndex === i + 1 ? "max-lg:border-transparent" : "max-lg:border-[#1C1C1C4D]"}`}>
                   <button
                     type="button"
                     role="tab"
