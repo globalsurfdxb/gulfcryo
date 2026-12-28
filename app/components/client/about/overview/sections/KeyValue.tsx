@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import { motion, useInView } from "motion/react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
-import { useReduceMotion } from "@/app/components/common/motionMode";
 import { keyValueData } from "../data";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import Reveal from "@/app/components/common/Reveal";
@@ -21,7 +20,6 @@ const KeyValue = ({ data }: Props) => {
 
   const sliderRef = useRef<HTMLDivElement>(null);
   const revealed = useInView(sliderRef, { once: true, margin: REVEAL_MARGIN });
-  const reduceMotion = useReduceMotion();
 
   return (
     <section className="overflow-x-clip py-140">
@@ -68,7 +66,7 @@ const KeyValue = ({ data }: Props) => {
               <SwiperSlide key={card.title}>
                 <motion.div
                   className="origin-bottom"
-                  initial={reduceMotion ? false : CARD_HIDDEN}
+                  initial={CARD_HIDDEN}
                   animate={revealed ? CARD_SHOWN : undefined}
                   transition={revealTransition(i)}
                 >

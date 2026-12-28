@@ -2,7 +2,6 @@
 
 import { Fragment, useRef, useState } from "react";
 import { motion, useInView } from "motion/react";
-import { useReduceMotion } from "@/app/components/common/motionMode";
 import { REVEAL_MARGIN, revealTransition } from "@/app/components/common/cardReveal";
 import { TEAM_HIDDEN, TEAM_SHOWN } from "./reveal";
 import TeamCard from "./TeamCard";
@@ -20,7 +19,6 @@ type RowProps = {
 const Row = ({ members, start, activeIndex, onActivate }: RowProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const revealed = useInView(ref, { once: true, margin: REVEAL_MARGIN });
-  const reduceMotion = useReduceMotion();
 
   return (
     <div ref={ref} className="grid gap-x-[9px] gap-y-30 sm:grid-cols-2 lg:grid-cols-4">
@@ -30,7 +28,7 @@ const Row = ({ members, start, activeIndex, onActivate }: RowProps) => {
           <motion.div
             key={`${member.name}-${i}`}
             className="origin-bottom pt-[11.98%]"
-            initial={reduceMotion ? false : TEAM_HIDDEN}
+            initial={TEAM_HIDDEN}
             animate={revealed ? TEAM_SHOWN : undefined}
             transition={revealTransition(j)}
           >

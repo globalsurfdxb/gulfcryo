@@ -17,9 +17,9 @@ const CountUp = ({ value, suffix = "", className = "" }: Props) => {
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || reduceMotion || inView) return;
-    el.textContent = `0${suffix}`;
-  }, [reduceMotion, inView, suffix]);
+    if (!el || (inView && !reduceMotion)) return;
+    el.textContent = `${reduceMotion ? value : 0}${suffix}`;
+  }, [reduceMotion, inView, value, suffix]);
 
   useEffect(() => {
     const el = ref.current;

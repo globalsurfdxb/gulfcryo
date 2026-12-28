@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useInView } from "motion/react";
-import { useReduceMotion } from "@/app/components/common/motionMode";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
@@ -33,9 +32,8 @@ const SectorsMobile = ({ data }: Props) => {
   // same card reveal as the partner slider
   const sliderRef = useRef<HTMLDivElement>(null);
   const revealed = useInView(sliderRef, { once: true, margin: REVEAL_MARGIN });
-  const reduceMotion = useReduceMotion();
   const reveal = (index: number) => ({
-    initial: reduceMotion ? false : CARD_HIDDEN,
+    initial: CARD_HIDDEN,
     animate: revealed ? CARD_SHOWN : undefined,
     transition: revealTransition(index),
   });

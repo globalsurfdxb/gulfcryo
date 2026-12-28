@@ -9,7 +9,6 @@ import "swiper/css";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import NavButton from "@/app/components/common/NavButton";
 import Reveal from "@/app/components/common/Reveal";
-import { useReduceMotion } from "@/app/components/common/motionMode";
 import { CARD_HIDDEN, CARD_SHOWN, REVEAL_MARGIN, revealTransition } from "@/app/components/common/cardReveal";
 import type { StoriesData } from "../types";
 
@@ -22,7 +21,6 @@ const Stories = ({ data }: { data: StoriesData }) => {
   const rowRef = useRef<HTMLDivElement>(null);
   const sliderRef = useRef<HTMLDivElement>(null);
   const revealed = useInView(sliderRef, { once: true, margin: REVEAL_MARGIN });
-  const reduceMotion = useReduceMotion();
 
   const updateEdges = (s: SwiperType) => setEdges({ start: s.isBeginning, end: s.isEnd });
 
@@ -85,7 +83,7 @@ const Stories = ({ data }: { data: StoriesData }) => {
               <SwiperSlide key={item.name} className="w-[85vw]! md:w-[46vw]! lg:w-[min(28.28vw,543px)]!">
                 <motion.div
                   className="origin-bottom"
-                  initial={reduceMotion ? false : CARD_HIDDEN}
+                  initial={CARD_HIDDEN}
                   animate={revealed ? CARD_SHOWN : undefined}
                   transition={revealTransition(i)}
                 >

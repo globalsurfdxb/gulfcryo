@@ -2,7 +2,6 @@
 
 import { useRef, useState } from "react";
 import { motion, useInView } from "motion/react";
-import { useReduceMotion } from "@/app/components/common/motionMode";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
@@ -28,7 +27,6 @@ const Delivery = ({ data }: Props) => {
   // reveal once the slider is well into view
   const sliderRef = useRef<HTMLDivElement>(null);
   const revealed = useInView(sliderRef, { once: true, margin: REVEAL_MARGIN });
-  const reduceMotion = useReduceMotion();
 
   return (
     <section className="overflow-x-clip py-140">
@@ -66,7 +64,7 @@ const Delivery = ({ data }: Props) => {
               <SwiperSlide key={`${partner.name}-${i}`} className="flex! h-auto! flex-col">
                 <motion.div
                   className="flex flex-1 flex-col origin-bottom"
-                  initial={reduceMotion ? false : CARD_HIDDEN}
+                  initial={CARD_HIDDEN}
                   animate={revealed ? CARD_SHOWN : undefined}
                   transition={revealTransition(i)}
                 >

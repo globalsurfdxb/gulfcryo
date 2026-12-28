@@ -2,7 +2,6 @@
 
 import { useRef, type ReactNode } from "react";
 import { motion, useInView } from "motion/react";
-import { useReduceMotion } from "@/app/components/common/motionMode";
 
 // tiny scroll reveal: wrap any element and it fades in, lifting a few px, once on screen.
 //   <Reveal index={1}>
@@ -32,14 +31,13 @@ type Props = {
 const Reveal = ({ index = 0, delay = 0, y = 30, show, className, children }: Props) => {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -8% 0px" });
-  const reduceMotion = useReduceMotion();
   const shown = show ?? inView;
 
   return (
     <motion.div
       ref={ref}
       className={className}
-      initial={reduceMotion ? false : { opacity: 0, y }}
+      initial={{ opacity: 0, y }}
       animate={shown ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: 0.6, ease: EASE, delay: delay + Math.min(index, MAX_STEPS) * STEP }}
     >

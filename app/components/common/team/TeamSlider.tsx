@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import { motion, useInView } from "motion/react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
-import { useReduceMotion } from "@/app/components/common/motionMode";
 import { REVEAL_MARGIN, revealTransition } from "@/app/components/common/cardReveal";
 import { TEAM_HIDDEN, TEAM_SHOWN } from "./reveal";
 import TeamCard from "./TeamCard";
@@ -15,7 +14,6 @@ const TeamSlider = ({ members }: { members: TeamMember[] }) => {
 
   const ref = useRef<HTMLDivElement>(null);
   const revealed = useInView(ref, { once: true, margin: REVEAL_MARGIN });
-  const reduceMotion = useReduceMotion();
 
   return (
     <div ref={ref} className="mt-40">
@@ -36,7 +34,7 @@ const TeamSlider = ({ members }: { members: TeamMember[] }) => {
           <SwiperSlide key={`${member.name}-${i}`}>
             <motion.div
               className="origin-bottom pt-[11.98%]"
-              initial={reduceMotion ? false : TEAM_HIDDEN}
+              initial={TEAM_HIDDEN}
               animate={revealed ? TEAM_SHOWN : undefined}
               transition={revealTransition(i)}
             >
