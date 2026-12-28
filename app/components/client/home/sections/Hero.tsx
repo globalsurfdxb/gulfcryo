@@ -2,7 +2,7 @@ import Image from "next/image";
 import { heroData } from "../data";
 import CommonButton from "@/app/components/common/CommonButton";
 import HeroReady from "@/app/components/common/HeroReady";
-import styles from "./Hero.module.css";
+import styles from "@/app/components/common/Drift.module.css";
 
 type Props = {
   data: typeof heroData;
@@ -32,7 +32,7 @@ const Hero = ({ data }: Props) => {
 
       <div className="container relative flex h-full flex-col justify-end pb-140">
         <h1 className="hero-title text-white uppercase mb-50 flex flex-col gap-[7px]">
-          <span data-intro="hero-line" className="inline-flex w-fit">{data.titleLineOne}</span>
+          <span data-intro="hero-line" className="inline-flex w-fit">{data.titleLineOne}</span>{" "}
           <span data-intro="hero-line" className="inline-flex">{data.titleLineTwo}</span>
         </h1>
         <div data-intro="hero-actions" className="flex flex-wrap gap-2.5">

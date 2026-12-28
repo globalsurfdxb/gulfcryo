@@ -4,11 +4,11 @@ import { useRef, useState } from "react";
 import { motion, useInView } from "motion/react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
-import { useReduceMotion } from "@/app/components/common/motionMode";
 import { keyValueData } from "../data";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import Reveal from "@/app/components/common/Reveal";
 import { CARD_HIDDEN, CARD_SHOWN, REVEAL_MARGIN, revealTransition } from "@/app/components/common/cardReveal";
+import ClipReveal from "@/app/components/common/ClipReveal";
 import KeyValueCard from "../sub-sections/KeyValueCard";
 import ScrollZoomImage from "@/app/components/common/ScrollZoomImage";
 
@@ -21,17 +21,16 @@ const KeyValue = ({ data }: Props) => {
 
   const sliderRef = useRef<HTMLDivElement>(null);
   const revealed = useInView(sliderRef, { once: true, margin: REVEAL_MARGIN });
-  const reduceMotion = useReduceMotion();
 
   return (
     <section className="overflow-x-clip py-140">
       <div className="container">
         <div className="grid gap-60 lg:grid-cols-[minmax(0,0.9fr)_1fr] lg:gap-x-100 min-[1900px]:gap-[104px]">
-          <Reveal>
-            <div className="relative aspect-707/878 w-full max-w-[707px] overflow-hidden rounded-[10px]">
+          <div>
+            <ClipReveal className="relative aspect-707/878 w-full max-w-[707px] overflow-hidden rounded-[10px]">
               <ScrollZoomImage src={data.image} alt={data.imageAlt} sizes="(min-width: 1024px) 45vw, 100vw" />
-            </div>
-          </Reveal>
+            </ClipReveal>
+          </div>
 
           <div className="flex flex-col lg:pt-60">
             <Reveal>
@@ -68,7 +67,7 @@ const KeyValue = ({ data }: Props) => {
               <SwiperSlide key={card.title}>
                 <motion.div
                   className="origin-bottom"
-                  initial={reduceMotion ? false : CARD_HIDDEN}
+                  initial={CARD_HIDDEN}
                   animate={revealed ? CARD_SHOWN : undefined}
                   transition={revealTransition(i)}
                 >

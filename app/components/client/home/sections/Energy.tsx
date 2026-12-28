@@ -21,13 +21,11 @@ const Energy = ({ data }: Props) => {
           </Reveal>
         </div>
 
-        <BeforeAfter
-          before={data.before}
-          after={data.after}
-          className="mt-50"
-        />
+        <Reveal index={1} className="mt-50">
+          <BeforeAfter before={data.before} after={data.after} />
+        </Reveal>
 
-        <Reveal index={3}>
+        <Reveal index={2}>
           <div className="mt-50 flex flex-wrap gap-2.5">
             {data.buttons.map((button) => (
               <CommonButton

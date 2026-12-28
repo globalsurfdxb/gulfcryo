@@ -1,9 +1,9 @@
-/* slow, endless drift on the hero image: a gentle zoom with a little x/y travel */
+/* slow, endless drift on banner images: a gentle zoom with a little x/y travel */
 .drift {
-  animation: hero-drift 20s ease-in-out infinite;
+  animation: drift 20s ease-in-out infinite;
 }
 
-@keyframes hero-drift {
+@keyframes drift {
   0%,
   100% {
     scale: 1;

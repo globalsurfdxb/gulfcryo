@@ -39,7 +39,7 @@ const Family = ({ data }: { data: FamilyData }) => {
               target={data.video ? "_blank" : undefined}
               rel={data.video ? "noopener noreferrer" : undefined}
               aria-disabled={!data.video}
-              className="group mt-40 inline-flex items-center gap-20 font-museo-sans-500 text-18 uppercase leading-none text-text-color"
+              className="group mt-40 inline-flex cursor-pointer items-center gap-20 font-museo-sans-500 text-18 uppercase leading-none text-text-color"
             >
               {data.videoLabel}
               <span className="relative flex size-[60px] items-center justify-center">

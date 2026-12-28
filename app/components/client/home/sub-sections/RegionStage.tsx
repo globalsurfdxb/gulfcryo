@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useLayoutEffect, useRef, useState, type CSSProperties, type TouchEvent } from "react";
 import { motion, useInView, useMotionValue, useTransform } from "motion/react";
 import Figure from "@/app/components/common/Figure";
+import Reveal from "@/app/components/common/Reveal";
 import { capabilityData } from "../data";
 import CommonButton from "@/app/components/common/CommonButton";
 import { STAGE_PINNED_EVENT } from "@/app/components/common/events";
@@ -134,7 +135,7 @@ const RegionStage = ({ data }: Props) => {
         className={`${styles.pin} py-70`}
       >
         <div className="container grid gap-y-50 lg:grid-cols-[minmax(0,680fr)_minmax(0,878fr)] 3xl:[@media(min-height:780px)]:grid-cols-[minmax(0,637fr)_minmax(0,921fr)] lg:items-center 3xl:gap-x-[2.6%] xl:[@media(min-height:640px)_and_(max-height:779px)]:grid-cols-2">
-          <div className="flex min-w-0 flex-col gap-[clamp(24px,5.26vw,100px)] xl:[@media(min-height:640px)]:gap-[clamp(24px,min(5.26vw,(100svh-620px)*0.5),100px)]">
+          <Reveal className="flex min-w-0 flex-col gap-[clamp(24px,5.26vw,100px)] xl:[@media(min-height:640px)]:gap-[clamp(24px,min(5.26vw,(100svh-620px)*0.5),100px)]">
             <div>
               {/* stepper (unpinned only) */}
               <ol className="mb-30 flex gap-2 xl:[@media(min-height:640px)]:hidden" aria-label="Regional capabilities">
@@ -257,7 +258,7 @@ const RegionStage = ({ data }: Props) => {
                 ))}
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* map first when stacked */}
           <div className="-order-1 min-w-0 lg:order-0">

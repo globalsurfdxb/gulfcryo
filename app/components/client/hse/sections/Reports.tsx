@@ -1,22 +1,11 @@
-import Image from "next/image";
 import Reveal from "@/app/components/common/Reveal";
 import ArrowIcon from "@/app/components/common/ArrowIcon";
 import SplitHeader from "../sub-sections/SplitHeader";
-import type { ReportChange, ReportsData } from "../types";
+import ReportRows from "../sub-sections/ReportRows";
+import type { ReportsData } from "../types";
 
-const COLS = "grid grid-cols-[minmax(0,845fr)_minmax(0,312fr)_minmax(0,286fr)] items-center min-[1900px]:grid-cols-[920px_313px_minmax(0,1fr)]";
-const GOOD = "bg-secondary";
+const COLS = "grid grid-cols-2 md:grid-cols-[minmax(0,845fr)_minmax(0,312fr)_minmax(0,286fr)] items-center min-[1900px]:grid-cols-[920px_313px_minmax(0,1fr)]";
 const BAD = "bg-[#DC2626]";
-
-const Pill = ({ change }: { change: ReportChange }) => (
-  <span className={`inline-flex h-[44px] items-center gap-[10px] rounded-[12px] px-[24px] font-museo-sans-300 text-24 leading-none text-white 3xl:h-[51px] ${change.improved ? GOOD : BAD}`}>
-    <Image src="/assets/icons/arrow-up.svg" alt="" aria-hidden="true" width={24} height={24} className={`size-5 3xl:size-6 ${change.trend === "down" ? "rotate-180" : ""}`} />
-    <span>
-      <span className="sr-only">{change.trend === "up" ? "Up " : "Down "}</span>
-      {change.value}
-    </span>
-  </span>
-);
 
 const Reports = ({ data }: { data: ReportsData }) => {
   return (
@@ -39,31 +28,20 @@ const Reports = ({ data }: { data: ReportsData }) => {
               </a>
             </div>
 
-            <div className="overflow-x-auto px-20 pt-50 pb-50 md:px-40 min-[1900px]:px-[42px] min-[1900px]:pb-[54px]">
-              <table className="block w-full min-w-[760px] text-left">
+            <div className="px-20 pt-50 pb-50 md:px-40 min-[1900px]:px-[42px] min-[1900px]:pb-[54px]">
+              <table className="block w-full text-left">
                 <thead className="block">
                   <tr className={COLS}>
-                    <th scope="col" className="pl-80 min-[1900px]:pl-[79px] font-museo-sans-700 text-24 leading-[1.3] tracking-[0.36px] text-text-color uppercase">{data.metricLabel}</th>
+                    <th scope="col" className="pl-30 max-md:sr-only lg:pl-80 min-[1900px]:pl-[79px] font-museo-sans-700 text-24 leading-[1.3] tracking-[0.36px] text-text-color uppercase">{data.metricLabel}</th>
                     {data.columns.map((col) => (
-                      <th key={col} scope="col" className="font-museo-sans-700 text-24 leading-[1.3] tracking-[0.36px] text-text-color uppercase">
+                      <th key={col} scope="col" className="max-md:pl-20 font-museo-sans-700 text-24 leading-[1.3] tracking-[0.36px] text-text-color uppercase">
                         {col}
                       </th>
                     ))}
                   </tr>
                 </thead>
                 <tbody className="mt-[24px] grid gap-20">
-                  {data.metrics.map((metric) => (
-                    <tr key={metric.label} className={`${COLS} rounded-[10px] bg-white py-20 shadow-[0_0_0_2px_#3658880D]`}>
-                      <th scope="row" className="pr-30 pl-80 min-[1900px]:pl-[79px] font-museo-sans-300 text-30 leading-[1.3] tracking-[0.36px] text-text-color">
-                        {metric.label}
-                      </th>
-                      {metric.changes.map((change, i) => (
-                        <td key={i}>
-                          <Pill change={change} />
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
+                  <ReportRows metrics={data.metrics} className={COLS} />
                 </tbody>
               </table>
 

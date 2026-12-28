@@ -387,7 +387,7 @@ const Header = ({ data }: Props) => {
               type="button"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
-              aria-controls="mobile-menu"
+              aria-controls={mobileOpen ? "mobile-menu" : undefined}
               onClick={() => setMobileOpen((open) => !open)}
               {...pressHandlers}
               className="relative flex size-9 md:size-10 cursor-pointer items-center justify-center rounded-full border border-secondary 2xl:hidden"

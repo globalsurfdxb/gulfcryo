@@ -24,16 +24,16 @@ const NewsSection = ({ data, pageSize = 6, as, className = "py-140" }: Props) =>
 
         <div className="mt-80 grid gap-x-6 gap-y-50 md:grid-cols-2 lg:grid-cols-3">
           {data.items.slice(0, count).map((item, i) => (
-            <Reveal key={item.slug} index={i % pageSize}>
-              <NewsCard {...item} />
+            <Reveal key={item.slug} index={i % 3} delay={(i % 3) * 0.04} y={40}>
+              <NewsCard {...item} as={as === "h1" ? "h2" : "h3"} />
             </Reveal>
           ))}
         </div>
 
         {count < data.items.length && (
-          <div className="mt-80 flex justify-center">
+          <Reveal className="mt-80 flex justify-center">
             <CommonButton label="Load more" variant="outline-dark" direction="down" onClick={() => setCount((c) => c + pageSize)} />
-          </div>
+          </Reveal>
         )}
       </div>
     </section>

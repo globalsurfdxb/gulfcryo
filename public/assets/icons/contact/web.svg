@@ -1,4 +1,6 @@
 <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>.a{transform-origin:14px 14px;animation:turn 3.6s ease-in-out infinite}@keyframes turn{0%,100%{transform:scaleX(1)}50%{transform:scaleX(0.45)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <circle cx="14" cy="14" r="10.5" stroke="#679F16" stroke-width="1.4"/>
-<path d="M3.5 14H24.5M14 3.5C16.8 6.4 18.2 10 18.2 14C18.2 18 16.8 21.6 14 24.5C11.2 21.6 9.8 18 9.8 14C9.8 10 11.2 6.4 14 3.5Z" stroke="#679F16" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M3.5 14H24.5" stroke="#679F16" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M14 3.5C16.8 6.4 18.2 10 18.2 14C18.2 18 16.8 21.6 14 24.5C11.2 21.6 9.8 18 9.8 14C9.8 10 11.2 6.4 14 3.5Z" stroke="#679F16" stroke-width="1.4" stroke-linejoin="round" class="a"/>
 </svg>

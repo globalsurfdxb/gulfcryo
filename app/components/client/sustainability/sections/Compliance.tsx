@@ -54,16 +54,21 @@ const Compliance = ({ data }: { data: ComplianceData }) => {
             grabCursor
             speed={800}
             slidesPerView="auto"
-            spaceBetween={70}
+            spaceBetween={20}
+            breakpoints={{
+              768: { spaceBetween: 40 },
+              1024: { spaceBetween: 60 },
+              1440: { spaceBetween: 70 },
+            }}
           >
             {data.items.map((item) => (
               <SwiperSlide key={item.title} className="w-[80vw]! md:w-[44vw]! lg:w-[min(30.2vw,580px)]!">
                 <article>
                   <div className="flex items-center gap-20">
                     {item.icon ? (
-                      <Image src={item.icon} alt="" aria-hidden="true" width={91} height={84} className="h-[84px] w-auto shrink-0 rounded-[10px]" />
+                      <Image src={item.icon} alt="" aria-hidden="true" width={91} height={84} className="h-[64px] w-auto shrink-0 3xl:h-[84px] rounded-[10px]" />
                     ) : (
-                      <span aria-hidden="true" className="h-[84px] w-[91px] shrink-0 rounded-[10px] bg-[#1C1C1C0D]" />
+                      <span aria-hidden="true" className="h-[64px] w-[70px] shrink-0 3xl:h-[84px] 3xl:w-[91px] rounded-[10px] bg-[#1C1C1C0D]" />
                     )}
                     <h3 className="font-museo-sans-300 text-30 leading-[130%] tracking-[0.012em] text-text-color">{item.title}</h3>
                   </div>

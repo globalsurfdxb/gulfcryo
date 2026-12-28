@@ -19,8 +19,8 @@ const Excellence = ({ data }: { data: ExcellenceData }) => {
   return (
     <section className="overflow-x-clip bg-cream-background py-140">
       <div className="container">
-        <div className="flex items-center justify-between gap-30">
-          <SectionTitle lightFirst titleOne={data.titleOne} titleTwo={data.titleTwo} className="flex-row! flex-wrap items-baseline gap-x-[0.25em] md:text-60" />
+        <div className="flex flex-col gap-30 md:flex-row md:items-center md:justify-between">
+          <SectionTitle lightFirst titleOne={data.titleOne} titleTwo={data.titleTwo} className="md:flex-row md:flex-wrap md:items-baseline md:gap-x-2" />
           <Reveal index={1} className="flex shrink-0 gap-2 sm:gap-2.5">
             <NavButton direction="prev" onClick={() => swiper?.slidePrev()} disabled={edges.start} />
             <NavButton direction="next" onClick={() => swiper?.slideNext()} disabled={edges.end} />

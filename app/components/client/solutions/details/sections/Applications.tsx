@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -10,16 +10,18 @@ import "swiper/css";
 import "swiper/css/free-mode";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import Reveal from "@/app/components/common/Reveal";
+import WipeImages from "@/app/components/common/WipeImages";
+import { LINE, LINES } from "@/app/components/common/lineReveal";
 import CommonButton from "@/app/components/common/CommonButton";
 import { useReduceMotion } from "@/app/components/common/motionMode";
 import type { SolutionApplications } from "../types";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 const Applications = ({ data }: { data: SolutionApplications }) => {
   const { items } = data;
   const [index, setIndex] = useState(0);
+  const [hovered, setHovered] = useState<number | null>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const swiperRef = useRef<SwiperType | null>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
@@ -27,14 +29,8 @@ const Applications = ({ data }: { data: SolutionApplications }) => {
 
   const item = items[index];
 
-  const fade = reduceMotion
-    ? {}
-    : {
-        initial: { opacity: 0 },
-        animate: { opacity: 1 },
-        exit: { opacity: 0 },
-        transition: { duration: 0.6, ease: EASE },
-      };
+  const photos = useMemo(() => items.map((app) => ({ src: app.image, alt: "" })), [items]);
+  const swap = reduceMotion ? {} : { variants: LINES, custom: 0.05, initial: "hidden", animate: "shown", exit: "gone" };
 
   const reveal = (i: number) => {
     const swiper = swiperRef.current;
@@ -73,22 +69,9 @@ const Applications = ({ data }: { data: SolutionApplications }) => {
 
   return (
     <section className="relative isolate overflow-hidden py-140 text-white">
-      <AnimatePresence initial={false}>
-        <motion.div
-          key={item.image}
-          aria-hidden="true"
-          className="absolute inset-0 -z-2"
-          {...fade}
-        >
-          <Image
-            src={item.image}
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-        </motion.div>
-      </AnimatePresence>
+      <div aria-hidden="true" className="absolute inset-0 -z-2">
+        <WipeImages lazy effect="dissolve" next={hovered} images={photos} active={index} sizes="100vw" className="size-full" />
+      </div>
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-1 bg-[#1C1C1C]/76"
@@ -102,9 +85,11 @@ const Applications = ({ data }: { data: SolutionApplications }) => {
             titleTwo={data.titleTwo}
             className="md:flex-row md:flex-wrap md:items-baseline md:gap-x-2"
           />
-          <p aria-live="polite" className="shrink-0 text-24 tracking-[0.015em]">
-            {pad(index + 1)}/{pad(items.length)}
-          </p>
+          <Reveal index={1} className="shrink-0">
+            <p aria-live="polite" className="text-24 tracking-[0.015em]">
+              {pad(index + 1)}/{pad(items.length)}
+            </p>
+          </Reveal>
         </div>
 
         <Reveal index={1} className="mt-50">
@@ -143,6 +128,7 @@ const Applications = ({ data }: { data: SolutionApplications }) => {
                         aria-controls="application-panel"
                         tabIndex={active ? 0 : -1}
                         onClick={() => select(i)}
+                        onPointerEnter={() => setHovered(i)}
                         onKeyDown={onTabKey}
                         className={`relative block cursor-pointer whitespace-nowrap pb-30 text-24 tracking-[0.015em] transition-colors duration-300 after:absolute after:inset-x-0 after:bottom-0 after:h-[5px] after:origin-left after:bg-secondary after:transition-[scale] after:duration-400 after:ease-[cubic-bezier(0.65,0,0.35,1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white calm:after:transition-none ${active ? "font-museo-sans-700 text-white after:scale-x-100" : "font-museo-sans-300 text-white/60 after:scale-x-0 hover:text-white"}`}
                       >
@@ -158,15 +144,19 @@ const Applications = ({ data }: { data: SolutionApplications }) => {
               type="button"
               ref={nextRef}
               aria-label="Next application"
-              onClick={() => select((index + 1) % items.length)}
-              className="absolute right-0 bottom-0 z-2 grid size-[60px] translate-y-1/2 cursor-pointer place-items-center rounded-full bg-secondary transition-[background-color,scale] duration-300 hover:bg-primary active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white calm:transition-none"
+              onClick={() => {
+                select((index + 1) % items.length);
+                setHovered((index + 2) % items.length);
+              }}
+              onPointerEnter={() => setHovered((index + 1) % items.length)}
+              className="absolute right-0 bottom-0 z-2 grid size-9 md:size-12 3xl:size-15 translate-y-1/2 cursor-pointer place-items-center rounded-full bg-secondary transition-[background-color,scale] duration-300 hover:bg-primary active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white calm:transition-none"
             >
               <Image
                 src="/assets/icons/btn-arrow-right-primary.svg"
                 alt=""
                 width={25}
                 height={24}
-                className="block h-6 w-auto brightness-0 invert"
+                className="block h-4 w-auto md:h-5 3xl:h-6 brightness-0 invert"
               />
             </button>
           </div>
@@ -179,34 +169,22 @@ const Applications = ({ data }: { data: SolutionApplications }) => {
             aria-labelledby={`application-tab-${index}`}
           >
             <div className="grid gap-60 lg:grid-cols-[minmax(0,600px)_1fr] lg:gap-x-100 min-[1900px]:gap-x-[102px]">
-              <div className="relative isolate aspect-[600/771] overflow-hidden rounded-[10px] max-lg:max-w-[600px] lg:aspect-auto">
-                <AnimatePresence initial={false}>
-                  <motion.div
-                    key={item.image}
-                    className="absolute inset-0"
-                    {...fade}
-                  >
-                    <Image
-                      src={item.image}
-                      alt=""
-                      fill
-                      sizes="(min-width: 1024px) 600px, 100vw"
-                      className="object-cover"
-                    />
-                  </motion.div>
-                </AnimatePresence>
+              <div className="relative isolate aspect-[600/771] overflow-hidden rounded-[10px] md:max-lg:aspect-4/3 lg:aspect-auto">
+                <div className="absolute inset-0">
+                  <WipeImages directional lazy next={hovered} images={photos} active={index} sizes="(min-width: 1024px) 600px, 100vw" className="size-full" />
+                </div>
               </div>
 
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={item.title}
-                  className="max-w-[92%] py-[11px]"
-                  {...fade}
+                  className="lg:max-w-[92%] py-[11px]"
+                  {...swap}
                 >
-                  <h3 className="font-museo-sans-500 text-50 leading-[1.1] tracking-[0.006em]">
+                  <motion.h3 variants={LINE} className="font-museo-sans-500 text-50 leading-[1.1] tracking-[0.006em]">
                     {item.title}
-                  </h3>
-                  <ul className="mt-[15px] flex flex-wrap gap-[5px]">
+                  </motion.h3>
+                  <motion.ul variants={LINE} className="mt-[15px] flex flex-wrap gap-[5px]">
                     {item.gases.map((gas) => (
                       <li
                         key={gas}
@@ -215,17 +193,17 @@ const Applications = ({ data }: { data: SolutionApplications }) => {
                         {gas}
                       </li>
                     ))}
-                  </ul>
-                  <p className="mt-30 text-description text-white/60">
+                  </motion.ul>
+                  <motion.p variants={LINE} className="mt-30 text-description text-white/60">
                     {item.description}
-                  </p>
+                  </motion.p>
 
-                  <h4 className="mt-40 font-museo-sans-700 text-30 leading-[130%] tracking-[0.012em]">
+                  <motion.h4 variants={LINE} className="mt-40 font-museo-sans-700 text-30 leading-[130%] tracking-[0.012em]">
                     {data.benefitsLabel}
-                  </h4>
+                  </motion.h4>
                   <ul className="mt-3.75 grid gap-[10px]">
                     {item.benefits.map((benefit) => (
-                      <li key={benefit} className="flex items-start gap-20">
+                      <motion.li key={benefit} variants={LINE} className="flex items-start gap-20">
                         <Image
                           src={data.bullet}
                           alt=""
@@ -237,23 +215,20 @@ const Applications = ({ data }: { data: SolutionApplications }) => {
                         <span className="text-description text-white/60">
                           {benefit}
                         </span>
-                      </li>
+                      </motion.li>
                     ))}
                   </ul>
 
-                  <h4 className="mt-40 font-museo-sans-700 text-30 leading-[130%] tracking-[0.012em]">
+                  <motion.h4 variants={LINE} className="mt-40 font-museo-sans-700 text-30 leading-[130%] tracking-[0.012em]">
                     {data.supplyModeLabel}
-                  </h4>
-                  <p className="mt-3.75 text-description text-white/60">
+                  </motion.h4>
+                  <motion.p variants={LINE} className="mt-3.75 text-description text-white/60">
                     {item.supplyMode}
-                  </p>
+                  </motion.p>
 
-                  <CommonButton
-                    label={data.cta.label}
-                    href={data.cta.href}
-                    variant="outline"
-                    className="mt-50"
-                  />
+                  <motion.div variants={LINE} className="mt-50">
+                    <CommonButton label={data.cta.label} href={data.cta.href} variant="outline" />
+                  </motion.div>
                 </motion.div>
               </AnimatePresence>
             </div>

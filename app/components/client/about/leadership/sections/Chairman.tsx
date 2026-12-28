@@ -1,7 +1,8 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, type RefObject } from "react";
 import Image from "next/image";
+import { motion } from "motion/react";
 import { chairmanData } from "../data";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import Reveal from "@/app/components/common/Reveal";
@@ -62,37 +63,78 @@ const useFullWidthGap = () => {
   return { figureRef, contentRef };
 };
 
+const STORY_REVEAL = [
+  "[&>*]:translate-y-30 [&>*]:opacity-0 [&>*]:transition-[translate,opacity] [&>*]:delay-(--d,0ms) [&>*]:duration-1000 [&>*]:ease-[cubic-bezier(0.16,1,0.3,1)]",
+  "[&>[data-shown]]:translate-y-0 [&>[data-shown]]:opacity-100",
+  "calm:[&>*]:translate-y-0 calm:[&>*]:opacity-100 calm:[&>*]:transition-none",
+].join(" ");
+
+const useStoryReveal = (contentRef: RefObject<HTMLDivElement | null>) => {
+  useEffect(() => {
+    const items = [...(contentRef.current?.firstElementChild?.children ?? [])] as HTMLElement[];
+    let opening = true;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const start = opening ? 350 : 0;
+        opening = false;
+        entries
+          .filter((entry) => entry.isIntersecting)
+          .forEach(({ target }, i) => {
+            const el = target as HTMLElement;
+            el.style.setProperty("--d", `${start + i * 140}ms`);
+            el.dataset.shown = "";
+            observer.unobserve(el);
+          });
+      },
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    items.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [contentRef]);
+};
+
 const Chairman = ({ data }: Props) => {
   const { figureRef, contentRef } = useFullWidthGap();
+  useStoryReveal(contentRef);
 
   return (
     <section className="overflow-x-clip bg-cream-background pt-page pb-140">
       <div className="relative container flow-root">
         <div ref={figureRef} className="relative mb-50 aspect-763/755 lg:float-left lg:mb-0 lg:-mt-[calc(var(--space-140)*55/140)] lg:mr-[calc(50vw-5%-min(763px,39.74vw))] lg:ml-[calc(50%-50vw)] lg:w-[min(763px,39.74vw)]">
-          <Reveal className="absolute inset-0">
-            <Image
-              src={data.image}
-              alt={data.name}
-              fill
-              preload
-              sizes="(min-width: 1920px) 763px, (min-width: 1024px) 40vw, 100vw"
-              className="object-cover object-left-top"
-            />
-            <div className="absolute inset-x-0 top-[85.44%] bottom-0 backdrop-blur-[15px] [mask-image:linear-gradient(180deg,transparent,#000_57.28%)]" />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(243,243,243,0)_48%,#F3F3F3_100%)]" />
-            <div className="absolute inset-x-20 bottom-0 md:right-auto md:left-[54%]">
+          <div className="absolute inset-0 overflow-hidden">
+            <motion.div
+              className="absolute inset-0 origin-bottom"
+              initial={{ opacity: 0, y: "9%", scale: 1.05 }}
+              whileInView={{ opacity: 1, y: "0%", scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1], opacity: { duration: 0.8, ease: "easeOut" } }}
+            >
+              <Image
+                src={data.image}
+                alt={data.name}
+                fill
+                preload
+                sizes="(min-width: 1920px) 763px, (min-width: 1024px) 40vw, 100vw"
+                className="object-cover object-left-top"
+              />
+            </motion.div>
+          </div>
+          <div className="absolute inset-x-0 top-[85.44%] bottom-0 backdrop-blur-[15px] [mask-image:linear-gradient(180deg,transparent,#000_57.28%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(243,243,243,0)_48%,#F3F3F3_100%)]" />
+          <div className="absolute inset-x-20 bottom-0 md:right-auto md:left-[54%]">
+            <Reveal show>
               <p className="font-museo-sans-700 text-32 leading-[1.1875] uppercase text-text-color">{data.name}</p>
+            </Reveal>
+            <Reveal show index={1}>
               <p className="mt-1 text-description-3 md:whitespace-nowrap text-text-color">{data.role}</p>
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
         </div>
 
         <SectionTitle as="h1" lightFirst titleOne={data.titleOne} titleTwo={data.titleTwo} />
-        <Reveal index={1}>
-          <div ref={contentRef}>
-            <RichText html={data.content} className="mt-50 lg:[&>*]:flow-root" />
-          </div>
-        </Reveal>
+        <div ref={contentRef}>
+          <RichText html={data.content} className={`mt-50 lg:[&>*]:flow-root ${STORY_REVEAL}`} />
+        </div>
       </div>
     </section>
   );

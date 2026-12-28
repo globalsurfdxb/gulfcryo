@@ -272,6 +272,12 @@ body {
   font-family: var(--font-museo-sans-300);
 }
 
+@layer base {
+  img {
+    pointer-events: none;
+  }
+}
+
 .container {
   @apply mx-auto w-full px-[16px] xl:px-[15px];
 }

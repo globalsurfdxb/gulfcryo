@@ -1,6 +1,7 @@
 import Image from "next/image";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import Reveal from "@/app/components/common/Reveal";
+import { isoDate } from "@/app/lib/isoDate";
 import ShareArticle from "./ShareArticle";
 import OtherNews from "./OtherNews";
 import type { NewsDetail, NewsItem } from "@/app/components/common/news/types";
@@ -14,10 +15,10 @@ const Article = ({ news, others }: Props) => {
   return (
     <section className="pt-page pb-140">
       <div className="container">
-        <div className="flex flex-col gap-20 border-b border-[#1C1C1C4D] pb-30 md:flex-row md:items-end md:justify-between md:gap-60">
+        <div className="flex flex-col gap-30 border-b border-[#1C1C1C4D] pb-30 md:flex-row md:items-end md:justify-between md:gap-60">
           <SectionTitle as="h1" titleOne={news.title} />
           <Reveal index={1} className="shrink-0">
-            <time className="block whitespace-nowrap font-museo-sans-700 text-24 leading-[1.3] tracking-[0.36px] uppercase text-text-color/70">{news.date}</time>
+            <time dateTime={isoDate(news.date)} className="block whitespace-nowrap font-museo-sans-700 text-24 leading-[1.3] tracking-[0.36px] uppercase text-text-color/70">{news.date}</time>
           </Reveal>
         </div>
 

@@ -13,12 +13,13 @@ type Props = {
   // next/image sizes
   sizes?: string;
   className?: string;
+  preload?: boolean;
 };
 
 // zooms in while the image crosses the screen, and back out on the way up: 100% as it enters
 // at the bottom (or at the top of the page, for an image already on the first screen),
 // 100% + amount once it has left at the top
-const ScrollZoomImage = ({ src, alt = "", amount = 0.08, sizes = "100vw", className = "" }: Props) => {
+const ScrollZoomImage = ({ src, alt = "", amount = 0.08, sizes = "100vw", className = "", preload = false }: Props) => {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReduceMotion();
   const { scrollY } = useScroll();
@@ -52,7 +53,7 @@ const ScrollZoomImage = ({ src, alt = "", amount = 0.08, sizes = "100vw", classN
   return (
     <div ref={ref} aria-hidden={alt ? undefined : true} className={`absolute inset-0 overflow-hidden ${className}`}>
       <motion.div style={{ scale }} className="absolute inset-0 will-change-transform">
-        <Image src={src} alt={alt} fill sizes={sizes} className="pointer-events-none object-cover" />
+        <Image src={src} alt={alt} fill preload={preload} sizes={sizes} className="pointer-events-none object-cover" />
       </motion.div>
     </div>
   );

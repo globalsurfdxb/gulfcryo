@@ -9,7 +9,7 @@ import "swiper/css";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import NavButton from "@/app/components/common/NavButton";
 import Reveal from "@/app/components/common/Reveal";
-import { useReduceMotion } from "@/app/components/common/motionMode";
+import styles from "@/app/components/common/Breathe.module.css";
 import { CARD_HIDDEN, CARD_SHOWN, REVEAL_MARGIN, revealTransition } from "@/app/components/common/cardReveal";
 import type { StoriesData } from "../types";
 
@@ -22,7 +22,6 @@ const Stories = ({ data }: { data: StoriesData }) => {
   const rowRef = useRef<HTMLDivElement>(null);
   const sliderRef = useRef<HTMLDivElement>(null);
   const revealed = useInView(sliderRef, { once: true, margin: REVEAL_MARGIN });
-  const reduceMotion = useReduceMotion();
 
   const updateEdges = (s: SwiperType) => setEdges({ start: s.isBeginning, end: s.isEnd });
 
@@ -39,14 +38,15 @@ const Stories = ({ data }: { data: StoriesData }) => {
     <section className="relative isolate overflow-x-clip py-140 text-white">
       <Image src={data.background} alt="" fill sizes="100vw" className="-z-30 object-cover" />
       <div aria-hidden="true" className="absolute inset-0 -z-20 bg-[#1C1C1CCC]" />
-      <Image
-        src="/assets/images/people/impact/bg.svg"
-        alt=""
-        aria-hidden="true"
-        width={1033}
-        height={1142}
-        className="pointer-events-none absolute top-0 right-0 -z-10 h-full w-auto max-w-none"
-      />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <Image
+          src="/assets/images/people/impact/bg.svg"
+          alt=""
+          width={1033}
+          height={1142}
+          className={`${styles.breathe} ${styles.more} absolute top-0 right-0 h-full w-auto max-w-none origin-right`}
+        />
+      </div>
 
       <div className="container">
         <div ref={rowRef} className="flex flex-col gap-30 md:flex-row md:items-center md:justify-between">
@@ -82,10 +82,10 @@ const Stories = ({ data }: { data: StoriesData }) => {
             spaceBetween={20}
           >
             {data.items.map(({ shade = [31.78, 114.45], ...item }, i) => (
-              <SwiperSlide key={item.name} className="w-[85vw]! md:w-[46vw]! lg:w-[min(28.28vw,543px)]!">
+              <SwiperSlide key={item.name} className="w-[85vw]! md:w-[46vw]! xl:w-[min(28.28vw,543px)]!">
                 <motion.div
                   className="origin-bottom"
-                  initial={reduceMotion ? false : CARD_HIDDEN}
+                  initial={CARD_HIDDEN}
                   animate={revealed ? CARD_SHOWN : undefined}
                   transition={revealTransition(i)}
                 >
@@ -96,7 +96,7 @@ const Stories = ({ data }: { data: StoriesData }) => {
                       src={item.image}
                       alt={item.name}
                       fill
-                      sizes="(min-width: 1024px) 543px, (min-width: 768px) 46vw, 85vw"
+                      sizes="(min-width: 1280px) 543px, (min-width: 768px) 46vw, 85vw"
                       className="-z-20 object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 calm:transition-none"
                     />
                     <div
@@ -109,7 +109,7 @@ const Stories = ({ data }: { data: StoriesData }) => {
                     <h3 className="font-museo-sans-500 text-30 leading-[1.3] tracking-[0.012em]">{item.name}</h3>
                     <p className="mt-[9px] font-museo-sans-500 text-15 leading-none tracking-[0.02em]">{item.role}</p>
                     <blockquote
-                      className={`relative mt-20 flex min-h-[146px] min-[1900px]:mt-[23px] items-center rounded-[8px] bg-[#EBF4FF30] px-20 py-20 min-[1900px]:h-[146px] min-[1900px]:py-[15px] backdrop-blur-[30px]`}
+                      className={`relative mt-20 flex min-h-[clamp(96px,7.69vw,146px)] min-[1900px]:mt-[23px] items-center rounded-[8px] bg-[#EBF4FF30] px-20 py-20 min-[1900px]:h-[146px] min-[1900px]:py-[15px] backdrop-blur-[30px]`}
                     >
                       <Image src="/assets/images/people/impact/card-border.svg" alt="" aria-hidden="true" fill unoptimized className="pointer-events-none" />
                       <p className="relative text-description tracking-[0.019em] text-white">&quot; {item.quote}&quot;</p>

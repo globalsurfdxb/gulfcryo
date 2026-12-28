@@ -18,13 +18,13 @@ const FocusAreas = ({ data }: { data: FocusAreasData }) => {
       <div className="container">
         <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} className="md:flex-row md:flex-wrap md:items-baseline md:gap-x-2" />
 
-        <Reveal index={1}>
-          <ul className="mt-50">
-            {data.items.map((item, i) => {
-              const active = i === open;
-              return (
-                <li
-                  key={item.title}
+        <ul className="mt-50">
+          {data.items.map((item, i) => {
+            const active = i === open;
+            return (
+              <li key={item.title}>
+                <Reveal
+                  index={i}
                   className={`relative isolate grid grid-cols-[44px_minmax(0,1fr)_auto] items-center gap-x-20 overflow-hidden px-20 py-30 transition-[color,height,border-radius] md:px-30 lg:grid-cols-[66px_max-content_minmax(0,1fr)_auto] lg:gap-x-0 lg:py-0 ${GROW} ${active ? "rounded-[10px] text-white lg:h-[193px]" : "rounded-none text-[#1C1C1C] lg:h-[100px] min-[1900px]:h-[108px]"}`}
                 >
                   <div
@@ -44,8 +44,8 @@ const FocusAreas = ({ data }: { data: FocusAreasData }) => {
                       <div className="absolute inset-0 bg-[#1C1C1C91]" />
                     </div>
                   </div>
-                  <span aria-hidden="true" className={`absolute inset-x-0 bottom-0 h-px bg-[#1C1C1C4D] transition-opacity ${EASE} ${active ? "opacity-0" : "opacity-100"}`} />
-
+                  <span aria-hidden="true" className={`absolute inset-x-0 bottom-0 h-px bg-[#1C1C1C4D] transition-opacity ${EASE} ${active || i + 1 === open ? "opacity-0" : "opacity-100"}`} />
+  
                   <h3 className="col-span-2 grid grid-cols-subgrid">
                     <button
                       type="button"
@@ -59,7 +59,7 @@ const FocusAreas = ({ data }: { data: FocusAreasData }) => {
                       <span className="font-museo-sans-300 text-30 leading-[130%] tracking-[0.012em]">{item.title}</span>
                     </button>
                   </h3>
-
+  
                   <div
                     id={`focus-area-panel-${i}`}
                     role="region"
@@ -68,7 +68,7 @@ const FocusAreas = ({ data }: { data: FocusAreasData }) => {
                   >
                     <p className="min-h-0 overflow-hidden pt-20 text-description text-white/80 lg:max-w-[calc(640px+var(--space-140))] lg:pt-0 lg:pr-30 lg:pl-140 min-[1900px]:max-w-[785px] min-[1900px]:pl-[145px]">{item.description}</p>
                   </div>
-
+  
                   <span
                     aria-hidden="true"
                     className={`relative col-start-3 row-start-1 grid size-[40px] place-items-center rounded-full border-[1.5px] transition-colors lg:col-start-4 ${EASE} ${active ? "border-white text-white" : "border-[#1C1C1C] text-[#1C1C1C]"}`}
@@ -76,11 +76,11 @@ const FocusAreas = ({ data }: { data: FocusAreasData }) => {
                     <span className="absolute h-[1.5px] w-[18px] bg-current" />
                     <span className={`absolute h-[18px] w-[1.5px] bg-current transition-[scale] ${EASE} ${active ? "scale-y-0" : "scale-y-100"}`} />
                   </span>
-                </li>
-              );
-            })}
-          </ul>
-        </Reveal>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

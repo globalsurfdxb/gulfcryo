@@ -63,7 +63,7 @@ const SlideOver = ({ before, children }: Props) => {
   });
   // tied straight to scroll (Lenis smooths it): a short pause on the frozen page first, then the
   // rise; it lands exactly as the pin ends, so it carries straight on scrolling with no hold at the top
-  const y = useTransform(scrollYProgress, [0, 0.18, 1], ["100%", "100%", "0%"]);
+  const y = useTransform(scrollYProgress, [0, 0.18, 1], ["100svh", "100svh", "0svh"]);
   const shade = useTransform(scrollYProgress, [0, 0.18, 1], [0, 0, 1]);
 
   // header steps aside while pinned

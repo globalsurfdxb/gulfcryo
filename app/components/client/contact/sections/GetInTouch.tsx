@@ -12,15 +12,15 @@ const GetInTouch = ({ data }: { data: ContactData }) => {
         <Reveal index={1}>
           <p className="mt-80 text-24 leading-[130%] font-museo-sans-300 text-text-color/60 tracking-[0.015em]">
             {data.intro}{" "}
-            <a href={`mailto:${data.email}`} className="font-museo-sans-700 text-primary underline-offset-4 hover:underline">
+            <a href={`mailto:${data.email.replace(/\.$/, "")}`} className="font-museo-sans-700 text-primary underline-offset-4 hover:underline">
               {data.email}
             </a>
           </p>
         </Reveal>
 
-        <Reveal index={2} className="mt-30">
+        <div className="mt-30">
           <ContactForm data={data.form} />
-        </Reveal>
+        </div>
       </div>
     </section>
   );

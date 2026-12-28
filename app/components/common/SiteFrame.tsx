@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { preload } from "react-dom";
+import { SITE_NAME, SITE_URL, robots } from "@/app/lib/seo";
 import LenisProvider from "@/app/components/providers/LenisProvider";
 import Header from "@/app/components/common/Header";
 import Footer from "@/app/components/common/Footer";
@@ -9,10 +11,10 @@ import { headerData, footerData } from "@/app/components/common/data";
 
 // shared by the / and /v2 root layouts
 export const siteMetadata: Metadata = {
-  title: "Gulf Cryo",
-  description: "Gulf Cryo",
-  // staging only: noindex (+ header in next.config.ts), remove at launch
-  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
+  description: "Gulf Cryo supplies industrial, medical and specialty gases across the Middle East.",
+  robots,
 };
 
 export const siteViewport: Viewport = {
@@ -29,20 +31,26 @@ type Props = {
   children: ReactNode;
 };
 
-const SiteFrame = ({ alwaysAnimate = false, intro = true, children }: Props) => (
-  <html lang="en" className="h-full antialiased" data-motion={alwaysAnimate ? "always" : undefined}>
-    <body className="min-h-full flex flex-col">
-      <MotionModeProvider alwaysAnimate={alwaysAnimate}>
-        <LenisProvider alwaysAnimate={alwaysAnimate}>
-          {showIntro && intro && <Intro />}
-          <Header data={headerData} />
-          {/* page content slides up off the footer, which waits underneath (footer reveal) */}
-          <main className="relative z-10 bg-background shadow-[0_24px_48px_rgb(0_0_0/0.18)]">{children}</main>
-          <Footer data={footerData} />
-        </LenisProvider>
-      </MotionModeProvider>
-    </body>
-  </html>
-);
+const FONTS = [100, 300, 500, 700].map((weight) => `/assets/fonts/museosans_${weight}.woff2`);
+
+const SiteFrame = ({ alwaysAnimate = false, intro = true, children }: Props) => {
+  FONTS.forEach((href) => preload(href, { as: "font", type: "font/woff2", crossOrigin: "anonymous" }));
+
+  return (
+    <html lang="en" className="h-full antialiased" data-motion={alwaysAnimate ? "always" : undefined}>
+      <body className="min-h-full flex flex-col">
+        <MotionModeProvider alwaysAnimate={alwaysAnimate}>
+          <LenisProvider alwaysAnimate={alwaysAnimate}>
+            {showIntro && intro && <Intro />}
+            <Header data={headerData} />
+            {/* page content slides up off the footer, which waits underneath (footer reveal) */}
+            <main className="relative z-10 bg-background shadow-[0_24px_48px_rgb(0_0_0/0.18)]">{children}</main>
+            <Footer data={footerData} />
+          </LenisProvider>
+        </MotionModeProvider>
+      </body>
+    </html>
+  );
+};
 
 export default SiteFrame;

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/app/components/common/Reveal";
+import { isoDate } from "@/app/lib/isoDate";
 import CommonButton from "@/app/components/common/CommonButton";
 import type { NewsItem } from "@/app/components/common/news/types";
 
@@ -36,7 +37,7 @@ const OtherNews = ({ items }: Props) => {
                 </div>
                 <div className="mt-2.5 flex items-center justify-between gap-20">
                   <span className="font-museo-sans-700 text-19 leading-[1.52631579] tracking-[0.36px] uppercase text-secondary">{item.category}</span>
-                  <time className="whitespace-nowrap font-museo-sans-700 text-16 leading-[1.8125] tracking-[0.36px] uppercase text-text-color/70">{item.date}</time>
+                  <time dateTime={isoDate(item.date)} className="whitespace-nowrap font-museo-sans-700 text-16 leading-[1.8125] tracking-[0.36px] uppercase text-text-color/70">{item.date}</time>
                 </div>
                 <h3 className={`mt-[15px] font-museo-sans-300 text-24 leading-[1.3] text-text-color transition-colors group-hover:text-primary group-focus-visible:text-primary ${EASE}`}>
                   {item.title}

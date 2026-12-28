@@ -9,16 +9,19 @@ const Applications = ({ data }: { data: ApplicationsData }) => {
       <div className="container">
         <SectionTitle titleOne={data.title} />
 
-        <div className="mt-50 grid auto-rows-fr gap-x-[26px] gap-y-40 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-50 grid auto-rows-fr gap-x-2.5 sm:gap-x-[26px] gap-y-40 sm:grid-cols-2 lg:grid-cols-3 max-sm:-mx-[16px] max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-[16px] max-sm:auto-cols-[83%] max-sm:grid-flow-col max-sm:overflow-x-auto max-sm:px-[16px] max-sm:scrollbar-hide">
           {data.items.map((item, i) => (
-            <Reveal key={item.title} index={i % 3} className="h-full">
+            <Reveal key={item.title} index={i % 3} className="h-full max-sm:snap-start">
               <article className="group flex h-full flex-col overflow-hidden rounded-[10px] bg-cream-background transition-colors duration-500 hover:bg-primary calm:transition-none">
                 <div className="flex-1 px-30 pt-40 pb-30">
                   <div className="flex items-center gap-20">
-                    <span
+                    <Image
+                      src={item.icon}
+                      alt=""
                       aria-hidden="true"
-                      style={{ maskImage: `url("${item.icon}")` }}
-                      className="size-[32px] shrink-0 bg-primary mask-contain mask-center mask-no-repeat transition-colors duration-500 group-hover:bg-white calm:transition-none"
+                      width={32}
+                      height={32}
+                      className="size-[32px] shrink-0 transition-[filter] duration-500 group-hover:brightness-0 group-hover:invert calm:transition-none"
                     />
                     <h3 className="font-museo-sans-500 text-24 uppercase min-[1900px]:whitespace-nowrap leading-[1.3] tracking-[0.015em] text-text-color transition-colors duration-500 group-hover:text-white calm:transition-none">
                       {item.title}
