@@ -1,6 +1,7 @@
 import SectionTitle from "@/app/components/common/SectionTitle";
 import Reveal from "@/app/components/common/Reveal";
 import CommonButton from "@/app/components/common/CommonButton";
+import ClipReveal from "@/app/components/common/ClipReveal";
 import ScrollZoomImage from "@/app/components/common/ScrollZoomImage";
 import type { SpecificationsData } from "../types";
 
@@ -19,11 +20,9 @@ const Specifications = ({ data }: { data: SpecificationsData }) => {
             </Reveal>
           </div>
 
-          <Reveal>
-            <div className="relative aspect-[717/576] overflow-hidden rounded-[10px]">
-              <ScrollZoomImage src={data.image} alt={data.imageAlt} sizes="(min-width: 1900px) 717px, (min-width: 1024px) 38vw, 100vw" />
-            </div>
-          </Reveal>
+          <ClipReveal to="left" className="relative aspect-[717/576] w-full overflow-hidden rounded-[10px]">
+            <ScrollZoomImage src={data.image} alt={data.imageAlt} sizes="(min-width: 1900px) 717px, (min-width: 1024px) 38vw, 100vw" />
+          </ClipReveal>
         </div>
       </div>
     </section>
