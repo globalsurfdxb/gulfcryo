@@ -24,7 +24,7 @@ const NetworkStrip = ({ images }: { images: NetworkData["images"] }) => {
   const run = [...images, ...images];
 
   return (
-    <div ref={ref} className="mt-60">
+    <div ref={ref} className="mt-50 lg:mt-60">
       <motion.div
         initial="hidden"
         animate={inView || reduceMotion ? "shown" : "hidden"}
