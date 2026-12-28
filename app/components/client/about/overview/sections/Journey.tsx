@@ -70,7 +70,8 @@ const Journey = ({ data }: Props) => {
             grabCursor
             speed={800}
             slidesPerView="auto"
-            spaceBetween={30}
+            spaceBetween={10}
+            breakpoints={{ 1024: { spaceBetween: 30 } }}
           >
             {data.slides.map((slide, i) => (
               <SwiperSlide key={i} className="w-[82vw]! md:w-[62vw]! lg:w-[min(50.68vw,973px)]!">
