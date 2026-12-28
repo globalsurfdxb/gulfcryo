@@ -34,7 +34,7 @@ const KeyValue = ({ data }: Props) => {
             </Reveal>
             <SectionTitle lightFirst titleOne={data.titleOne} titleTwo={data.titleTwo} className="mt-40 lg:mt-70" />
             <Reveal index={1}>
-              <p className="mt-50 text-description text-text-color/60">{data.description}</p>
+              <p className="mt-30 lg:mt-50 text-description text-text-color/60">{data.description}</p>
             </Reveal>
           </div>
 
