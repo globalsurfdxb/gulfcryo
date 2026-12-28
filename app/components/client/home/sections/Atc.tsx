@@ -33,7 +33,9 @@ const Atc = ({ data }: Props) => {
           </Reveal>
         </div>
 
-        <AtcMedia steps={data.steps} />
+        <Reveal index={1}>
+          <AtcMedia steps={data.steps} />
+        </Reveal>
       </div>
     </section>
   );
