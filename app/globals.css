@@ -135,8 +135,8 @@ input:-webkit-autofill:active {
 /* fluid: 40px at 1900px → 22px at 410px (linear) */
 --text-40: clamp(22px, 22px + (100vw - 410px) * 18 / 1490, 40px);
 
-/* fluid: 32px → 22px */
---text-32: clamp(22px, 22px + (100vw - 420px) * 10 / 1480, 32px);
+/* fluid: 32px → 20px */
+--text-32: clamp(20px, 20px + (100vw - 420px) * 12 / 1480, 32px);
 
 /* fluid: 30px → 22px */
 --text-30: clamp(22px, 22px + (100vw - 420px) * 8 / 1480, 30px);
