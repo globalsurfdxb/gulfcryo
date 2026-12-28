@@ -79,29 +79,30 @@ const BeforeAfter = ({ before, after, initial = 37.8, className = "" }: Props) =
       </div>
 
       {/* divider with wide hit area */}
-      <div
-        role="slider"
-        tabIndex={0}
-        aria-label="Compare before and after"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={Math.round(position)}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={() => setDragging(false)}
-        onPointerCancel={() => setDragging(false)}
-        onKeyDown={onKeyDown}
-        style={{ left: `${position}%` }}
-        className={`group absolute inset-y-0 z-10 flex w-10 -translate-x-1/2 touch-none justify-center outline-none ${dragging ? "cursor-grabbing" : "cursor-grab"}`}
-      >
-        <span aria-hidden="true" className="h-full w-[3px] bg-white" />
-        {/* handle */}
-        <span
-          aria-hidden="true"
-          className="absolute top-1/2 left-1/2 flex h-[46px] w-[18px] md:h-[63px] md:w-[23px] -translate-1/2 items-center justify-center rounded-[61px] bg-white text-text-color shadow-sm group-focus-visible:ring-2 group-focus-visible:ring-secondary"
+      <div className="pointer-events-none absolute inset-0 z-10" style={{ transform: `translateX(${position}%)` }}>
+        <div
+          role="slider"
+          tabIndex={0}
+          aria-label="Compare before and after"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(position)}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={() => setDragging(false)}
+          onPointerCancel={() => setDragging(false)}
+          onKeyDown={onKeyDown}
+          className={`group pointer-events-auto absolute inset-y-0 left-0 flex w-10 -translate-x-1/2 touch-none justify-center outline-none ${dragging ? "cursor-grabbing" : "cursor-grab"}`}
         >
-          <Image src="/assets/icons/left-arrow-tip.svg" alt="" width={8} height={13} draggable={false} className="h-[10px] w-auto shrink-0 pointer-events-none md:h-[13px]" />
-        </span>
+          <span aria-hidden="true" className="h-full w-[3px] bg-white" />
+          {/* handle */}
+          <span
+            aria-hidden="true"
+            className="absolute top-1/2 left-1/2 flex h-[46px] w-[18px] md:h-[63px] md:w-[23px] -translate-1/2 items-center justify-center rounded-[61px] bg-white text-text-color shadow-sm group-focus-visible:ring-2 group-focus-visible:ring-secondary"
+          >
+            <Image src="/assets/icons/left-arrow-tip.svg" alt="" width={8} height={13} draggable={false} className="h-[10px] w-auto shrink-0 pointer-events-none md:h-[13px]" />
+          </span>
+        </div>
       </div>
     </div>
   );
