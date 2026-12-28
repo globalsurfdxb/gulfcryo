@@ -25,7 +25,7 @@ const NewsSection = ({ data, pageSize = 6, as, className = "py-140" }: Props) =>
         <div className="mt-80 grid gap-x-6 gap-y-50 md:grid-cols-2 lg:grid-cols-3">
           {data.items.slice(0, count).map((item, i) => (
             <Reveal key={item.slug} index={i % pageSize}>
-              <NewsCard {...item} />
+              <NewsCard {...item} as={as === "h1" ? "h2" : "h3"} />
             </Reveal>
           ))}
         </div>

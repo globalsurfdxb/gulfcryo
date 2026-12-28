@@ -6,7 +6,7 @@ const EASE = "duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] calm:transition-none
 const ON = "group-hover:opacity-100 group-focus-visible:opacity-100";
 const OFF = "group-hover:opacity-0 group-focus-visible:opacity-0";
 
-const NewsCard = ({ slug, category, date, title, excerpt, image }: NewsItem) => {
+const NewsCard = ({ slug, category, date, title, excerpt, image, as: Heading = "h3" }: NewsItem & { as?: "h2" | "h3" }) => {
   return (
     <Link
       href={`/news/${slug}`}
@@ -17,7 +17,7 @@ const NewsCard = ({ slug, category, date, title, excerpt, image }: NewsItem) => 
           <span className="font-museo-sans-700 text-19 leading-[1.4] md:leading-[1.52631579] tracking-[0.01895em] uppercase text-secondary">{category}</span>
           <time className={`whitespace-nowrap font-museo-sans-700 text-16 leading-[1.8125] tracking-[0.0225em] uppercase text-text-color/70 transition-colors group-hover:text-white group-focus-visible:text-white ${EASE}`}>{date}</time>
         </div>
-        <h3 className={`mt-40 font-museo-sans-300 text-24 leading-[1.3] text-text-color transition-colors group-hover:text-white group-focus-visible:text-white ${EASE}`}>{title}</h3>
+        <Heading className={`mt-40 font-museo-sans-300 text-24 leading-[1.3] text-text-color transition-colors group-hover:text-white group-focus-visible:text-white ${EASE}`}>{title}</Heading>
         <p
           className={`mt-2.5 text-description text-text-color/60 transition-colors group-hover:text-white group-focus-visible:text-white ${EASE}`}
           dangerouslySetInnerHTML={{ __html: excerpt }}
