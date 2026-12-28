@@ -12,7 +12,7 @@ const Presence = ({ data }: { data: PresenceData }) => (
       <Reveal index={1}>
         <p className="mt-30 max-w-[705px] text-description text-white/60">{data.description}</p>
       </Reveal>
-      <dl className="mt-100 flex flex-col gap-40 sm:flex-row sm:justify-between sm:gap-30">
+      <dl className="mt-50 lg:mt-100 flex flex-col gap-40 sm:flex-row sm:justify-between sm:gap-30">
         {data.stats.map((stat, i) => (
           <Reveal key={stat.label} index={i + 2} className="flex flex-col-reverse">
             <dt className="mt-1 lg:mt-20 text-subtitle text-white">{stat.label}</dt>
