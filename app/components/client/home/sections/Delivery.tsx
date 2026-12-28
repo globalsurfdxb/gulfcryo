@@ -30,7 +30,7 @@ const Delivery = ({ data }: Props) => {
 
   return (
     <section className="overflow-x-clip py-140">
-      <div className="container md:overflow-hidden">
+      <div className="container lg:overflow-hidden">
         <div className="flex flex-col max-md:gap-30 md:flex-row md:items-end justify-between gap-20">
           <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
           <Reveal index={1} className="shrink-0">
@@ -58,7 +58,7 @@ const Delivery = ({ data }: Props) => {
               768: { slidesPerView: 2 },
               1280: { slidesPerView: 3 },
             }}
-            className="mt-50 max-md:!overflow-visible"
+            className="mt-50 max-lg:!overflow-visible"
           >
             {data.partners.map((partner, i) => (
               <SwiperSlide key={`${partner.name}-${i}`} className="flex! h-auto! flex-col">
