@@ -1,18 +1,19 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import { purposeData } from "../data";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import Reveal from "@/app/components/common/Reveal";
 import WipeImages from "@/app/components/common/WipeImages";
+import StackedPanel from "@/app/components/common/StackedPanel";
+import useStackedTabs from "@/app/components/common/useStackedTabs";
 
 type Props = {
   data: typeof purposeData;
 };
 
 const Purpose = ({ data }: Props) => {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const { activeIndex, setActiveIndex, hover, select } = useStackedTabs("purpose");
 
   return (
     <section className="overflow-x-clip bg-cream-background py-140">
@@ -24,8 +25,8 @@ const Purpose = ({ data }: Props) => {
           </Reveal>
         </div>
 
-        <div className="mt-100 grid gap-60 lg:grid-cols-[minmax(0,819fr)_minmax(0,686fr)] lg:gap-x-90">
-          <div role="tablist" aria-label={data.title}>
+        <div className="mt-40 grid gap-60 lg:mt-100 lg:grid-cols-[minmax(0,819fr)_minmax(0,686fr)] lg:gap-x-90">
+          <div role="tablist" aria-label={data.title} className="[overflow-anchor:none]">
             {data.tabs.map((tab, i) => {
               const active = activeIndex === i;
               return (
@@ -35,12 +36,12 @@ const Purpose = ({ data }: Props) => {
                     role="tab"
                     id={`purpose-tab-${i}`}
                     aria-selected={active}
-                    aria-controls="purpose-panel"
-                    onPointerEnter={() => setActiveIndex(i)}
+                    aria-controls={`purpose-panel purpose-panel-${i}`}
+                    onPointerEnter={(event) => hover(event, i)}
                     onFocus={() => setActiveIndex(i)}
                     onMouseDown={(event) => event.preventDefault()}
-                    onClick={() => setActiveIndex(i)}
-                    className={`relative isolate flex w-full cursor-default items-center max-h-[168px] py-40 pr-60 text-left uppercase transition-colors calm:transition-none ${active ? "text-white delay-220 duration-250" : "text-text-color/60 duration-400"}`}
+                    onClick={(event) => select(event.currentTarget, i)}
+                    className={`relative isolate flex w-full scroll-mt-(--header-h) cursor-pointer items-center lg:cursor-default max-h-[168px] py-40 pr-60 text-left uppercase transition-colors calm:transition-none ${active ? "text-white delay-220 duration-250" : "text-text-color/60 duration-400"}`}
                   >
                     <span
                       aria-hidden="true"
@@ -65,17 +66,21 @@ const Purpose = ({ data }: Props) => {
                       className={`size-14 shrink-0 transition-[filter] calm:transition-none md:size-18 3xl:size-25 ${active ? "brightness-0 invert delay-350 duration-250" : "duration-400"}`}
                     />
                   </button>
+
+                  <StackedPanel prefix="purpose" index={i} active={active} image={tab.image} imageAlt={tab.imageAlt} photoClassName="mt-20 aspect-1032/680">
+                    <p className="mt-20 pb-40 text-description-3 text-text-color/70">{tab.text}</p>
+                  </StackedPanel>
                 </Reveal>
               );
             })}
           </div>
 
-          <Reveal index={1}>
+          <Reveal index={1} className="max-lg:hidden">
             <div id="purpose-panel" role="tabpanel" aria-labelledby={`purpose-tab-${activeIndex}`}>
               <WipeImages
                 images={data.tabs.map((tab) => ({ src: tab.image, alt: tab.imageAlt }))}
                 active={activeIndex}
-                sizes="(min-width: 1024px) 40vw, 100vw"
+                sizes="40vw"
                 className="aspect-1032/680 rounded-[10px]"
               />
               <div className="mt-30 grid">
