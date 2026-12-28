@@ -41,7 +41,7 @@ const Journey = ({ data }: Props) => {
     <section className="overflow-x-clip py-140">
       <div className="container">
         <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
-        <div ref={rowRef} className="flex flex-col gap-30 md:flex-row md:items-end md:justify-between">
+        <div ref={rowRef} className="mt-30 flex flex-col gap-30 md:flex-row xl:mt-0 md:items-end md:justify-between">
           <Reveal index={1}>
             <p className="text-description text-[#575757]">{data.quote}</p>
           </Reveal>
