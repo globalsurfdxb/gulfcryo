@@ -39,7 +39,7 @@ const Compliance = ({ data }: { data: ComplianceData }) => {
           </Reveal>
         </div>
 
-        <Reveal index={2} className="mt-60 mr-[calc(50%-50vw)]">
+        <Reveal index={2} className="mt-50 lg:mt-60 mr-[calc(50%-50vw)]">
           <Swiper
             onSwiper={(s) => {
               setSwiper(s);
