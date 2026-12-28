@@ -23,7 +23,7 @@ const NotFoundView = () => (
           to our company overview.
         </p>
       </Reveal>
-      <Reveal index={2} className="mt-60 flex flex-wrap gap-20">
+      <Reveal index={2} className="mt-30 lg:mt-60 flex flex-wrap gap-20">
         <CommonButton label="Back to home" href="/" />
         <CommonButton label="Company overview" href="/about/overview" variant="outline-dark" />
       </Reveal>
