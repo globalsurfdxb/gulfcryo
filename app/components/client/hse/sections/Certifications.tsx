@@ -34,7 +34,7 @@ const Certifications = ({ data }: { data: CertificationsData }) => {
             grabCursor
             speed={800}
             slidesPerView="auto"
-            className="max-md:overflow-visible!"
+            className="max-lg:overflow-visible!"
           >
             {data.items.map((item, i) => (
               <SwiperSlide key={`${item.title}-${i}`} className={`h-auto! w-auto! ${i > 0 ? "border-l border-[#1C1C1C33]" : ""}`}>
