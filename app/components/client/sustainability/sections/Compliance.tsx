@@ -60,6 +60,7 @@ const Compliance = ({ data }: { data: ComplianceData }) => {
               1024: { spaceBetween: 60 },
               1440: { spaceBetween: 70 },
             }}
+            className="max-lg:overflow-visible!"
           >
             {data.items.map((item) => (
               <SwiperSlide key={item.title} className="w-[80vw]! md:w-[44vw]! lg:w-[min(30.2vw,580px)]!">
