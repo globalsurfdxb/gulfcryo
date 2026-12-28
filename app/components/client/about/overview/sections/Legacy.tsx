@@ -17,7 +17,7 @@ const Legacy = ({ data }: Props) => {
           <div className="md:max-xl:col-span-2 md:max-xl:mr-[calc(100vw-100%)]">
             <SectionTitle as="h1" titleOne={data.titleOne} titleTwo={data.titleTwo} />
             <Reveal index={1}>
-              <p className="mt-50 max-w-[64ch] md:max-xl:max-w-none text-description text-text-color/60">{data.description}</p>
+              <p className="mt-30 lg:mt-50 max-w-[64ch] md:max-xl:max-w-none text-description text-text-color/60">{data.description}</p>
             </Reveal>
           </div>
 
