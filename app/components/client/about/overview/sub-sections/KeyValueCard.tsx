@@ -16,7 +16,7 @@ const KeyValueCard = ({ value, still, title, text, image, icon, active, play, on
     <div
       onPointerEnter={onActivate}
       onClick={onActivate}
-      className={`relative isolate flex aspect-392/621 flex-col overflow-hidden rounded-[10px] text-white ${active ? styles.active : ""}`}
+      className={`relative isolate flex min-h-[362px] flex-col md:min-h-[450px] max-lg:h-full lg:aspect-392/621 lg:min-h-0 overflow-hidden rounded-[10px] text-white ${active ? styles.active : ""}`}
     >
       <Image src={image} alt="" fill sizes="(min-width: 1280px) 25vw, (min-width: 768px) 40vw, 85vw" className="-z-20 object-cover" />
 

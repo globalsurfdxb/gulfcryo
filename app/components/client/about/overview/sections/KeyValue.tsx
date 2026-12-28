@@ -65,9 +65,9 @@ const KeyValue = ({ data }: Props) => {
             className="max-md:overflow-visible!"
           >
             {data.cards.map((card, i) => (
-              <SwiperSlide key={card.title}>
+              <SwiperSlide key={card.title} className="max-lg:h-auto!">
                 <motion.div
-                  className="origin-bottom"
+                  className="origin-bottom max-lg:h-full"
                   initial={CARD_HIDDEN}
                   animate={revealed ? CARD_SHOWN : undefined}
                   transition={revealTransition(i)}
