@@ -1,6 +1,7 @@
 import { atcData } from "../data";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import Reveal from "@/app/components/common/Reveal";
+import ClipReveal from "@/app/components/common/ClipReveal";
 import CommonButton from "@/app/components/common/CommonButton";
 import AtcMedia from "../sub-sections/AtcMedia";
 
@@ -33,9 +34,9 @@ const Atc = ({ data }: Props) => {
           </Reveal>
         </div>
 
-        <Reveal index={1}>
+        <ClipReveal to="left" className="relative aspect-817/604 w-full max-lg:max-h-[350px] lg:min-h-[470px]">
           <AtcMedia steps={data.steps} />
-        </Reveal>
+        </ClipReveal>
       </div>
     </section>
   );

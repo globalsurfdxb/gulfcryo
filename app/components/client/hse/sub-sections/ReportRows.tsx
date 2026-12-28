@@ -57,7 +57,7 @@ const Row = ({ metric, className, queue }: RowProps) => {
       animate={delay !== null || reduceMotion ? "shown" : "hidden"}
       viewport={{ once: true, margin: "0px 0px -8% 0px" }}
       onViewportEnter={() => setDelay((current) => current ?? queue())}
-      className={`${className} rounded-[10px] bg-white py-20 shadow-[0_0_0_2px_#3658880D]`}
+      className={`${className} rounded-[10px] bg-white py-20 shadow-[0_0_0_2px_#3658880D] transition-[scale] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.008] calm:transition-none calm:hover:scale-100`}
     >
       <th scope="row" className="px-20 max-md:col-span-2 max-md:mb-20 md:pr-30 md:pl-30 lg:pl-80 min-[1900px]:pl-[79px] font-museo-sans-300 text-30 leading-[1.3] tracking-[0.36px] text-text-color">
         {metric.label}
