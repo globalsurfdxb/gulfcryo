@@ -12,7 +12,7 @@ const Expertise = ({ data }: { data: SolutionExpertise }) => {
           <div>
             <SectionTitle as="h1" titleOne={data.titleOne} titleTwo={data.titleTwo} />
             <Reveal index={1}>
-              <p className="mt-50 text-description text-text-color/60">{data.description}</p>
+              <p className="mt-30 lg:mt-50 text-description text-text-color/60">{data.description}</p>
             </Reveal>
           </div>
 
