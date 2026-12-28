@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { AnimatePresence, motion, useInView } from "motion/react";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import Reveal from "@/app/components/common/Reveal";
+import { LINE, LINES } from "@/app/components/common/lineReveal";
 import WipeImages from "@/app/components/common/WipeImages";
 import { useReduceMotion } from "@/app/components/common/motionMode";
 import type { PlantsData } from "../types";
@@ -11,11 +13,33 @@ import type { PlantsData } from "../types";
 const OVERLAY =
   "bg-[linear-gradient(0deg,rgba(0,0,0,0)_59.4%,rgba(0,0,0,0.8)_112.62%),linear-gradient(180deg,rgba(0,0,0,0)_63.1%,#000000_100%),linear-gradient(0deg,rgba(28,28,28,0.8),rgba(28,28,28,0.8))]";
 
+const PlantText = ({ item, as: Title = "h3" }: { item: PlantsData["items"][number]; as?: "h3" | "div" }) => (
+  <>
+    <Title className="font-museo-sans-500 text-50 leading-[1.1]">
+      {[item.title, item.region].map((line, i) => (
+        <motion.span key={i} variants={LINE} className="block">
+          {line}{" "}
+        </motion.span>
+      ))}
+    </Title>
+    <p className="mt-30 text-description text-white">
+      {item.description.split("\n").map((line) => (
+        <motion.span key={line} variants={LINE} className="block">
+          {line}{" "}
+        </motion.span>
+      ))}
+    </p>
+  </>
+);
+
 const Plants = ({ data }: { data: PlantsData }) => {
   const [active, setActive] = useState(data.defaultIndex ?? 0);
   const reduce = Boolean(useReduceMotion());
+  const plant = data.items[active];
   const [hovered, setHovered] = useState<number | null>(null);
   const originRef = useRef<HTMLElement | null>(null);
+  const textRef = useRef<HTMLDivElement>(null);
+  const textIn = useInView(textRef, { once: true, margin: "0px 0px -12% 0px" });
 
   const tabsRef = useRef<HTMLDivElement>(null);
 
@@ -45,27 +69,22 @@ const Plants = ({ data }: { data: PlantsData }) => {
         </div>
         <hr className="mt-30 border-[#FFFFFF99]" />
 
-        <Reveal index={1} className="mt-[calc(var(--space-180)-11px)]">
-          <div className="grid" aria-live="polite">
-            {data.items.map((item, i) => {
-              const shown = i === active;
-              return (
-                <div
-                  key={item.title}
-                  aria-hidden={!shown}
-                  className={`col-start-1 row-start-1 transition-[opacity,translate] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] calm:transition-none ${shown ? "translate-y-0 opacity-100 delay-200" : "pointer-events-none translate-y-4 opacity-0"}`}
-                >
-                  <h3 className="font-museo-sans-500 text-50 leading-[1.1] whitespace-pre-line">
-                    {item.title}
-                    <br />
-                    {item.region}
-                  </h3>
-                  <p className="mt-30 text-description whitespace-pre-line text-white">{item.description}</p>
-                </div>
-              );
-            })}
+        <div ref={textRef} className="mt-[calc(var(--space-180)-11px)]">
+          <div className="grid">
+            {data.items.map((item) => (
+              <div key={item.title} aria-hidden="true" className="invisible col-start-1 row-start-1">
+                <PlantText as="div" item={item} />
+              </div>
+            ))}
+            <div aria-live="polite" className="col-start-1 row-start-1">
+              <AnimatePresence mode="wait">
+                <motion.div key={plant.title} variants={LINES} initial="hidden" animate={textIn ? "shown" : "hidden"} exit="gone">
+                  <PlantText item={plant} />
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </div>
-        </Reveal>
+        </div>
 
         <Reveal index={2} className="mt-140 min-[1900px]:mt-[150px]">
           <div ref={tabsRef} role="tablist" aria-label={data.tabsLabel} className="-mx-[16px] overflow-x-auto px-[16px] [scrollbar-width:none] xl:mx-0 xl:overflow-visible xl:px-0">
