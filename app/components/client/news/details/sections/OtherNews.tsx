@@ -20,7 +20,7 @@ const OtherNews = ({ items }: Props) => {
         </Reveal>
       </div>
 
-      <OtherNewsSlider items={items} className="mt-40 lg:hidden" />
+      <OtherNewsSlider items={items} className="mt-30 lg:hidden" />
 
       <ul className="mt-40 hidden gap-y-40 lg:grid">
         {items.map((item, i) => (
