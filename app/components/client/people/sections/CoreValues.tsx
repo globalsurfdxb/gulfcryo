@@ -33,7 +33,7 @@ const CoreValues = ({ data }: { data: CoreValuesData }) => {
             </Reveal>
           </div>
         </div>
-        <hr className="mt-50 border-[#1C1C1C1A] min-[1900px]:mt-[52px]" />
+        <hr className={`${intro.rule} mt-50 border-[#1C1C1C1A] min-[1900px]:mt-[52px]`} />
       </div>
     </section>
   );
