@@ -34,7 +34,7 @@ const Policies = ({ data }: { data: PoliciesData }) => {
   return (
     <section className="pt-140">
       <div className="container">
-        <div className="grid gap-60 lg:grid-cols-[minmax(0,753fr)_minmax(0,802fr)] lg:items-start lg:gap-x-40 min-[1900px]:gap-x-[48px]">
+        <div className="grid gap-50 lg:grid-cols-[minmax(0,753fr)_minmax(0,802fr)] lg:items-start lg:gap-x-40 min-[1900px]:gap-x-[48px]">
           <div className="lg:pt-50 min-[1900px]:pt-[52px]">
             <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
             <Reveal index={1}>
