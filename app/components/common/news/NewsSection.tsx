@@ -31,7 +31,7 @@ const NewsSection = ({ data, pageSize = 6, as, className = "py-140" }: Props) =>
         </div>
 
         {count < data.items.length && (
-          <Reveal className="mt-80 flex justify-center">
+          <Reveal className="mt-50 lg:mt-80 flex justify-center">
             <CommonButton label="Load more" variant="outline-dark" direction="down" onClick={() => setCount((c) => c + pageSize)} />
           </Reveal>
         )}
