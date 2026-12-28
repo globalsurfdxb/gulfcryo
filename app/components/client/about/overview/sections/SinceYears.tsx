@@ -25,26 +25,37 @@ const SinceYears = ({ data }: Props) => {
   // running position, never wraps, so the years always slide the same way
   const [pos, setPos] = useState(0);
   const posRef = useRef(0);
+  const driving = useRef(false);
 
   const moveTo = (next: number) => {
     posRef.current = next;
     setPos(next);
   };
+  const drive = (slide: () => void) => {
+    driving.current = true;
+    slide();
+    driving.current = false;
+  };
   const step = (delta: 1 | -1) => {
     moveTo(posRef.current + delta);
-    if (delta === 1) swiper?.slideNext();
-    else swiper?.slidePrev();
+    drive(() => (delta === 1 ? swiper?.slideNext() : swiper?.slidePrev()));
   };
   const jumpTo = (k: number) => {
     moveTo(k);
-    swiper?.slideToLoop(mod(k, count));
+    drive(() => swiper?.slideToLoop(mod(k, count)));
   };
   const onSlideChange = (s: SwiperType) => {
+    if (driving.current) return;
     const current = mod(posRef.current, count);
     if (s.realIndex === current) return;
     let delta = mod(s.realIndex - current, count);
     if (delta > count / 2) delta -= count;
     moveTo(posRef.current + delta);
+  };
+
+  const settle = (s: SwiperType) => {
+    const current = mod(posRef.current, count);
+    if (s.realIndex !== current) drive(() => s.slideToLoop(current));
   };
 
   const years = Array.from({ length: BEHIND + AHEAD + 1 }, (_, i) => pos - BEHIND + i);
@@ -121,7 +132,9 @@ const SinceYears = ({ data }: Props) => {
           <Swiper
             onSwiper={setSwiper}
             onSlideChange={onSlideChange}
+            onSlideChangeTransitionEnd={settle}
             loop
+            loopPreventsSliding={false}
             speed={800}
             slidesPerView={1}
             spaceBetween={30}
