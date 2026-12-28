@@ -169,7 +169,7 @@ const Applications = ({ data }: { data: SolutionApplications }) => {
             aria-labelledby={`application-tab-${index}`}
           >
             <div className="grid gap-50 lg:grid-cols-[minmax(0,600px)_1fr] lg:gap-x-100 min-[1900px]:gap-x-[102px]">
-              <div className="relative isolate aspect-[600/771] overflow-hidden rounded-[10px] md:max-lg:aspect-4/3 lg:aspect-auto">
+              <div className="relative isolate aspect-9/10 overflow-hidden rounded-[10px] md:max-lg:aspect-4/3 lg:aspect-auto">
                 <div className="absolute inset-0">
                   <WipeImages directional lazy next={hovered} images={photos} active={index} sizes="(min-width: 1024px) 600px, 100vw" className="size-full" />
                 </div>
