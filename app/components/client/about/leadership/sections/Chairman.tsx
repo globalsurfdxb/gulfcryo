@@ -120,7 +120,7 @@ const Chairman = ({ data }: Props) => {
             </motion.div>
           </div>
           <div className="absolute inset-x-0 top-[85.44%] bottom-0 backdrop-blur-[15px] [mask-image:linear-gradient(180deg,transparent,#000_57.28%)]" />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(243,243,243,0)_48%,#F3F3F3_100%)]" />
+          <div className="absolute -inset-px bg-[linear-gradient(180deg,rgba(243,243,243,0)_48%,#F3F3F3_100%)]" />
           <div className="absolute inset-x-20 bottom-0 md:right-auto md:left-[54%]">
             <Reveal show>
               <p className="font-museo-sans-700 text-32 leading-[1.1875] uppercase text-text-color">{data.name}</p>
