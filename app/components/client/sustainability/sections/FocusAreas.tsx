@@ -44,6 +44,7 @@ const FocusAreas = ({ data }: { data: FocusAreasData }) => {
                       <div className="absolute inset-0 bg-[#1C1C1CAB] lg:bg-[#1C1C1C91]" />
                     </div>
                   </div>
+                  {i === 0 && <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-px bg-[#1C1C1C4D] transition-opacity lg:hidden ${EASE} ${active ? "opacity-0" : "opacity-100"}`} />}
                   <span aria-hidden="true" className={`absolute inset-x-0 bottom-0 h-px bg-[#1C1C1C4D] transition-opacity ${EASE} ${active || i + 1 === open ? "opacity-0" : "opacity-100"}`} />
   
                   <h3 className="col-span-2 grid grid-cols-subgrid">
