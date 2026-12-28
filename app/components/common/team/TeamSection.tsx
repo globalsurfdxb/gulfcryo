@@ -16,8 +16,8 @@ const TeamSection = ({ data, layout = "slider", className = "py-140" }: Props) =
       <div className="container">
         <SectionHeader titleOne={data.titleOne} titleTwo={data.titleTwo} description={data.description} />
 
-        {data.groups.map((group) => (
-          <div key={group.title} className="mt-70">
+        {data.groups.map((group, i) => (
+          <div key={group.title} className={i === 0 ? "mt-30 lg:mt-70" : "mt-70"}>
             <Reveal>
               <h3 className="text-subtitle uppercase text-text-color">{group.title}</h3>
             </Reveal>
