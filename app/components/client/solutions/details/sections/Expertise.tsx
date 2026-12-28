@@ -1,5 +1,6 @@
 import SectionTitle from "@/app/components/common/SectionTitle";
 import Reveal from "@/app/components/common/Reveal";
+import ClipReveal from "@/app/components/common/ClipReveal";
 import ScrollZoomImage from "@/app/components/common/ScrollZoomImage";
 import type { SolutionExpertise } from "../types";
 
@@ -8,11 +9,9 @@ const Expertise = ({ data }: { data: SolutionExpertise }) => {
     <section className="pt-page">
       <div className="container">
         <div className="grid items-center gap-60 lg:grid-cols-[minmax(0,44%)_1fr]">
-          <Reveal>
-            <div className="relative aspect-[704/591] overflow-hidden rounded-[10px]">
-              <ScrollZoomImage preload src={data.image} alt={data.imageAlt} sizes="(min-width: 1024px) 44vw, 100vw" />
-            </div>
-          </Reveal>
+          <ClipReveal className="relative aspect-[704/591] w-full overflow-hidden rounded-[10px]">
+            <ScrollZoomImage preload src={data.image} alt={data.imageAlt} sizes="(min-width: 1024px) 44vw, 100vw" />
+          </ClipReveal>
 
           <div>
             <SectionTitle as="h1" titleOne={data.titleOne} titleTwo={data.titleTwo} />
