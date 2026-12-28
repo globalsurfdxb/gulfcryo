@@ -18,7 +18,7 @@ const Products = ({ data }: { data: SolutionProducts }) => {
       <div className="container">
         <SectionHeader titleOne={data.titleOne} titleTwo={data.titleTwo} description={data.description} lightFirst={false} lineColor="border-[#1C1C1C4D]" />
 
-        <div ref={sliderRef} className="mt-50">
+        <div ref={sliderRef} className="mt-30 lg:mt-50">
           <Swiper
             grabCursor
             speed={800}
