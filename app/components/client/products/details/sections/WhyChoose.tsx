@@ -1,15 +1,17 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import Image from "next/image";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import Reveal from "@/app/components/common/Reveal";
 import ClipReveal from "@/app/components/common/ClipReveal";
 import WipeImages from "@/app/components/common/WipeImages";
+import StackedPanel from "@/app/components/common/StackedPanel";
+import useStackedTabs from "@/app/components/common/useStackedTabs";
 import type { WhyChooseData } from "../types";
 
 const WhyChoose = ({ data }: { data: WhyChooseData }) => {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const { activeIndex, setActiveIndex, hover, select } = useStackedTabs("why-choose");
   const photos = useMemo(() => data.items.map(({ image, imageAlt }) => ({ src: image, alt: imageAlt })), [data.items]);
 
   return (
@@ -22,24 +24,25 @@ const WhyChoose = ({ data }: { data: WhyChooseData }) => {
           </Reveal>
         </div>
 
-        <hr className="mt-30 mb-50 min-[1900px]:mt-[45px] border-[#1C1C1C4D]" />
+        <hr className="mt-30 lg:mb-50 min-[1900px]:mt-[45px] border-[#1C1C1C4D]" />
 
         <div className="grid items-center gap-50 lg:grid-cols-[minmax(0,802fr)_minmax(0,680fr)] lg:gap-x-120">
-          <div role="tablist" aria-label={`${data.titleOne} ${data.titleTwo}`} aria-orientation="vertical">
+          <div role="tablist" aria-label={`${data.titleOne} ${data.titleTwo}`} aria-orientation="vertical" className="[overflow-anchor:none]">
             {data.items.map((item, i) => {
               const active = activeIndex === i;
               return (
-                <Reveal key={item.title} index={i}>
+                <Reveal key={item.title} index={i} className="max-lg:border-b max-lg:border-[#1C1C1C4D]">
                   <button
                     type="button"
                     role="tab"
                     id={`why-choose-tab-${i}`}
                     aria-selected={active}
-                    aria-controls="why-choose-panel"
-                    onPointerEnter={() => setActiveIndex(i)}
+                    aria-controls={`why-choose-panel why-choose-panel-${i}`}
+                    onPointerEnter={(event) => hover(event, i)}
                     onFocus={() => setActiveIndex(i)}
-                    onClick={() => setActiveIndex(i)}
-                    className={`relative isolate flex w-full cursor-pointer items-center gap-x-30 md:gap-x-100 border-b py-30 text-left transition-colors duration-500 calm:transition-none 3xl:py-40 ${active ? "text-text-color" : "text-text-color/70"} ${active || activeIndex === i + 1 ? "border-transparent" : "border-[#1C1C1C4D]"}`}
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={(event) => select(event.currentTarget, i)}
+                    className={`relative isolate flex w-full scroll-mt-(--header-h) cursor-pointer items-center gap-x-30 md:gap-x-100 py-30 lg:border-b text-left transition-colors duration-500 calm:transition-none 3xl:py-40 ${active ? "text-text-color" : "text-text-color/70"} ${active || activeIndex === i + 1 ? "border-transparent" : "border-[#1C1C1C4D]"}`}
                   >
                     <span
                       aria-hidden="true"
@@ -48,14 +51,16 @@ const WhyChoose = ({ data }: { data: WhyChooseData }) => {
                     <Image src={item.icon} alt="" width={83} height={83} className="size-[48px] shrink-0 md:size-[60px] 3xl:size-[83px]" />
                     <span className={`text-subtitle-2 max-md:leading-[1.1] ${active ? "" : "font-museo-sans-100"}`}>{item.title}</span>
                   </button>
+
+                  <StackedPanel prefix="why-choose" index={i} active={active} image={item.image} imageAlt={item.imageAlt} photoClassName="my-20 aspect-4/3 md:aspect-3/2" />
                 </Reveal>
               );
             })}
           </div>
 
-          <div id="why-choose-panel" role="tabpanel" aria-labelledby={`why-choose-tab-${activeIndex}`}>
+          <div className="max-lg:hidden" id="why-choose-panel" role="tabpanel" aria-labelledby={`why-choose-tab-${activeIndex}`}>
             <ClipReveal to="left" className="relative aspect-[680/645] w-full overflow-hidden rounded-[10px]">
-              <WipeImages scrollZoom images={photos} active={activeIndex} sizes="(min-width: 1900px) 680px, (min-width: 1024px) 36vw, 100vw" className="size-full" />
+              <WipeImages scrollZoom images={photos} active={activeIndex} sizes="(min-width: 1900px) 680px, 36vw" className="size-full" />
             </ClipReveal>
           </div>
         </div>
