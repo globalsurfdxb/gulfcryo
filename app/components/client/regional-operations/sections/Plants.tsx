@@ -112,7 +112,7 @@ const Plants = ({ data }: { data: PlantsData }) => {
           </div>
         </div>
 
-        <div className="mt-140 min-[1900px]:mt-[150px]">
+        <div className="mt-50 lg:mt-140 min-[1900px]:mt-[150px]">
           <div ref={tabsRef} role="tablist" aria-label={data.tabsLabel} className="-mx-[16px] overflow-x-auto px-[16px] [scrollbar-width:none] xl:mx-0 xl:overflow-visible xl:px-0">
             <motion.div initial="hidden" animate={tabsIn ? "shown" : "hidden"} className="relative grid w-max min-w-full grid-cols-[repeat(4,auto)] justify-between gap-x-40 border-b border-transparent">
               <motion.span aria-hidden="true" variants={TAB_RULE} className="absolute inset-x-0 -bottom-px h-px origin-left bg-white/40" />
