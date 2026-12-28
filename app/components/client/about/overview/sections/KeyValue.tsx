@@ -62,7 +62,7 @@ const KeyValue = ({ data }: Props) => {
               1024: { slidesPerView: 3.2 },
               1280: { slidesPerView: 4 },
             }}
-            className="max-md:overflow-visible!"
+            className="max-lg:overflow-visible!"
           >
             {data.cards.map((card, i) => (
               <SwiperSlide key={card.title} className="max-lg:h-auto!">
