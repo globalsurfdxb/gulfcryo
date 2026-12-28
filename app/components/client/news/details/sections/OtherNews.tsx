@@ -10,7 +10,7 @@ type Props = {
 
 const OtherNews = ({ items }: Props) => {
   return (
-    <aside className="min-w-0 border-t border-[#0000004D] pt-80 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-60">
+    <aside className="min-w-0 border-t border-[#0000004D] pt-50 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-60">
       <div className="flex items-center justify-between gap-20">
         <Reveal>
           <h2 className="text-subtitle uppercase text-black">Other News</h2>

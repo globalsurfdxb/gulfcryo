@@ -22,7 +22,7 @@ const Article = ({ news, others }: Props) => {
           </Reveal>
         </div>
 
-        <div className="mt-50 lg:mt-80 grid gap-y-80 lg:grid-cols-[minmax(0,1174fr)_minmax(0,427fr)] min-[1900px]:grid-cols-[1174px_minmax(0,1fr)]">
+        <div className="mt-50 lg:mt-80 grid gap-y-50 lg:grid-cols-[minmax(0,1174fr)_minmax(0,427fr)] min-[1900px]:grid-cols-[1174px_minmax(0,1fr)]">
           <article className="lg:pr-60">
             <Reveal>
               <div className="relative aspect-1114/594 overflow-hidden rounded-[10px]">
@@ -41,7 +41,7 @@ const Article = ({ news, others }: Props) => {
               <div className="mt-40 text-description text-text-color/60" dangerouslySetInnerHTML={{ __html: news.content }} />
             </Reveal>
 
-            <Reveal index={2} className="mt-80">
+            <Reveal index={2} className="mt-50 lg:mt-80">
               <ShareArticle title={news.title} />
             </Reveal>
           </article>
