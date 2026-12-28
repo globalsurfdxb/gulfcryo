@@ -82,7 +82,7 @@ const SinceYears = ({ data }: Props) => {
           </Reveal>
         </div>
 
-        <Reveal index={2} className="mt-80">
+        <Reveal index={2} className="mt-50 lg:mt-80">
           <div className="relative mr-[calc(50%-50vw)] [clip-path:inset(-20px_0_-20px_-6px)]">
             <span aria-hidden="true" className="absolute right-0 bottom-4 left-0 h-px bg-white" />
             {/* fixed height so the line never moves while labels resize */}
@@ -128,7 +128,7 @@ const SinceYears = ({ data }: Props) => {
           </div>
         </Reveal>
 
-        <Reveal index={3} className="mt-60">
+        <Reveal index={3} className="mt-50 lg:mt-60">
           <Swiper
             onSwiper={setSwiper}
             onSlideChange={onSlideChange}
