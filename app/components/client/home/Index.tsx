@@ -6,7 +6,7 @@ import Sectors from "./sections/Sectors";
 import Energy from "./sections/Energy";
 import Atc from "./sections/Atc";
 import Cta from "./sections/Cta";
-import SlideOver from "./sub-sections/SlideOver";
+import SlideOver from "@/app/components/common/SlideOver";
 import { heroData, capabilityData, deliveryData, statsData, sectorsData, energyData, atcData, ctaData } from "./data";
 
 const Index = () => {
