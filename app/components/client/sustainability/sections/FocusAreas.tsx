@@ -18,7 +18,7 @@ const FocusAreas = ({ data }: { data: FocusAreasData }) => {
       <div className="container">
         <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} className="md:flex-row md:flex-wrap md:items-baseline md:gap-x-2" />
 
-        <ul className="mt-50">
+        <ul className="mt-30 lg:mt-50">
           {data.items.map((item, i) => {
             const active = i === open;
             return (
