@@ -22,17 +22,15 @@ const Intro = ({ data }: { data: IntroData }) => {
             </Reveal>
             <dl className="mt-50 flex flex-wrap gap-x-130 gap-y-40">
               {data.stats.map((stat, i) => (
-                <Reveal key={stat.label} index={i + 2}>
-                  <div className="flex flex-col-reverse">
-                    <dt className="mt-[10px] text-subtitle text-text-color">{stat.label}</dt>
-                    <dd className="font-museo-sans-300 text-90 leading-none text-primary">
-                      <CountUp value={stat.value} suffix={stat.suffix} />
-                      <span className="sr-only">
-                        {stat.value}
-                        {stat.suffix}
-                      </span>
-                    </dd>
-                  </div>
+                <Reveal key={stat.label} index={i + 2} className="flex flex-col-reverse">
+                  <dt className="mt-[10px] text-subtitle text-text-color">{stat.label}</dt>
+                  <dd className="font-museo-sans-300 text-90 leading-none text-primary">
+                    <CountUp value={stat.value} suffix={stat.suffix} />
+                    <span className="sr-only">
+                      {stat.value}
+                      {stat.suffix}
+                    </span>
+                  </dd>
                 </Reveal>
               ))}
             </dl>
