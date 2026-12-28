@@ -13,7 +13,7 @@ const Legacy = ({ data }: Props) => {
   return (
     <section className="pt-page">
       <div className="container">
-        <div className="grid gap-60 lg:mr-[calc(50%-50vw)] lg:grid-cols-[minmax(0,0.95fr)_1fr] lg:gap-x-140 3xl::gap-x-200">
+        <div className="grid gap-50 lg:mr-[calc(50%-50vw)] lg:grid-cols-[minmax(0,0.95fr)_1fr] lg:gap-x-140 3xl::gap-x-200">
           <div>
             <SectionTitle as="h1" titleOne={data.titleOne} titleTwo={data.titleTwo} />
             <Reveal index={1}>
