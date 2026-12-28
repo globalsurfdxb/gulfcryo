@@ -17,7 +17,7 @@ const WhyChoose = ({ data }: { data: WhyChooseData }) => {
   return (
     <section className="overflow-x-clip py-140">
       <div className="container [container-type:inline-size]">
-        <div className="flex flex-col gap-30 pb-[3px] lg:flex-row lg:items-end lg:justify-between lg:gap-50">
+        <div className="flex flex-col gap-30 lg:pb-[3px] lg:flex-row lg:items-end lg:justify-between lg:gap-50">
           <SectionTitle lightFirst titleOne={data.titleOne} titleTwo={data.titleTwo} className="md:flex-row md:flex-wrap md:items-baseline md:gap-x-[0.25em] md:text-60" />
           <Reveal index={1}>
             <p className="max-w-[608px] lg:max-xl:max-w-[460px] text-description text-text-color/60">{data.description}</p>
