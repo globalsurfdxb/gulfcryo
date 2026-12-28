@@ -10,6 +10,8 @@ import "swiper/css";
 import "swiper/css/free-mode";
 import { LINE, LINES } from "@/app/components/common/lineReveal";
 import WipeImages from "@/app/components/common/WipeImages";
+import StackedPanel from "@/app/components/common/StackedPanel";
+import useStackedTabs from "@/app/components/common/useStackedTabs";
 import styles from "@/app/components/common/Breathe.module.css";
 import RichText from "@/app/components/common/RichText";
 import { useReduceMotion } from "@/app/components/common/motionMode";
@@ -27,7 +29,7 @@ const ContactLine = ({ icon, children }: { icon: string; children: React.ReactNo
 
 const OfficeDetails = ({ office, icons, mapLabel }: { office: Office } & Pick<LocationsData, "icons" | "mapLabel">) => {
   return (
-    <div className="grid gap-80">
+    <div className="grid gap-50 lg:gap-80">
       <div>
         <motion.address variants={LINE} className="not-italic">
           <RichText html={office.address} className="[&_p]:text-text-color!" />
@@ -110,7 +112,7 @@ const OFFICE = {
 const Locations =({ data }: { data: LocationsData }) => {
   const { countries, defaultCountry, ring, icons, mapLabel } = data;
   const [countryIndex, setCountryIndex] = useState(() => Math.max(0, countries.findIndex((c) => c.label === defaultCountry)));
-  const [officeIndex, setOfficeIndex] = useState(0);
+  const { activeIndex: officeIndex, setActiveIndex: setOfficeIndex, select: selectOffice } = useStackedTabs("office");
   const [hovered, setHovered] = useState<number | null>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const swiperRef = useRef<SwiperType | null>(null);
@@ -221,25 +223,33 @@ const Locations =({ data }: { data: LocationsData }) => {
 
             <div ref={tableRef}>
               <motion.div variants={TABLE} initial="hidden" animate={tableIn ? "shown" : "hidden"} className="grid rounded-b-[10px] border border-t-0 border-[#1C1C1C4D] lg:grid-cols-[41.5%_1fr]">
-                <ul className="border-b border-[#1C1C1C4D] lg:border-r lg:border-b-0">
+                <ul className="border-[#1C1C1C4D] [overflow-anchor:none] lg:border-r">
                   {country.offices.map((o, i) => {
                     const active = o === office;
                     return (
                       <motion.li key={o.name} custom={i} variants={OFFICE} className="border-b border-[#1C1C1C4D] last:border-b-0">
                         <button
                           type="button"
+                          id={`office-tab-${i}`}
                           aria-pressed={active}
-                          onClick={() => setOfficeIndex(i)}
-                          className={`w-full cursor-pointer p-[min(var(--space-40),39px)] text-left text-24 uppercase leading-[1.3] tracking-[0.015em] transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-secondary ${active ? "font-museo-sans-700 text-text-color" : "font-museo-sans-300 text-text-color/80 hover:text-text-color"}`}
+                          aria-controls={`office-panel-${i}`}
+                          onClick={(event) => selectOffice(event.currentTarget, i)}
+                          className={`w-full scroll-mt-(--header-h) cursor-pointer p-[min(var(--space-40),39px)] text-left text-24 uppercase leading-[1.3] tracking-[0.015em] transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-secondary ${active ? "font-museo-sans-700 text-text-color" : "font-museo-sans-300 text-text-color/80 hover:text-text-color"}`}
                         >
                           {o.name}
                         </button>
+
+                        <StackedPanel role="group" prefix="office" index={i} active={active}>
+                          <div className="px-40 pb-40">
+                            <OfficeDetails office={o} icons={icons} mapLabel={mapLabel} />
+                          </div>
+                        </StackedPanel>
                       </motion.li>
                     );
                   })}
                 </ul>
 
-                <div className="pt-[min(var(--space-40),39px)] pb-70 pl-40 pr-40 lg:pl-70 min-[1900px]:pl-[76px]">
+                <div className="pt-[min(var(--space-40),39px)] pb-70 pr-40 max-lg:hidden lg:pl-70 min-[1900px]:pl-[76px]">
                   <AnimatePresence mode="wait">
                     <motion.div key={`${country.label}-${office.name}`} {...swap}>
                       <OfficeDetails office={office} icons={icons} mapLabel={mapLabel} />
