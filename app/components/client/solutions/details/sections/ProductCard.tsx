@@ -6,7 +6,7 @@ const ProductCard = ({ symbol, title, description, image, href }: Product) => {
   return (
     <Link
       href={href}
-      className="group relative isolate flex h-[450px] flex-col justify-between overflow-hidden rounded-[10px] py-40 pl-40 pr-30 text-white outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+      className="group relative isolate flex h-[clamp(380px,23.7vw,450px)] flex-col justify-between overflow-hidden rounded-[10px] py-40 pl-40 pr-30 text-white outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
     >
       <Image src={image} alt="" fill sizes="(min-width: 1280px) 25vw, (min-width: 768px) 45vw, 85vw" className="-z-3 object-cover" />
       <div aria-hidden="true" className="absolute inset-0 -z-2 bg-[linear-gradient(180deg,rgba(0,0,0,0)_50%,#000000_100%)]" />
@@ -17,13 +17,13 @@ const ProductCard = ({ symbol, title, description, image, href }: Product) => {
 
       <div className="flex items-start justify-between gap-20">
         <span
-          className="flex size-[100px] shrink-0 items-center justify-center rounded-[7.69px] bg-primary px-[10px] text-subtitle text-white transition-colors duration-500 group-hover:bg-white group-hover:text-primary group-focus-visible:bg-white group-focus-visible:text-primary calm:transition-none"
+          className="flex size-[clamp(76px,5.27vw,100px)] shrink-0 items-center justify-center rounded-[7.69px] bg-primary px-[10px] text-subtitle text-white transition-colors duration-500 group-hover:bg-white group-hover:text-primary group-focus-visible:bg-white group-focus-visible:text-primary calm:transition-none"
         >
           <span className="[&_sub]:bottom-0 [&_sub]:font-museo-sans-100 [&_sub]:text-24 [&_sub]:leading-[130%] [&_sub]:tracking-[0.015em]" dangerouslySetInnerHTML={{ __html: symbol }} />
         </span>
         <span
           aria-hidden="true"
-          className="grid size-[60px] shrink-0 place-items-center rounded-full border border-white/10 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 calm:transition-none"
+          className="grid size-12 3xl:size-15 shrink-0 place-items-center rounded-full border border-white/10 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 calm:transition-none"
         >
           <Image src="/assets/icons/btn-arrow-right-primary.svg" alt="" width={25} height={24} className="block size-[25.46px] -rotate-45 brightness-0 invert" />
         </span>
