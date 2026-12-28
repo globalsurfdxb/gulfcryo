@@ -11,9 +11,14 @@ type Props = {
 const OtherNews = ({ items }: Props) => {
   return (
     <aside className="min-w-0 border-t border-[#0000004D] pt-80 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-60">
-      <Reveal>
-        <h2 className="text-subtitle uppercase text-black">Other News</h2>
-      </Reveal>
+      <div className="flex items-center justify-between gap-20">
+        <Reveal>
+          <h2 className="text-subtitle uppercase text-black">Other News</h2>
+        </Reveal>
+        <Reveal index={1} className="shrink-0 lg:hidden">
+          <CommonButton label="View All" href="/news" variant="outline-dark" />
+        </Reveal>
+      </div>
 
       <OtherNewsSlider items={items} className="mt-40 lg:hidden" />
 
@@ -27,7 +32,7 @@ const OtherNews = ({ items }: Props) => {
         ))}
       </ul>
 
-      <Reveal index={items.length + 1} className="mt-50 lg:mt-60">
+      <Reveal index={items.length + 1} className="mt-60 max-lg:hidden">
         <CommonButton label="View All" href="/news" variant="outline-dark" />
       </Reveal>
     </aside>
