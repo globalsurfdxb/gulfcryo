@@ -8,6 +8,7 @@ import { keyValueData } from "../data";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import Reveal from "@/app/components/common/Reveal";
 import { CARD_HIDDEN, CARD_SHOWN, REVEAL_MARGIN, revealTransition } from "@/app/components/common/cardReveal";
+import ClipReveal from "@/app/components/common/ClipReveal";
 import KeyValueCard from "../sub-sections/KeyValueCard";
 import ScrollZoomImage from "@/app/components/common/ScrollZoomImage";
 
@@ -25,11 +26,11 @@ const KeyValue = ({ data }: Props) => {
     <section className="overflow-x-clip py-140">
       <div className="container">
         <div className="grid gap-60 lg:grid-cols-[minmax(0,0.9fr)_1fr] lg:gap-x-100 min-[1900px]:gap-[104px]">
-          <Reveal>
-            <div className="relative aspect-707/878 w-full max-w-[707px] overflow-hidden rounded-[10px]">
+          <div>
+            <ClipReveal className="relative aspect-707/878 w-full max-w-[707px] overflow-hidden rounded-[10px]">
               <ScrollZoomImage src={data.image} alt={data.imageAlt} sizes="(min-width: 1024px) 45vw, 100vw" />
-            </div>
-          </Reveal>
+            </ClipReveal>
+          </div>
 
           <div className="flex flex-col lg:pt-60">
             <Reveal>
