@@ -29,7 +29,7 @@ const Quality = ({ data }: { data: QualityData }) => {
               1024: { slidesPerView: 3 },
               1280: { slidesPerView: 4 },
             }}
-            className="max-md:overflow-visible!"
+            className="max-lg:overflow-visible!"
           >
             {data.items.map((item, i) => (
               <SwiperSlide key={item.title} className="h-auto!">
