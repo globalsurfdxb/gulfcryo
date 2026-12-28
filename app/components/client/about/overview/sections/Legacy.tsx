@@ -1,6 +1,7 @@
 import { legacyData } from "../data";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import Reveal from "@/app/components/common/Reveal";
+import ClipReveal from "@/app/components/common/ClipReveal";
 import ScrollZoomImage from "@/app/components/common/ScrollZoomImage";
 import LegacyStat from "../sub-sections/LegacyStat";
 
@@ -16,20 +17,20 @@ const Legacy = ({ data }: Props) => {
           <div>
             <SectionTitle as="h1" titleOne={data.titleOne} titleTwo={data.titleTwo} />
             <Reveal index={1}>
-              <p className="mt-50 text-description text-text-color/60">{data.description}</p>
+              <p className="mt-50 max-w-[64ch] text-description text-text-color/60">{data.description}</p>
             </Reveal>
-            <ul className="mt-90">
+            <ul className="mt-80">
               {data.stats.map((stat, i) => (
                 <LegacyStat key={stat.title} stat={stat} index={i} />
               ))}
             </ul>
           </div>
 
-          <Reveal index={2} className="relative">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-l-[10px] md:aspect-video lg:ml-auto lg:aspect-auto lg:h-full lg:max-w-[795px]">
+          <div className="relative 2xl:mt-[7px]">
+            <ClipReveal to="left" round="10px 0px 0px 10px" delay={0.1} className="relative aspect-[4/3] overflow-hidden rounded-l-[10px] md:aspect-video lg:ml-auto lg:aspect-auto lg:h-full lg:max-w-[795px]">
               <ScrollZoomImage preload src={data.image} alt={data.imageAlt} sizes="(min-width: 1024px) 50vw, 100vw" />
-            </div>
-          </Reveal>
+            </ClipReveal>
+          </div>
         </div>
       </div>
     </section>
