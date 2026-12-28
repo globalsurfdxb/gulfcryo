@@ -45,7 +45,7 @@ const Reports = ({ data }: { data: ReportsData }) => {
                 </tbody>
               </table>
 
-              <ul className="mt-20 flex flex-wrap justify-end gap-x-60 gap-y-20">
+              <ul className="mt-20 flex flex-wrap gap-x-60 gap-y-20 lg:justify-end">
                 <li className="flex items-center gap-20 font-museo-sans-300 text-24 leading-[1.3] tracking-[0.36px] text-[#1C1C1C99]">
                   <span aria-hidden="true" className="size-[18px] rounded-full bg-secondary 3xl:size-6" />
                   {data.legend.improvement}
