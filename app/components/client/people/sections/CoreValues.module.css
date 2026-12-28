@@ -1,0 +1,17 @@
+.logo {
+  transform-origin: 0% 50%;
+  animation: logo 1.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes logo {
+  from {
+    opacity: 0;
+    transform: translateX(-18%) scale(0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html:not([data-motion="always"])) .logo {
+    animation: none;
+  }
+}
