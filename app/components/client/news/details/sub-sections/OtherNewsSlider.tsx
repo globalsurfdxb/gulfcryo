@@ -11,8 +11,8 @@ const OtherNewsSlider = ({ items, className = "" }: { items: NewsItem[]; classNa
     <div className={className}>
       <Swiper grabCursor speed={800} slidesPerView={1.2} spaceBetween={10} breakpoints={{ 640: { slidesPerView: 2.2 } }} className="overflow-visible!">
         {items.map((item, i) => (
-          <SwiperSlide key={item.slug}>
-            <Reveal index={i + 1}>
+          <SwiperSlide key={item.slug} className="h-auto!">
+            <Reveal index={i + 1} className="h-full">
               <OtherNewsCard item={item} />
             </Reveal>
           </SwiperSlide>
