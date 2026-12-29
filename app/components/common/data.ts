@@ -162,7 +162,12 @@ export const headerData = {
           },
           {
             title: "Operations",
-            links: links("Footprint", "HSE", "Engineering & construction", "Certifications", "Sustainability"),
+            links: [
+              { label: "Footprint", href: "/regional-operations" },
+              { label: "HSE", href: "/hse" },
+              ...links("Engineering & construction", "Certifications"),
+              { label: "Sustainability", href: "/sustainability" },
+            ],
           },
           { title: "Connect", links: [...links("Careers"), { label: "News", href: "/news" }, { label: "Contact", href: "/contact" }] },
         ],
