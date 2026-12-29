@@ -97,7 +97,10 @@ export const headerData = {
           groups: [
             {
               label: "Industrial Gases",
-              links: links("Air gases", "Oxygen", "Nitrogen", "Argon", "Hydrogen", "Helium", "Carbon dioxide", "Acetylene", "Dry ice"),
+              links: [
+                { label: "Air gases", href: "/products/air-gases" },
+                ...links("Oxygen", "Nitrogen", "Argon", "Hydrogen", "Helium", "Carbon dioxide", "Acetylene", "Dry ice"),
+              ],
             },
             {
               label: "Medical Gases",
