@@ -177,7 +177,7 @@ export const headerData = {
   ] satisfies NavItem[] as NavItem[],
   search: { label: "Search", href: "#" },
   buttons: {
-    quote: { label: "Request a quote", href: "#" },
+    quote: { label: "Request a quote", href: "/contact" },
     profile: { label: "Company profile", href: "#" },
   },
 };
