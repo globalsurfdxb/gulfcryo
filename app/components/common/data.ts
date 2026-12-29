@@ -155,7 +155,7 @@ export const headerData = {
             title: "Company",
             links: [
               { label: "Overview", href: "/about/overview" },
-              ...links("History"),
+              { label: "History", href: "/about/overview#history" },
               { label: "Leadership", href: "/about/leadership" },
               ...links("Governance"),
             ],
