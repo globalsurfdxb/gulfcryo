@@ -165,7 +165,8 @@ export const headerData = {
             links: [
               { label: "Footprint", href: "/regional-operations" },
               { label: "HSE", href: "/hse" },
-              ...links("Engineering & construction", "Certifications"),
+              ...links("Engineering & construction"),
+              { label: "Certifications", href: "/hse#certifications" },
               { label: "Sustainability", href: "/sustainability" },
             ],
           },
@@ -213,7 +214,7 @@ export const footerData = {
         { label: "Energy transition", href: "#" },
         { label: "Future technologies", href: "#" },
         { label: "Locations", href: "#" },
-        { label: "Certifications", href: "#" },
+        { label: "Certifications", href: "/hse#certifications" },
       ],
     },
     {
@@ -224,7 +225,7 @@ export const footerData = {
         { label: "News", href: "/news" },
         { label: "Investor info", href: "#" },
         { label: "Privacy", href: "#" },
-        { label: "Certificates", href: "#" },
+        { label: "Certificates", href: "/hse#certifications" },
       ],
     },
   ],

@@ -24,7 +24,7 @@ const Certifications = ({ data }: { data: CertificationsData }) => {
   );
 
   return (
-    <section className="overflow-x-clip bg-cream-background py-140">
+    <section id="certifications" className="overflow-x-clip bg-cream-background py-140">
       <div className="container">
         <SplitHeader titleOne={data.title} description={data.description} align="center" lineColor="border-[#1C1C1C33]" actions={buttons} />
 
