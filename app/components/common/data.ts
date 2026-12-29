@@ -147,7 +147,7 @@ export const headerData = {
     { label: "Future Technologies", href: "#" },
     {
       label: "About Us",
-      href: "#",
+      href: "/about/overview",
       menu: {
         type: "columns",
         columns: [
@@ -204,7 +204,7 @@ export const footerData = {
     {
       title: "Company",
       links: [
-        { label: "About", href: "#" },
+        { label: "About", href: "/about/overview" },
         { label: "Energy transition", href: "#" },
         { label: "Future technologies", href: "#" },
         { label: "Locations", href: "#" },
