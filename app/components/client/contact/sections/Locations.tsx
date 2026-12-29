@@ -148,7 +148,7 @@ const Locations =({ data }: { data: LocationsData }) => {
   };
 
   return (
-    <section className="py-140">
+    <section id="locations" className="py-140">
       <div className="container">
         <motion.div ref={tabsRef} initial="hidden" animate={tabsIn ? "shown" : "hidden"}>
           <div

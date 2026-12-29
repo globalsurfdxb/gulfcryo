@@ -35,7 +35,7 @@ const socials = {
 export const headerData = {
   logo: "/assets/logos/header-logo.svg",
   topLinks: [
-    { label: "Locations", href: "#" },
+    { label: "Locations", href: "/contact#locations" },
     { label: "News", href: "/news" },
     { label: "Careers", href: "#" },
     { label: "Safety & Data Sheet", href: "#" },
@@ -89,7 +89,7 @@ export const headerData = {
     },
     {
       label: "Products & Services",
-      href: "#",
+      href: "/products",
       menu: {
         type: "products",
         gases: {
@@ -97,7 +97,10 @@ export const headerData = {
           groups: [
             {
               label: "Industrial Gases",
-              links: links("Air gases", "Oxygen", "Nitrogen", "Argon", "Hydrogen", "Helium", "Carbon dioxide", "Acetylene", "Dry ice"),
+              links: [
+                { label: "Air gases", href: "/products/air-gases" },
+                ...links("Oxygen", "Nitrogen", "Argon", "Hydrogen", "Helium", "Carbon dioxide", "Acetylene", "Dry ice"),
+              ],
             },
             {
               label: "Medical Gases",
@@ -144,7 +147,7 @@ export const headerData = {
     { label: "Future Technologies", href: "#" },
     {
       label: "About Us",
-      href: "#",
+      href: "/about/overview",
       menu: {
         type: "columns",
         columns: [
@@ -152,14 +155,20 @@ export const headerData = {
             title: "Company",
             links: [
               { label: "Overview", href: "/about/overview" },
-              ...links("History"),
+              { label: "History", href: "/about/overview#history" },
               { label: "Leadership", href: "/about/leadership" },
-              ...links("Governance"),
+              { label: "Governance", href: "/about/leadership#governance" },
             ],
           },
           {
             title: "Operations",
-            links: links("Footprint", "HSE", "Engineering & construction", "Certifications", "Sustainability"),
+            links: [
+              { label: "Footprint", href: "/regional-operations" },
+              { label: "HSE", href: "/hse" },
+              ...links("Engineering & construction"),
+              { label: "Certifications", href: "/hse#certifications" },
+              { label: "Sustainability", href: "/sustainability" },
+            ],
           },
           { title: "Connect", links: [...links("Careers"), { label: "News", href: "/news" }, { label: "Contact", href: "/contact" }] },
         ],
@@ -168,7 +177,7 @@ export const headerData = {
   ] satisfies NavItem[] as NavItem[],
   search: { label: "Search", href: "#" },
   buttons: {
-    quote: { label: "Request a quote", href: "#" },
+    quote: { label: "Request a quote", href: "/contact" },
     profile: { label: "Company profile", href: "#" },
   },
 };
@@ -183,7 +192,7 @@ export const footerData = {
     {
       title: "Product & services",
       links: [
-        { label: "Gases", href: "#" },
+        { label: "Gases", href: "/products" },
         { label: "Equipment", href: "#" },
         { label: "Services", href: "#" },
       ],
@@ -201,11 +210,11 @@ export const footerData = {
     {
       title: "Company",
       links: [
-        { label: "About", href: "#" },
+        { label: "About", href: "/about/overview" },
         { label: "Energy transition", href: "#" },
         { label: "Future technologies", href: "#" },
-        { label: "Locations", href: "#" },
-        { label: "Certifications", href: "#" },
+        { label: "Locations", href: "/contact#locations" },
+        { label: "Certifications", href: "/hse#certifications" },
       ],
     },
     {
@@ -216,7 +225,7 @@ export const footerData = {
         { label: "News", href: "/news" },
         { label: "Investor info", href: "#" },
         { label: "Privacy", href: "#" },
-        { label: "Certificates", href: "#" },
+        { label: "Certificates", href: "/hse#certifications" },
       ],
     },
   ],

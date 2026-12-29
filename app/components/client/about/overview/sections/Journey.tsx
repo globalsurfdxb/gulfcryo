@@ -38,7 +38,7 @@ const Journey = ({ data }: Props) => {
   const revealed = useInView(sliderRef, { once: true, margin: REVEAL_MARGIN });
 
   return (
-    <section className="overflow-x-clip py-140">
+    <section id="history" className="overflow-x-clip py-140">
       <div className="container">
         <SectionTitle titleOne={data.titleOne} titleTwo={data.titleTwo} />
         <div ref={rowRef} className="mt-30 flex flex-col gap-30 md:flex-row xl:mt-0 md:items-end md:justify-between">
