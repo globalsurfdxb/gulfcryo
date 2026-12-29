@@ -35,7 +35,7 @@ const socials = {
 export const headerData = {
   logo: "/assets/logos/header-logo.svg",
   topLinks: [
-    { label: "Locations", href: "#" },
+    { label: "Locations", href: "/contact#locations" },
     { label: "News", href: "/news" },
     { label: "Careers", href: "#" },
     { label: "Safety & Data Sheet", href: "#" },
@@ -213,7 +213,7 @@ export const footerData = {
         { label: "About", href: "/about/overview" },
         { label: "Energy transition", href: "#" },
         { label: "Future technologies", href: "#" },
-        { label: "Locations", href: "#" },
+        { label: "Locations", href: "/contact#locations" },
         { label: "Certifications", href: "/hse#certifications" },
       ],
     },
