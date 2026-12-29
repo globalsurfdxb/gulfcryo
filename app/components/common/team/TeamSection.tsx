@@ -5,14 +5,15 @@ import TeamGrid from "./TeamGrid";
 import type { TeamData } from "./types";
 
 type Props = {
+  id?: string;
   data: TeamData;
   layout?: "slider" | "grid";
   className?: string;
 };
 
-const TeamSection = ({ data, layout = "slider", className = "py-140" }: Props) => {
+const TeamSection = ({ id, data, layout = "slider", className = "py-140" }: Props) => {
   return (
-    <section className={`overflow-x-clip ${className}`}>
+    <section id={id} className={`overflow-x-clip ${className}`}>
       <div className="container">
         <SectionHeader titleOne={data.titleOne} titleTwo={data.titleTwo} description={data.description} />
 

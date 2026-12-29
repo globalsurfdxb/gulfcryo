@@ -7,7 +7,7 @@ const Index = () => {
   return (
     <>
       <Chairman data={chairmanData} />
-      <TeamSection data={governanceData} className="pt-140 pb-120 min-[1900px]:pb-[124px]" />
+      <TeamSection id="governance" data={governanceData} className="pt-140 pb-120 min-[1900px]:pb-[124px]" />
       <Marquee words={marqueeData} />
       <TeamSection data={executiveData} layout="grid" className="py-140" />
     </>

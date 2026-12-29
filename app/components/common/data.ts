@@ -157,7 +157,7 @@ export const headerData = {
               { label: "Overview", href: "/about/overview" },
               { label: "History", href: "/about/overview#history" },
               { label: "Leadership", href: "/about/leadership" },
-              ...links("Governance"),
+              { label: "Governance", href: "/about/leadership#governance" },
             ],
           },
           {
