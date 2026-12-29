@@ -89,7 +89,7 @@ export const headerData = {
     },
     {
       label: "Products & Services",
-      href: "#",
+      href: "/products",
       menu: {
         type: "products",
         gases: {
@@ -183,7 +183,7 @@ export const footerData = {
     {
       title: "Product & services",
       links: [
-        { label: "Gases", href: "#" },
+        { label: "Gases", href: "/products" },
         { label: "Equipment", href: "#" },
         { label: "Services", href: "#" },
       ],
